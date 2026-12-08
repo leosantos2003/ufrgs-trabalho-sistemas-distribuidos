@@ -1,4 +1,4 @@
-# Serviço distribuído de soma - Parte 2
+# Serviço distribuído de soma
 
 Implementação em Python 3 de um serviço UDP de soma com replicação ativa,
 quórum e eleição de líder pelo algoritmo do anel.
@@ -10,6 +10,9 @@ quórum e eleição de líder pelo algoritmo do anel.
   após obter o quórum de resultados concordantes dos replica managers (RMs).
 - Cada RM reordena operações, descarta duplicatas, mantém seu acumulador e uma
   cópia do último ACK de cada cliente.
+- Um RM que entra ou reinicia no mesmo IP recebe snapshot e só começa a votar
+  após uma autorização do FE vinculada à nova geração do processo; ACKs de uma
+  execução anterior não voltam a entrar no quórum.
 - Na queda do FE, os RMs executam um anel unidirecional. O maior IPv4 vence,
   assume o papel de FE e preserva o acumulador, `seq_id` e estado dos clientes.
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import secrets
 import select
 import socket
 import threading
@@ -46,10 +47,16 @@ from protocol import (
     pack_ack,
     pack_discover_ack,
     pack_replica_ack,
+    pack_rm_join,
+    pack_rm_join_ack,
+    pack_rm_snapshot_ack,
     pack_replicate,
     pack_ring_ack,
     pack_ring_message,
     unpack_replica_ack,
+    unpack_rm_join,
+    unpack_rm_join_ack,
+    unpack_rm_snapshot_ack,
     unpack_replicate,
     unpack_ring_ack,
     unpack_ring_message,
@@ -225,6 +232,9 @@ class FrontEnd(SumServer):
             rm_ip: initial_seen_at for rm_ip in self.rm_ips
         }
         self.rm_sync_pending: set[str] = set()
+        # Geração de processo informada por cada RM. Ela muda a cada
+        # reinicialização, mesmo quando o IPv4 do nó permanece o mesmo.
+        self.rm_generations: dict[str, int] = {}
 
         # A chave é o endereço IP porque o enunciado define o participante por
         # esse campo. A porta UDP serve somente para responder ao datagrama.
@@ -317,19 +327,45 @@ class FrontEnd(SumServer):
                 # thread de monitoração ainda finaliza seu ciclo atual.
                 return
 
-    def _handle_rm_join(self, address: tuple[str, int]) -> None:
-        """Sincroniza um RM antes de adicioná-lo ao conjunto ativo."""
+    def _handle_rm_join(self, data: bytes, address: tuple[str, int]) -> None:
+        """Sincroniza uma geração de RM antes de adicioná-la ao quórum."""
+        try:
+            generation = unpack_rm_join(data)
+        except ProtocolError:
+            return
+
         rm_ip = address[0]
         with self.coord_lock:
-            
-            if rm_ip in self.rm_ips:
-                self.rm_last_seen[rm_ip] = time.monotonic()
-            else:
-                self.rm_sync_pending.add(rm_ip)
-                
+            known_generation = self.rm_generations.get(rm_ip)
+            already_active = (
+                rm_ip in self.rm_ips and known_generation == generation
+            )
+            restarted = rm_ip in self.rm_ips and not already_active
+
+        if already_active:
+            # JOIN duplicado da mesma execução: não reinicializa um RM já
+            # saudável; apenas retransmite a autorização, que é idempotente.
+            try:
+                self.socket.sendto(pack_rm_join_ack(generation), (rm_ip, self.port))
+            except OSError:
+                return
+            return
+
+        if restarted:
+            # O processo anterior desse IP foi substituído. Seus votos não
+            # podem continuar contando até a nova geração receber o snapshot.
+            self.handle_rm_failure(rm_ip)
+
+        with self.coord_lock:
+            self.rm_generations[rm_ip] = generation
+            self.rm_sync_pending.add(rm_ip)
             num_reqs = self.num_reqs
             total_sum = self.total_sum
             next_seq = self.next_commit_seq
+            client_states = {
+                ip: (state.last_req, state.last_num_reqs, state.last_total_sum)
+                for ip, state in self.clients.items()
+            }
 
         print(
             f"{self._timestamp()} FE RM_JOIN_SYNC rm {rm_ip} "
@@ -341,24 +377,37 @@ class FrontEnd(SumServer):
                 num_reqs,
                 total_sum,
                 next_seq,
-                {
-                    ip: (state.last_req, state.last_num_reqs, state.last_total_sum)
-                    for ip, state in self.clients.items()
-                },
+                client_states,
             ),
             (rm_ip, self.port),
         )
 
     def _handle_rm_snapshot_ack(self, data: bytes, address: tuple[str, int]) -> None:
         """Confirma que o RM aplicou o snapshot e o ativa no quorum."""
-        if len(data) != 1 or data[:1] != RM_SNAPSHOT_ACK:
+        try:
+            generation = unpack_rm_snapshot_ack(data)
+        except ProtocolError:
             return
         rm_ip = address[0]
         with self.coord_lock:
-            self.rm_sync_pending.discard(rm_ip)
-            self.rm_ips.add(rm_ip)
-            self.rm_last_seen[rm_ip] = time.monotonic()
+            if self.rm_generations.get(rm_ip) != generation:
+                return
+            newly_active = rm_ip in self.rm_sync_pending
+            if newly_active:
+                self.rm_sync_pending.remove(rm_ip)
+                self.rm_ips.add(rm_ip)
+                self.rm_last_seen[rm_ip] = time.monotonic()
+            elif rm_ip not in self.rm_ips:
+                return
             active_count = len(self.rm_ips)
+
+        try:
+            self.socket.sendto(pack_rm_join_ack(generation), (rm_ip, self.port))
+        except OSError:
+            return
+
+        if not newly_active:
+            return
 
         print(
             f"{self._timestamp()} FE RM_JOIN rm {rm_ip} "
@@ -603,12 +652,10 @@ class FrontEnd(SumServer):
             rm_key = address[0]
 
             if rm_key not in entry["expected_rms"]:
-                print(
-                    f"{self._timestamp()} FE INVALID_RM_ACK "
-                    f"seq_id {ack.seq_id} "
-                    f"sender {rm_key}",
-                    flush=True,
-                )
+                # Uma remoção ou reintegração pode cruzar na rede com o ACK
+                # de uma réplica que pertencia ao conjunto quando a operação
+                # foi enviada. O voto atrasado não pertence mais ao quórum
+                # daquele ``seq_id`` e é descartado silenciosamente.
                 return
 
             # Um novo ACK do mesmo RM substitui o voto anterior,
@@ -970,11 +1017,11 @@ class FrontEnd(SumServer):
                 self._handle_discovery(address)
             elif message_type == SERVER_DISCOVER and len(data) == 1:
                 self._handle_server_discovery(address)
-            elif message_type == RM_JOIN and len(data) == 1:
-                self._handle_rm_join(address)
+            elif message_type == RM_JOIN:
+                self._handle_rm_join(data, address)
             elif message_type == RM_HEARTBEAT and len(data) == 1:
                 self._handle_rm_heartbeat(address)
-            elif message_type == RM_SNAPSHOT_ACK and len(data) == 1:
+            elif message_type == RM_SNAPSHOT_ACK:
                 self._handle_rm_snapshot_ack(data, address)
             elif message_type == RM_LEAVE and len(data) == 1:
                 self._handle_rm_leave(address)
@@ -1000,6 +1047,10 @@ class Replica(SumServer):
         self.fe_ip = fe_ip
         self.rm_ips: set[str] = {own_ip}
         self.synced = False
+        # O snapshot coloca o estado em dia; somente RM_JOIN_ACK permite que a
+        # réplica recém-recuperada vote nas operações multicast.
+        self.active = False
+        self.generation = secrets.randbits(64) or 1
 
         self.num_reqs = 0
         self.total_sum = 0
@@ -1080,17 +1131,24 @@ class Replica(SumServer):
         except ProtocolError:
             return
 
-        # Leitura de fe_ip sob state_lock para acompanhar atualizacao de topologia.
+        # Leitura sob o lock para não aceitar multicast antes de a geração
+        # corrente receber snapshot e autorização explícita do FE.
         with self.state_lock:
             current_fe = self.fe_ip
+            active = self.active
 
-        if address[0] != current_fe:
+        if address[0] != current_fe or not active:
             return
 
         acknowledgements: list[tuple["ReplicateOp", int, int]] = []
         applied_count = 0
 
         with self.state_lock:
+            # O RM pode ter recebido um novo snapshot entre a primeira leitura
+            # acima e a aquisição deste lock. Não deixe a geração desativada
+            # aplicar a operação antiga nessa pequena janela.
+            if not self.active or self.fe_ip != current_fe:
+                return
 
             if op.seq_id == 0 or op.value == 0:
                 return
@@ -1198,30 +1256,33 @@ class Replica(SumServer):
             )
 
     def _join_cluster(self) -> None:
-        """Solicita registro e aguarda snapshot antes de entrar no quorum."""
+        """Repete JOIN até a geração receber snapshot e autorização."""
         
         while not self.stop_event.is_set():
             with self.state_lock:
-                if self.synced:
+                if self.active:
                     return
                 target_fe = self.fe_ip
+                generation = self.generation
             print(
                 f"{self._timestamp()} RM JOIN_REQUEST fe {target_fe}",
                 flush=True,
             )
             try:
-                self.socket.sendto(RM_JOIN, (target_fe, self.port))
+                self.socket.sendto(pack_rm_join(generation), (target_fe, self.port))
             except OSError:
                 return
             self.stop_event.wait(RM_HEARTBEAT_INTERVAL)
 
-    def _handle_rm_snapshot(self, data: bytes) -> None:
+    def _handle_rm_snapshot(self, data: bytes, address: tuple[str, int]) -> None:
         """Substitui o estado local pelo snapshot consolidado do FE."""
         try:
             snapshot = unpack_rm_snapshot(data)
         except ProtocolError:
             return
         with self.state_lock:
+            if address[0] != self.fe_ip:
+                return
             self.num_reqs = snapshot.num_reqs
             self.total_sum = snapshot.total_sum
             self.expected_seq = snapshot.next_seq
@@ -1232,7 +1293,9 @@ class Replica(SumServer):
                 for ip, last_req, last_num_reqs, last_total_sum in snapshot.client_states
             }
             self.synced = True
+            self.active = False
             target_fe = self.fe_ip
+            generation = self.generation
         
         print(
             f"{self._timestamp()} RM SNAPSHOT_APPLIED "
@@ -1241,7 +1304,30 @@ class Replica(SumServer):
             f"expected_seq {snapshot.next_seq}",
             flush=True,
         )
-        self.socket.sendto(RM_SNAPSHOT_ACK, (target_fe, self.port))
+        self.socket.sendto(pack_rm_snapshot_ack(generation), (target_fe, self.port))
+
+    def _handle_rm_join_ack(self, data: bytes, address: tuple[str, int]) -> None:
+        """Ativa somente a geração que o FE acabou de sincronizar."""
+        try:
+            generation = unpack_rm_join_ack(data)
+        except ProtocolError:
+            return
+
+        with self.state_lock:
+            if (
+                address[0] != self.fe_ip
+                or generation != self.generation
+                or not self.synced
+            ):
+                return
+            was_active = self.active
+            self.active = True
+
+        if not was_active:
+            print(
+                f"{self._timestamp()} RM JOIN_ACTIVE fe {address[0]}",
+                flush=True,
+            )
 
     def _handle_topology(self, data: bytes) -> None:
         """Atualiza o FE e a lista do anel recebida do coordenador."""
@@ -1288,11 +1374,12 @@ class Replica(SumServer):
                 current_alive = self.last_alive
                 grace_until = self.leader_grace_until
                 synced = self.synced
-            # Antes de aplicar o snapshot, este nó ainda não faz parte do
-            # conjunto ativo do FE. Um snapshot UDP pode ser retransmitido
-            # algumas vezes durante a entrada; tratá-lo como queda do líder
-            # criaria uma eleição e dois FEs em uma inicialização saudável.
-            if not synced:
+                active = self.active
+            # Antes de aplicar o snapshot e receber a autorização de entrada,
+            # este nó ainda não faz parte do conjunto ativo do FE. Um snapshot
+            # UDP pode ser retransmitido algumas vezes durante a entrada;
+            # tratá-lo como queda do líder criaria uma eleição indevida.
+            if not synced or not active:
                 missed = 0
                 continue
             if time.monotonic() < grace_until:
@@ -1586,12 +1673,16 @@ class Replica(SumServer):
                 f"id {election_id} ip {self.own_ip}",
                 flush=True,
             )
+            # Publique a substituição antes de sinalizar o fim do laço de RM.
+            # Caso contrário, ``serve_forever`` pode observar ``stop_event`` e
+            # retornar ``None`` nesta pequena janela; o FE até seria criado,
+            # mas o chamador não trocaria para o seu laço de atendimento.
+            self.replacement = FrontEnd.from_replica(self)
             self.stop_event.set()
             try:
                 self.multicast_socket.close()
             except OSError:
                 pass
-            self.replacement = FrontEnd.from_replica(self)
             # Publica a transição antes de o laço principal trocar de classe.
             # Isso evita que outro RM inicie uma segunda eleição na pequena
             # janela entre a proclamação e a primeira iteração do novo FE.
@@ -1651,7 +1742,9 @@ class Replica(SumServer):
                     if address[0] == self.fe_ip:
                         self.last_alive = time.monotonic()
             elif message_type == RM_SNAPSHOT:
-                self._handle_rm_snapshot(data)
+                self._handle_rm_snapshot(data, address)
+            elif message_type == RM_JOIN_ACK:
+                self._handle_rm_join_ack(data, address)
             elif message_type == RM_TOPOLOGY:
                 self._handle_topology(data)
             elif message_type == ELECTION:

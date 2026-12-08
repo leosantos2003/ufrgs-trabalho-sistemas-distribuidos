@@ -24,6 +24,13 @@ O snapshot de ingresso passou a incluir, além de `num_reqs`, `total_sum` e
 ele restaura a deduplicação por cliente e um cliente pode continuar no mesmo
 `id_req` após redescobrir o novo FE.
 
+O ingresso é concluído em duas fases: `RM_JOIN` e `RM_SNAPSHOT_ACK` carregam
+uma geração aleatória criada a cada inicialização do processo; depois de
+validar essa geração, o FE devolve `RM_JOIN_ACK`. Até recebê-lo, o RM não
+aplica multicast nem emite votos. Isso impede que um processo reiniciado no
+mesmo IPv4 vote com o acumulador zerado e que um ACK atrasado da execução
+anterior seja contado.
+
 ## Eleição de líder
 
 Os RMs formam um anel lógico ordenado pelo valor numérico do IPv4. Ao perder

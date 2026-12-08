@@ -8,7 +8,18 @@ import time
 import unittest
 
 from cliente import SumClient
-from protocol import DISCOVER, pack_ack, pack_request, unpack_ack
+from protocol import (
+    DISCOVER,
+    pack_ack,
+    pack_replicate,
+    pack_request,
+    pack_rm_join,
+    pack_rm_join_ack,
+    pack_rm_snapshot,
+    pack_rm_snapshot_ack,
+    unpack_ack,
+    unpack_replica_ack,
+)
 from servidor import FrontEnd, Replica, SumServer, discover_fe
 
 
@@ -244,6 +255,118 @@ class Part2IntegrationTest(unittest.TestCase):
             set(promoted.rm_last_seen),
             {"127.0.0.2", "127.0.0.3"},
         )
+
+    def test_restarted_rm_cannot_reuse_its_previous_generation(self) -> None:
+        """ACK atrasado do processo morto não reativa o mesmo IPv4."""
+        front_end = FrontEnd(self.port, "127.0.0.1")
+        self.created.append(front_end)
+        rm_ip = "127.0.0.2"
+        old_generation = 101
+        new_generation = 202
+
+        with front_end.coord_lock:
+            front_end.rm_ips.add(rm_ip)
+            front_end.rm_last_seen[rm_ip] = time.monotonic()
+            front_end.rm_generations[rm_ip] = old_generation
+
+        # A nova geração remove o processo antigo do quórum antes de receber
+        # o snapshot. A confirmação anterior não pode desfazer essa remoção.
+        front_end._handle_rm_join(
+            pack_rm_join(new_generation),
+            (rm_ip, self.port),
+        )
+        self.assertNotIn(rm_ip, front_end.rm_ips)
+        self.assertIn(rm_ip, front_end.rm_sync_pending)
+
+        front_end._handle_rm_snapshot_ack(
+            pack_rm_snapshot_ack(old_generation),
+            (rm_ip, self.port),
+        )
+        self.assertNotIn(rm_ip, front_end.rm_ips)
+
+        front_end._handle_rm_snapshot_ack(
+            pack_rm_snapshot_ack(new_generation),
+            (rm_ip, self.port),
+        )
+        self.assertIn(rm_ip, front_end.rm_ips)
+        self.assertNotIn(rm_ip, front_end.rm_sync_pending)
+
+    def test_replica_waits_for_join_authorization_before_voting(self) -> None:
+        """Um RM sem autorização não aplica multicast nem envia REPLICA_ACK."""
+        front_end = FrontEnd(self.port, "127.0.0.1")
+        replica = Replica(self.port, "127.0.0.1", "127.0.0.2")
+        self.created.extend((front_end, replica))
+        operation = pack_replicate(1, 7, "127.0.0.3", 1)
+
+        front_end.socket.settimeout(0.05)
+        replica._handle_replicate(operation, ("127.0.0.1", self.port))
+        with self.assertRaises(socket.timeout):
+            front_end.socket.recvfrom(64)
+
+        replica._handle_rm_snapshot(
+            pack_rm_snapshot(0, 0, 1),
+            ("127.0.0.1", self.port),
+        )
+        # Consome o SNAPSHOT_ACK que a réplica enviou ao FE.
+        front_end.socket.recvfrom(64)
+        replica._handle_rm_join_ack(
+            pack_rm_join_ack(replica.generation),
+            ("127.0.0.1", self.port),
+        )
+        replica._handle_replicate(operation, ("127.0.0.1", self.port))
+
+        acknowledgement = unpack_replica_ack(front_end.socket.recvfrom(64)[0])
+        self.assertEqual(
+            (acknowledgement.seq_id, acknowledgement.num_reqs, acknowledgement.total_sum),
+            (1, 1, 7),
+        )
+
+    def test_restarted_replica_resyncs_before_processing_new_request(self) -> None:
+        """Reiniciar um RM no mesmo IP não introduz voto com estado zerado."""
+        front_end = FrontEnd(self.port, "127.0.0.1")
+        old_replica = Replica(self.port, "127.0.0.1", "127.0.0.2")
+        survivor = Replica(self.port, "127.0.0.1", "127.0.0.3")
+        self.created.extend((front_end, old_replica, survivor))
+        for server in (front_end, old_replica, survivor):
+            threading.Thread(target=self._run_server, args=(server,), daemon=True).start()
+
+        deadline = time.monotonic() + 2.0
+        while time.monotonic() < deadline and len(front_end.rm_ips) != 2:
+            time.sleep(0.02)
+        self.assertEqual(front_end.rm_ips, {"127.0.0.2", "127.0.0.3"})
+
+        client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        client.bind(("127.0.0.4", 0))
+        client.settimeout(2.0)
+        try:
+            client.sendto(DISCOVER, ("127.0.0.1", self.port))
+            self.assertEqual(client.recvfrom(64)[0], b"S")
+            client.sendto(pack_request(1, 7), ("127.0.0.1", self.port))
+            self.assertEqual(unpack_ack(client.recvfrom(64)[0]).total_sum, 7)
+
+            self._close_server(old_replica)
+            recovered = Replica(self.port, "127.0.0.1", "127.0.0.2")
+            self.created.append(recovered)
+            threading.Thread(target=self._run_server, args=(recovered,), daemon=True).start()
+
+            deadline = time.monotonic() + 3.0
+            while time.monotonic() < deadline and not recovered.active:
+                time.sleep(0.02)
+            self.assertTrue(recovered.active)
+            self.assertEqual(front_end.rm_ips, {"127.0.0.2", "127.0.0.3"})
+
+            client.sendto(pack_request(2, 5), ("127.0.0.1", self.port))
+            acknowledgement = unpack_ack(client.recvfrom(64)[0])
+            self.assertEqual(
+                (
+                    acknowledgement.request_id,
+                    acknowledgement.num_reqs,
+                    acknowledgement.total_sum,
+                ),
+                (2, 2, 12),
+            )
+        finally:
+            client.close()
 
 
 class ClientUdpResetTest(unittest.TestCase):

@@ -106,8 +106,11 @@ REPLICA_ACK: Final[bytes] = b"C"
 # deduplicação stop-and-wait dos clientes após uma falha do líder.
 _REPLICATE = struct.Struct("!cQQ4sQ")
 _REPLICA_ACK = struct.Struct("!cQQQ")
-_RM_JOIN_ACK = struct.Struct("!cQQQ")
-_RM_SNAPSHOT_ACK = struct.Struct("!c")
+# Cada processo de RM recebe uma nova geração ao iniciar.  Ela permite ao FE
+# distinguir a retransmissão de um JOIN antigo de um RM que efetivamente foi
+# reiniciado no mesmo IPv4, e evita que um SNAPSHOT_ACK atrasado ative a
+# geração errada.
+_RM_SESSION = struct.Struct("!cQ")
 
 
 @dataclass(frozen=True)
@@ -127,6 +130,66 @@ class ReplicaAck:
     seq_id: int
     num_reqs: int
     total_sum: int
+
+
+def pack_rm_join(generation: int) -> bytes:
+    """Serializa o pedido de entrada de uma geração de RM."""
+
+    _uint64(generation, "generation")
+    if generation == 0:
+        raise ProtocolError("a geração do RM não pode ser zero")
+    return _RM_SESSION.pack(RM_JOIN, generation)
+
+
+def unpack_rm_join(data: bytes) -> int:
+    """Valida e retorna a geração anunciada em um pedido de entrada."""
+
+    if len(data) != _RM_SESSION.size or data[:1] != RM_JOIN:
+        raise ProtocolError("pedido de entrada de RM inválido")
+    _, generation = _RM_SESSION.unpack(data)
+    if generation == 0:
+        raise ProtocolError("a geração do RM não pode ser zero")
+    return generation
+
+
+def pack_rm_snapshot_ack(generation: int) -> bytes:
+    """Confirma o snapshot da geração de RM indicada."""
+
+    _uint64(generation, "generation")
+    if generation == 0:
+        raise ProtocolError("a geração do RM não pode ser zero")
+    return _RM_SESSION.pack(RM_SNAPSHOT_ACK, generation)
+
+
+def unpack_rm_snapshot_ack(data: bytes) -> int:
+    """Valida e retorna a geração de uma confirmação de snapshot."""
+
+    if len(data) != _RM_SESSION.size or data[:1] != RM_SNAPSHOT_ACK:
+        raise ProtocolError("confirmação de snapshot de RM inválida")
+    _, generation = _RM_SESSION.unpack(data)
+    if generation == 0:
+        raise ProtocolError("a geração do RM não pode ser zero")
+    return generation
+
+
+def pack_rm_join_ack(generation: int) -> bytes:
+    """Autoriza uma geração sincronizada de RM a participar do quórum."""
+
+    _uint64(generation, "generation")
+    if generation == 0:
+        raise ProtocolError("a geração do RM não pode ser zero")
+    return _RM_SESSION.pack(RM_JOIN_ACK, generation)
+
+
+def unpack_rm_join_ack(data: bytes) -> int:
+    """Valida e retorna a geração autorizada pelo FE."""
+
+    if len(data) != _RM_SESSION.size or data[:1] != RM_JOIN_ACK:
+        raise ProtocolError("autorização de entrada de RM inválida")
+    _, generation = _RM_SESSION.unpack(data)
+    if generation == 0:
+        raise ProtocolError("a geração do RM não pode ser zero")
+    return generation
 
 
 def _pack_ip(ip: str, field: str) -> bytes:

@@ -1,0 +1,2775 @@
+
+
+cliente 1:
+
+lrsantos@s-72-204-10:~/Downloads/sisop2$ make check
+python3 -m py_compile protocol.py servidor.py cliente.py
+lrsantos@s-72-204-10:~/Downloads/sisop2$ python3 cliente.py 4000 
+2026-11-26 17:09:05 server_addr 143.54.55.50
+10
+2026-11-26 17:09:24 server 143.54.55.50 SEND id_req 1 value 10
+2026-11-26 17:09:24 server 143.54.55.50 id_req 1 value 10 num_reqs 1 total_sum 10
+5
+2026-11-26 17:11:33 server 143.54.55.50 SEND id_req 2 value 5
+2026-11-26 17:11:33 server 143.54.55.50 id_req 2 value 5 num_reqs 7 total_sum 65
+5
+2026-11-26 17:11:58 server 143.54.55.50 SEND id_req 3 value 5
+2026-11-26 17:11:58 server 143.54.55.50 id_req 3 value 5 num_reqs 14 total_sum 100
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+cliente 2:
+
+lrsantos@s-72-206-06:~/Downloads/sisop2$ make check
+python3 -m py_compile protocol.py servidor.py cliente.py
+lrsantos@s-72-206-06:~/Downloads/sisop2$ python3 cliente.py 4000 
+2026-11-26 17:09:06 server_addr 143.54.55.50
+10
+2026-11-26 17:09:29 server 143.54.55.50 SEND id_req 1 value 10
+2026-11-26 17:09:29 server 143.54.55.50 id_req 1 value 10 num_reqs 2 total_sum 20
+5
+2026-11-26 17:11:34 server 143.54.55.50 SEND id_req 2 value 5
+2026-11-26 17:11:34 server 143.54.55.50 id_req 2 value 5 num_reqs 8 total_sum 70
+5
+2026-11-26 17:11:59 server 143.54.55.50 SEND id_req 3 value 5
+2026-11-26 17:11:59 server 143.54.55.50 id_req 3 value 5 num_reqs 16 total_sum 110
+50
+2026-11-26 17:12:27 server 143.54.55.50 SEND id_req 4 value 50
+2026-11-26 17:12:27 server 143.54.55.50 id_req 4 value 50 num_reqs 23 total_sum 190
+50
+2026-11-26 17:12:30 server 143.54.55.50 SEND id_req 5 value 50
+2026-11-26 17:12:30 server 143.54.55.50 id_req 5 value 50 num_reqs 26 total_sum 250
+50
+2026-11-26 17:12:32 server 143.54.55.50 SEND id_req 6 value 50
+2026-11-26 17:12:32 server 143.54.55.50 id_req 6 value 50 num_reqs 29 total_sum 310
+50
+2026-11-26 17:12:33 server 143.54.55.50 SEND id_req 7 value 50
+2026-11-26 17:12:33 server 143.54.55.50 id_req 7 value 50 num_reqs 34 total_sum 380
+50
+2026-11-26 17:12:34 server 143.54.55.50 SEND id_req 8 value 50
+2026-11-26 17:12:34 server 143.54.55.50 id_req 8 value 50 num_reqs 39 total_sum 450
+50
+2026-11-26 17:12:35 server 143.54.55.50 SEND id_req 9 value 50
+2026-11-26 17:12:35 server 143.54.55.50 id_req 9 value 50 num_reqs 44 total_sum 520
+50
+2026-11-26 17:12:37 server 143.54.55.50 SEND id_req 10 value 50
+2026-11-26 17:12:37 server 143.54.55.50 id_req 10 value 50 num_reqs 50 total_sum 595
+50
+2026-11-26 17:12:39 server 143.54.55.50 SEND id_req 11 value 50
+2026-11-26 17:12:39 server 143.54.55.50 id_req 11 value 50 num_reqs 60 total_sum 690
+50
+2026-11-26 17:12:40 server 143.54.55.50 SEND id_req 12 value 50
+2026-11-26 17:12:40 server 143.54.55.50 id_req 12 value 50 num_reqs 70 total_sum 785
+50
+2026-11-26 17:12:41 server 143.54.55.50 SEND id_req 13 value 50
+2026-11-26 17:12:41 server 143.54.55.50 id_req 13 value 50 num_reqs 80 total_sum 880
+50
+2026-11-26 17:12:42 server 143.54.55.50 SEND id_req 14 value 50
+2026-11-26 17:12:42 server 143.54.55.50 id_req 14 value 50 num_reqs 101 total_sum 1030
+50
+2026-11-26 17:12:45 server 143.54.55.50 SEND id_req 15 value 50
+2026-11-26 17:12:45 server 143.54.55.50 id_req 15 value 50 num_reqs 130 total_sum 1220
+50
+2026-11-26 17:12:47 server 143.54.55.50 SEND id_req 16 value 50
+2026-11-26 17:12:47 server 143.54.55.50 id_req 16 value 50 num_reqs 149 total_sum 1360
+50
+2026-11-26 17:12:48 server 143.54.55.50 SEND id_req 17 value 50
+2026-11-26 17:12:48 server 143.54.55.50 id_req 17 value 50 num_reqs 167 total_sum 1495
+50
+2026-11-26 17:12:50 server 143.54.55.50 SEND id_req 18 value 50
+2026-11-26 17:12:50 server 143.54.55.50 id_req 18 value 50 num_reqs 185 total_sum 1630
+50
+2026-11-26 17:12:52 server 143.54.55.50 SEND id_req 19 value 50
+2026-11-26 17:12:52 server 143.54.55.50 id_req 19 value 50 num_reqs 200 total_sum 1750
+50
+2026-11-26 17:12:53 server 143.54.55.50 SEND id_req 20 value 50
+2026-11-26 17:12:53 server 143.54.55.50 id_req 20 value 50 num_reqs 209 total_sum 1890
+50
+2026-11-26 17:12:54 server 143.54.55.50 SEND id_req 21 value 50
+2026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:54 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:54 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:54 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:54 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:54 server_addr 143.54.55.50
+2026-11-26 17:12:54 server 143.54.55.50 SEND id_req 21 value 50
+2026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:54 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:55 server_addr 143.54.55.50
+2026-11-26 17:12:55 server 143.54.55.50 SEND id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:55 server_addr 143.54.55.50
+2026-11-26 17:12:55 server 143.54.55.50 SEND id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:56 server_addr 143.54.55.50
+2026-11-26 17:12:56 server 143.54.55.50 SEND id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:56 server_addr 143.54.55.50
+2026-11-26 17:12:56 server 143.54.55.50 SEND id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:57 server_addr 143.54.55.50
+2026-11-26 17:12:57 server 143.54.55.50 SEND id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:57 server_addr 143.54.55.50
+2026-11-26 17:12:57 server 143.54.55.50 SEND id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:58 server_addr 143.54.55.50
+2026-11-26 17:12:58 server 143.54.55.50 SEND id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:58 server_addr 143.54.55.50
+2026-11-26 17:12:58 server 143.54.55.50 SEND id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:59 server_addr 143.54.55.50
+2026-11-26 17:12:59 server 143.54.55.50 SEND id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 21 value 50
+2026-11-26 17:12:59 server_addr 143.54.55.50
+2026-11-26 17:12:59 server 143.54.55.50 SEND id_req 21 value 50
+2026-11-26 17:12:59 server 143.54.55.50 id_req 21 value 50 num_reqs 216 total_sum 1970
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+cliente 3:
+
+lrsantos@s-72-206-05:~/Downloads/sisop2$ make check
+python3 -m py_compile protocol.py servidor.py cliente.py
+lrsantos@s-72-206-05:~/Downloads/sisop2$ python3 cliente.py 4000
+2026-11-26 17:09:08 server_addr 143.54.55.50
+10
+2026-11-26 17:09:31 server 143.54.55.50 SEND id_req 1 value 10
+2026-11-26 17:09:31 server 143.54.55.50 id_req 1 value 10 num_reqs 3 total_sum 30
+5
+2026-11-26 17:11:35 server 143.54.55.50 SEND id_req 2 value 5
+2026-11-26 17:11:35 server 143.54.55.50 id_req 2 value 5 num_reqs 9 total_sum 75
+5
+2026-11-26 17:12:01 server 143.54.55.50 SEND id_req 3 value 5
+2026-11-26 17:12:01 server 143.54.55.50 id_req 3 value 5 num_reqs 18 total_sum 120
+^Clrsantos@s-72-206-05:~/Downloads/sisop2$ 
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+cliente 4:
+
+lrsantos@s-72-206-04:~/Downloads/sisop2$ make check
+python3 -m py_compile protocol.py servidor.py cliente.py
+lrsantos@s-72-206-04:~/Downloads/sisop2$ pyth
+python3            python3.10-config  python3.8-config   pythran
+python3.10         python3.8          python3-config     pythran-config
+lrsantos@s-72-206-04:~/Downloads/sisop2$ python3 cliente.py 4000
+2026-11-26 17:09:07 server_addr 143.54.55.50
+10
+2026-11-26 17:09:35 server 143.54.55.50 SEND id_req 1 value 10
+2026-11-26 17:09:35 server 143.54.55.50 id_req 1 value 10 num_reqs 4 total_sum 40
+5     
+2026-11-26 17:11:44 server 143.54.55.50 SEND id_req 2 value 5
+2026-11-26 17:11:44 server 143.54.55.50 id_req 2 value 5 num_reqs 11 total_sum 85
+
+5
+2026-11-26 17:12:01 server 143.54.55.50 SEND id_req 3 value 5
+2026-11-26 17:12:01 server 143.54.55.50 id_req 3 value 5 num_reqs 17 total_sum 115
+5
+2026-11-26 17:12:38 server 143.54.55.50 SEND id_req 4 value 5
+2026-11-26 17:12:38 server 143.54.55.50 id_req 4 value 5 num_reqs 56 total_sum 625
+5
+2026-11-26 17:12:39 server 143.54.55.50 SEND id_req 5 value 5
+2026-11-26 17:12:39 server 143.54.55.50 id_req 5 value 5 num_reqs 58 total_sum 635
+5
+2026-11-26 17:12:39 server 143.54.55.50 SEND id_req 6 value 5
+2026-11-26 17:12:39 server 143.54.55.50 id_req 6 value 5 num_reqs 61 total_sum 695
+5
+2026-11-26 17:12:39 server 143.54.55.50 SEND id_req 7 value 5
+2026-11-26 17:12:39 server 143.54.55.50 id_req 7 value 5 num_reqs 63 total_sum 705
+5
+2026-11-26 17:12:39 server 143.54.55.50 SEND id_req 8 value 5
+2026-11-26 17:12:39 server 143.54.55.50 id_req 8 value 5 num_reqs 64 total_sum 710
+5
+2026-11-26 17:12:39 server 143.54.55.50 SEND id_req 9 value 5
+2026-11-26 17:12:39 server 143.54.55.50 id_req 9 value 5 num_reqs 66 total_sum 720
+5
+2026-11-26 17:12:39 server 143.54.55.50 SEND id_req 10 value 5
+2026-11-26 17:12:39 server 143.54.55.50 id_req 10 value 5 num_reqs 68 total_sum 730
+5
+2026-11-26 17:12:40 server 143.54.55.50 SEND id_req 11 value 5
+2026-11-26 17:12:40 server 143.54.55.50 id_req 11 value 5 num_reqs 69 total_sum 735
+5
+2026-11-26 17:12:40 server 143.54.55.50 SEND id_req 12 value 5
+2026-11-26 17:12:40 server 143.54.55.50 id_req 12 value 5 num_reqs 72 total_sum 795
+5
+2026-11-26 17:12:40 server 143.54.55.50 SEND id_req 13 value 5
+2026-11-26 17:12:40 server 143.54.55.50 id_req 13 value 5 num_reqs 74 total_sum 805
+5
+2026-11-26 17:12:40 server 143.54.55.50 SEND id_req 14 value 5
+2026-11-26 17:12:40 server 143.54.55.50 id_req 14 value 5 num_reqs 75 total_sum 810
+5
+2026-11-26 17:12:40 server 143.54.55.50 SEND id_req 15 value 5
+2026-11-26 17:12:40 server 143.54.55.50 id_req 15 value 5 num_reqs 77 total_sum 820
+5
+2026-11-26 17:12:40 server 143.54.55.50 SEND id_req 16 value 5
+2026-11-26 17:12:40 server 143.54.55.50 id_req 16 value 5 num_reqs 79 total_sum 830
+5
+2026-11-26 17:12:41 server 143.54.55.50 SEND id_req 17 value 5
+2026-11-26 17:12:41 server 143.54.55.50 id_req 17 value 5 num_reqs 82 total_sum 890
+5
+2026-11-26 17:12:41 server 143.54.55.50 SEND id_req 18 value 5
+2026-11-26 17:12:41 server 143.54.55.50 id_req 18 value 5 num_reqs 83 total_sum 895
+5
+2026-11-26 17:12:41 server 143.54.55.50 SEND id_req 19 value 5
+2026-11-26 17:12:41 server 143.54.55.50 id_req 19 value 5 num_reqs 85 total_sum 905
+5
+2026-11-26 17:12:41 server 143.54.55.50 SEND id_req 20 value 5
+2026-11-26 17:12:41 server 143.54.55.50 id_req 20 value 5 num_reqs 87 total_sum 915
+5
+2026-11-26 17:12:41 server 143.54.55.50 SEND id_req 21 value 5
+2026-11-26 17:12:41 server 143.54.55.50 id_req 21 value 5 num_reqs 89 total_sum 925
+5
+2026-11-26 17:12:41 server 143.54.55.50 SEND id_req 22 value 5
+2026-11-26 17:12:41 server 143.54.55.50 id_req 22 value 5 num_reqs 90 total_sum 930
+5
+2026-11-26 17:12:42 server 143.54.55.50 SEND id_req 23 value 5
+2026-11-26 17:12:42 server 143.54.55.50 id_req 23 value 5 num_reqs 92 total_sum 940
+5
+2026-11-26 17:12:42 server 143.54.55.50 SEND id_req 24 value 5
+2026-11-26 17:12:42 server 143.54.55.50 id_req 24 value 5 num_reqs 94 total_sum 950
+5
+2026-11-26 17:12:42 server 143.54.55.50 SEND id_req 25 value 5
+2026-11-26 17:12:42 server 143.54.55.50 id_req 25 value 5 num_reqs 96 total_sum 960
+5
+2026-11-26 17:12:42 server 143.54.55.50 SEND id_req 26 value 5
+2026-11-26 17:12:42 server 143.54.55.50 id_req 26 value 5 num_reqs 97 total_sum 965
+5
+2026-11-26 17:12:42 server 143.54.55.50 SEND id_req 27 value 5
+2026-11-26 17:12:42 server 143.54.55.50 id_req 27 value 5 num_reqs 99 total_sum 975
+5
+2026-11-26 17:12:42 server 143.54.55.50 SEND id_req 28 value 5
+2026-11-26 17:12:42 server 143.54.55.50 id_req 28 value 5 num_reqs 102 total_sum 1035
+5
+2026-11-26 17:12:43 server 143.54.55.50 SEND id_req 29 value 5
+2026-11-26 17:12:43 server 143.54.55.50 id_req 29 value 5 num_reqs 104 total_sum 1045
+5
+2026-11-26 17:12:43 server 143.54.55.50 SEND id_req 30 value 5
+2026-11-26 17:12:43 server 143.54.55.50 id_req 30 value 5 num_reqs 105 total_sum 1050
+5
+2026-11-26 17:12:43 server 143.54.55.50 SEND id_req 31 value 5
+2026-11-26 17:12:43 server 143.54.55.50 id_req 31 value 5 num_reqs 107 total_sum 1060
+5
+2026-11-26 17:12:43 server 143.54.55.50 SEND id_req 32 value 5
+2026-11-26 17:12:43 server 143.54.55.50 id_req 32 value 5 num_reqs 109 total_sum 1070
+5
+2026-11-26 17:12:43 server 143.54.55.50 SEND id_req 33 value 5
+2026-11-26 17:12:43 server 143.54.55.50 id_req 33 value 5 num_reqs 111 total_sum 1080
+5
+2026-11-26 17:12:43 server 143.54.55.50 SEND id_req 34 value 5
+2026-11-26 17:12:43 server 143.54.55.50 id_req 34 value 5 num_reqs 113 total_sum 1090
+5
+2026-11-26 17:12:44 server 143.54.55.50 SEND id_req 35 value 5
+2026-11-26 17:12:44 server 143.54.55.50 id_req 35 value 5 num_reqs 114 total_sum 1095
+5
+2026-11-26 17:12:44 server 143.54.55.50 SEND id_req 36 value 5
+2026-11-26 17:12:44 server 143.54.55.50 id_req 36 value 5 num_reqs 116 total_sum 1105
+5
+2026-11-26 17:12:44 server 143.54.55.50 SEND id_req 37 value 5
+2026-11-26 17:12:44 server 143.54.55.50 id_req 37 value 5 num_reqs 118 total_sum 1115
+5
+2026-11-26 17:12:44 server 143.54.55.50 SEND id_req 38 value 5
+2026-11-26 17:12:44 server 143.54.55.50 id_req 38 value 5 num_reqs 120 total_sum 1125
+5
+2026-11-26 17:12:44 server 143.54.55.50 SEND id_req 39 value 5
+2026-11-26 17:12:44 server 143.54.55.50 id_req 39 value 5 num_reqs 122 total_sum 1135
+5
+2026-11-26 17:12:44 server 143.54.55.50 SEND id_req 40 value 5
+2026-11-26 17:12:44 server 143.54.55.50 id_req 40 value 5 num_reqs 123 total_sum 1140
+5
+2026-11-26 17:12:45 server 143.54.55.50 SEND id_req 41 value 5
+2026-11-26 17:12:45 server 143.54.55.50 id_req 41 value 5 num_reqs 125 total_sum 1150
+5
+2026-11-26 17:12:45 server 143.54.55.50 SEND id_req 42 value 5
+2026-11-26 17:12:45 server 143.54.55.50 id_req 42 value 5 num_reqs 127 total_sum 1160
+5
+2026-11-26 17:12:45 server 143.54.55.50 SEND id_req 43 value 5
+2026-11-26 17:12:45 server 143.54.55.50 id_req 43 value 5 num_reqs 129 total_sum 1170
+5
+2026-11-26 17:12:45 server 143.54.55.50 SEND id_req 44 value 5
+2026-11-26 17:12:45 server 143.54.55.50 id_req 44 value 5 num_reqs 131 total_sum 1225
+5
+2026-11-26 17:12:45 server 143.54.55.50 SEND id_req 45 value 5
+2026-11-26 17:12:45 server 143.54.55.50 id_req 45 value 5 num_reqs 133 total_sum 1235
+5
+2026-11-26 17:12:45 server 143.54.55.50 SEND id_req 46 value 5
+2026-11-26 17:12:45 server 143.54.55.50 id_req 46 value 5 num_reqs 135 total_sum 1245
+5
+2026-11-26 17:12:46 server 143.54.55.50 SEND id_req 47 value 5
+2026-11-26 17:12:46 server 143.54.55.50 id_req 47 value 5 num_reqs 137 total_sum 1255
+5
+2026-11-26 17:12:46 server 143.54.55.50 SEND id_req 48 value 5
+2026-11-26 17:12:46 server 143.54.55.50 id_req 48 value 5 num_reqs 138 total_sum 1260
+5
+2026-11-26 17:12:46 server 143.54.55.50 SEND id_req 49 value 5
+2026-11-26 17:12:46 server 143.54.55.50 id_req 49 value 5 num_reqs 140 total_sum 1270
+5
+2026-11-26 17:12:46 server 143.54.55.50 SEND id_req 50 value 5
+2026-11-26 17:12:46 server 143.54.55.50 id_req 50 value 5 num_reqs 142 total_sum 1280
+5
+2026-11-26 17:12:46 server 143.54.55.50 SEND id_req 51 value 5
+2026-11-26 17:12:46 server 143.54.55.50 id_req 51 value 5 num_reqs 144 total_sum 1290
+5
+2026-11-26 17:12:46 server 143.54.55.50 SEND id_req 52 value 5
+2026-11-26 17:12:46 server 143.54.55.50 id_req 52 value 5 num_reqs 145 total_sum 1295
+5
+2026-11-26 17:12:47 server 143.54.55.50 SEND id_req 53 value 5
+2026-11-26 17:12:47 server 143.54.55.50 id_req 53 value 5 num_reqs 147 total_sum 1305
+5
+2026-11-26 17:12:47 server 143.54.55.50 SEND id_req 54 value 5
+2026-11-26 17:12:47 server 143.54.55.50 id_req 54 value 5 num_reqs 150 total_sum 1365
+5
+2026-11-26 17:12:47 server 143.54.55.50 SEND id_req 55 value 5
+2026-11-26 17:12:47 server 143.54.55.50 id_req 55 value 5 num_reqs 152 total_sum 1375
+5
+2026-11-26 17:12:47 server 143.54.55.50 SEND id_req 56 value 5
+2026-11-26 17:12:47 server 143.54.55.50 id_req 56 value 5 num_reqs 153 total_sum 1380
+5
+2026-11-26 17:12:47 server 143.54.55.50 SEND id_req 57 value 5
+2026-11-26 17:12:47 server 143.54.55.50 id_req 57 value 5 num_reqs 155 total_sum 1390
+5
+2026-11-26 17:12:47 server 143.54.55.50 SEND id_req 58 value 5
+2026-11-26 17:12:47 server 143.54.55.50 id_req 58 value 5 num_reqs 157 total_sum 1400
+5
+2026-11-26 17:12:48 server 143.54.55.50 SEND id_req 59 value 5
+2026-11-26 17:12:48 server 143.54.55.50 id_req 59 value 5 num_reqs 159 total_sum 1410
+5
+2026-11-26 17:12:48 server 143.54.55.50 SEND id_req 60 value 5
+2026-11-26 17:12:48 server 143.54.55.50 id_req 60 value 5 num_reqs 160 total_sum 1415
+5
+2026-11-26 17:12:48 server 143.54.55.50 SEND id_req 61 value 5
+2026-11-26 17:12:48 server 143.54.55.50 id_req 61 value 5 num_reqs 162 total_sum 1425
+5
+2026-11-26 17:12:48 server 143.54.55.50 SEND id_req 62 value 5
+2026-11-26 17:12:48 server 143.54.55.50 id_req 62 value 5 num_reqs 164 total_sum 1435
+5
+2026-11-26 17:12:48 server 143.54.55.50 SEND id_req 63 value 5
+2026-11-26 17:12:48 server 143.54.55.50 id_req 63 value 5 num_reqs 166 total_sum 1445
+5
+2026-11-26 17:12:49 server 143.54.55.50 SEND id_req 64 value 5
+2026-11-26 17:12:49 server 143.54.55.50 id_req 64 value 5 num_reqs 168 total_sum 1500
+5
+2026-11-26 17:12:49 server 143.54.55.50 SEND id_req 65 value 5
+2026-11-26 17:12:49 server 143.54.55.50 id_req 65 value 5 num_reqs 170 total_sum 1510
+5
+2026-11-26 17:12:49 server 143.54.55.50 SEND id_req 66 value 5
+2026-11-26 17:12:49 server 143.54.55.50 id_req 66 value 5 num_reqs 172 total_sum 1520
+5
+2026-11-26 17:12:49 server 143.54.55.50 SEND id_req 67 value 5
+2026-11-26 17:12:49 server 143.54.55.50 id_req 67 value 5 num_reqs 173 total_sum 1525
+5
+2026-11-26 17:12:49 server 143.54.55.50 SEND id_req 68 value 5
+2026-11-26 17:12:49 server 143.54.55.50 id_req 68 value 5 num_reqs 175 total_sum 1535
+5
+2026-11-26 17:12:49 server 143.54.55.50 SEND id_req 69 value 5
+2026-11-26 17:12:49 server 143.54.55.50 id_req 69 value 5 num_reqs 177 total_sum 1545
+5
+2026-11-26 17:12:50 server 143.54.55.50 SEND id_req 70 value 5
+2026-11-26 17:12:50 server 143.54.55.50 id_req 70 value 5 num_reqs 179 total_sum 1555
+5
+2026-11-26 17:12:50 server 143.54.55.50 SEND id_req 71 value 5
+2026-11-26 17:12:50 server 143.54.55.50 id_req 71 value 5 num_reqs 180 total_sum 1560
+5
+2026-11-26 17:12:50 server 143.54.55.50 SEND id_req 72 value 5
+2026-11-26 17:12:50 server 143.54.55.50 id_req 72 value 5 num_reqs 182 total_sum 1570
+5
+2026-11-26 17:12:50 server 143.54.55.50 SEND id_req 73 value 5
+2026-11-26 17:12:50 server 143.54.55.50 id_req 73 value 5 num_reqs 184 total_sum 1580
+5
+2026-11-26 17:12:50 server 143.54.55.50 SEND id_req 74 value 5
+2026-11-26 17:12:50 server 143.54.55.50 id_req 74 value 5 num_reqs 187 total_sum 1640
+5
+2026-11-26 17:12:51 server 143.54.55.50 SEND id_req 75 value 5
+2026-11-26 17:12:51 server 143.54.55.50 id_req 75 value 5 num_reqs 188 total_sum 1645
+5
+2026-11-26 17:12:51 server 143.54.55.50 SEND id_req 76 value 5
+2026-11-26 17:12:51 server 143.54.55.50 id_req 76 value 5 num_reqs 190 total_sum 1655
+5
+2026-11-26 17:12:51 server 143.54.55.50 SEND id_req 77 value 5
+2026-11-26 17:12:51 server 143.54.55.50 id_req 77 value 5 num_reqs 192 total_sum 1665
+5
+2026-11-26 17:12:51 server 143.54.55.50 SEND id_req 78 value 5
+2026-11-26 17:12:51 server 143.54.55.50 id_req 78 value 5 num_reqs 194 total_sum 1675
+5
+2026-11-26 17:12:51 server 143.54.55.50 SEND id_req 79 value 5
+2026-11-26 17:12:51 server 143.54.55.50 id_req 79 value 5 num_reqs 195 total_sum 1680
+5
+2026-11-26 17:12:51 server 143.54.55.50 SEND id_req 80 value 5
+2026-11-26 17:12:51 server 143.54.55.50 id_req 80 value 5 num_reqs 197 total_sum 1690
+5
+2026-11-26 17:12:52 server 143.54.55.50 SEND id_req 81 value 5
+2026-11-26 17:12:52 server 143.54.55.50 id_req 81 value 5 num_reqs 199 total_sum 1700
+5
+2026-11-26 17:12:52 server 143.54.55.50 SEND id_req 82 value 5
+2026-11-26 17:12:52 server 143.54.55.50 id_req 82 value 5 num_reqs 202 total_sum 1760
+5
+2026-11-26 17:12:52 server 143.54.55.50 SEND id_req 83 value 5
+2026-11-26 17:12:52 server 143.54.55.50 id_req 83 value 5 num_reqs 203 total_sum 1765
+5
+2026-11-26 17:12:52 server 143.54.55.50 SEND id_req 84 value 5
+2026-11-26 17:12:52 server 143.54.55.50 id_req 84 value 5 num_reqs 204 total_sum 1770
+5
+2026-11-26 17:12:52 server 143.54.55.50 SEND id_req 85 value 5
+2026-11-26 17:12:52 server 143.54.55.50 id_req 85 value 5 num_reqs 206 total_sum 1830
+5
+2026-11-26 17:12:52 server 143.54.55.50 SEND id_req 86 value 5
+2026-11-26 17:12:52 server 143.54.55.50 id_req 86 value 5 num_reqs 207 total_sum 1835
+5
+2026-11-26 17:12:53 server 143.54.55.50 SEND id_req 87 value 5
+2026-11-26 17:12:53 server 143.54.55.50 id_req 87 value 5 num_reqs 208 total_sum 1840
+5
+2026-11-26 17:12:53 server 143.54.55.50 SEND id_req 88 value 5
+2026-11-26 17:12:53 server 143.54.55.50 id_req 88 value 5 num_reqs 210 total_sum 1895
+5
+2026-11-26 17:12:53 server 143.54.55.50 SEND id_req 89 value 5
+2026-11-26 17:12:53 server 143.54.55.50 id_req 89 value 5 num_reqs 211 total_sum 1900
+5
+2026-11-26 17:12:53 server 143.54.55.50 SEND id_req 90 value 5
+2026-11-26 17:12:53 server 143.54.55.50 id_req 90 value 5 num_reqs 212 total_sum 1905
+5
+2026-11-26 17:12:53 server 143.54.55.50 SEND id_req 91 value 5
+2026-11-26 17:12:53 server 143.54.55.50 id_req 91 value 5 num_reqs 213 total_sum 1910
+5
+2026-11-26 17:12:54 server 143.54.55.50 SEND id_req 92 value 5
+2026-11-26 17:12:54 server 143.54.55.50 id_req 92 value 5 num_reqs 214 total_sum 1915
+5
+2026-11-26 17:12:54 server 143.54.55.50 SEND id_req 93 value 5
+52026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:54 server 143.54.55.50 RESEND id_req 93 value 5
+
+2026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:54 server 143.54.55.50 RESEND id_req 93 value 5
+52026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:54 server 143.54.55.50 RESEND id_req 93 value 5
+
+2026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:54 server 143.54.55.50 RESEND id_req 93 value 5
+52026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:54 server_addr 143.54.55.50
+2026-11-26 17:12:54 server 143.54.55.50 SEND id_req 93 value 5
+
+2026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:54 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:54 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:54 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:55 server_addr 143.54.55.50
+2026-11-26 17:12:55 server 143.54.55.50 SEND id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:55 server_addr 143.54.55.50
+2026-11-26 17:12:55 server 143.54.55.50 SEND id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:55 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:56 server_addr 143.54.55.50
+2026-11-26 17:12:56 server 143.54.55.50 SEND id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:56 server_addr 143.54.55.50
+2026-11-26 17:12:56 server 143.54.55.50 SEND id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:57 server_addr 143.54.55.50
+2026-11-26 17:12:57 server 143.54.55.50 SEND id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:57 server_addr 143.54.55.50
+2026-11-26 17:12:57 server 143.54.55.50 SEND id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:58 server_addr 143.54.55.50
+2026-11-26 17:12:58 server 143.54.55.50 SEND id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:58 server_addr 143.54.55.50
+2026-11-26 17:12:58 server 143.54.55.50 SEND id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:59 server_addr 143.54.55.50
+2026-11-26 17:12:59 server 143.54.55.50 SEND id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:59 server_addr 143.54.55.50
+2026-11-26 17:12:59 server 143.54.55.50 SEND id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 93 value 5
+2026-11-26 17:12:59 server 143.54.55.50 id_req 93 value 5 num_reqs 215 total_sum 1920
+2026-11-26 17:12:59 server 143.54.55.50 SEND id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 id_req 94 value 5 num_reqs 218 total_sum 1980
+2026-11-26 17:12:59 server 143.54.55.50 SEND id_req 95 value 5
+2026-11-26 17:12:59 server 143.54.55.50 id_req 95 value 5 num_reqs 220 total_sum 1990
+2026-11-26 17:12:59 server 143.54.55.50 SEND id_req 96 value 5
+2026-11-26 17:12:59 server 143.54.55.50 id_req 96 value 5 num_reqs 221 total_sum 1995
+^Clrsantos@s-72-206-04:~/Downloads/sisop2$ 
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+cliente 3:
+
+lrsantos@s-72-206-05:~/Downloads/sisop2$ make check
+python3 -m py_compile protocol.py servidor.py cliente.py
+lrsantos@s-72-206-05:~/Downloads/sisop2$ python3 cliente.py 4000
+2026-11-26 17:09:08 server_addr 143.54.55.50
+10
+2026-11-26 17:09:31 server 143.54.55.50 SEND id_req 1 value 10
+2026-11-26 17:09:31 server 143.54.55.50 id_req 1 value 10 num_reqs 3 total_sum 30
+5
+2026-11-26 17:11:35 server 143.54.55.50 SEND id_req 2 value 5
+2026-11-26 17:11:35 server 143.54.55.50 id_req 2 value 5 num_reqs 9 total_sum 75
+5
+2026-11-26 17:12:01 server 143.54.55.50 SEND id_req 3 value 5
+2026-11-26 17:12:01 server 143.54.55.50 id_req 3 value 5 num_reqs 18 total_sum 120
+^Clrsantos@s-72-206-05:~/Downloads/sisop2$
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+cliente: 5
+lrsantos@s-72-206-03:~/Downloads/sisop2$ make check
+python3 -m py_compile protocol.py servidor.py cliente.py
+lrsantos@s-72-206-03:~/Downloads/sisop2$ python3 cliente.py 4000
+2026-11-26 17:09:06 server_addr 143.54.55.50
+10
+2026-11-26 17:09:37 server 143.54.55.50 SEND id_req 1 value 10
+2026-11-26 17:09:37 server 143.54.55.50 id_req 1 value 10 num_reqs 5 total_sum 50
+5
+2026-11-26 17:11:44 server 143.54.55.50 SEND id_req 2 value 5
+2026-11-26 17:11:44 server 143.54.55.50 id_req 2 value 5 num_reqs 12 total_sum 90
+5
+2026-11-26 17:11:59 server 143.54.55.50 SEND id_req 3 value 5
+2026-11-26 17:11:59 server 143.54.55.50 id_req 3 value 5 num_reqs 15 total_sum 105
+^Clrsantos@s-72-206-03:~/Downloads/sisop2$ ^CA
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+cliente: 6
+
+lrsantos@s-72-206-01:~/Downloads/sisop2$ make check
+python3 -m py_compile protocol.py servidor.py cliente.py
+lrsantos@s-72-206-01:~/Downloads/sisop2$ python3 cliente.py 4000
+2026-11-26 17:09:05 server_addr 143.54.55.50
+10
+2026-11-26 17:09:40 server 143.54.55.50 SEND id_req 1 value 10
+2026-11-26 17:09:40 server 143.54.55.50 id_req 1 value 10 num_reqs 6 total_sum 60
+5
+2026-11-26 17:11:42 server 143.54.55.50 SEND id_req 2 value 5
+2026-11-26 17:11:42 server 143.54.55.50 id_req 2 value 5 num_reqs 10 total_sum 80
+5
+2026-11-26 17:11:56 server 143.54.55.50 SEND id_req 3 value 5
+2026-11-26 17:11:56 server 143.54.55.50 id_req 3 value 5 num_reqs 13 total_sum 95
+5
+2026-11-26 17:12:25 server 143.54.55.50 SEND id_req 4 value 5
+2026-11-26 17:12:25 server 143.54.55.50 id_req 4 value 5 num_reqs 19 total_sum 125
+5
+2026-11-26 17:12:26 server 143.54.55.50 SEND id_req 5 value 5
+2026-11-26 17:12:26 server 143.54.55.50 id_req 5 value 5 num_reqs 20 total_sum 130
+5
+2026-11-26 17:12:27 server 143.54.55.50 SEND id_req 6 value 5
+2026-11-26 17:12:27 server 143.54.55.50 id_req 6 value 5 num_reqs 21 total_sum 135
+5
+2026-11-26 17:12:27 server 143.54.55.50 SEND id_req 7 value 5
+2026-11-26 17:12:27 server 143.54.55.50 id_req 7 value 5 num_reqs 22 total_sum 140
+5
+2026-11-26 17:12:28 server 143.54.55.50 SEND id_req 8 value 5
+2026-11-26 17:12:28 server 143.54.55.50 id_req 8 value 5 num_reqs 24 total_sum 195
+5
+2026-11-26 17:12:30 server 143.54.55.50 SEND id_req 9 value 5
+2026-11-26 17:12:30 server 143.54.55.50 id_req 9 value 5 num_reqs 25 total_sum 200
+5
+2026-11-26 17:12:31 server 143.54.55.50 SEND id_req 10 value 5
+2026-11-26 17:12:31 server 143.54.55.50 id_req 10 value 5 num_reqs 27 total_sum 255
+5
+2026-11-26 17:12:31 server 143.54.55.50 SEND id_req 11 value 5
+2026-11-26 17:12:31 server 143.54.55.50 id_req 11 value 5 num_reqs 28 total_sum 260
+5
+2026-11-26 17:12:32 server 143.54.55.50 SEND id_req 12 value 5
+2026-11-26 17:12:32 server 143.54.55.50 id_req 12 value 5 num_reqs 30 total_sum 315
+5
+2026-11-26 17:12:32 server 143.54.55.50 SEND id_req 13 value 5
+2026-11-26 17:12:32 server 143.54.55.50 id_req 13 value 5 num_reqs 31 total_sum 320
+5
+2026-11-26 17:12:33 server 143.54.55.50 SEND id_req 14 value 5
+2026-11-26 17:12:33 server 143.54.55.50 id_req 14 value 5 num_reqs 32 total_sum 325
+5
+2026-11-26 17:12:33 server 143.54.55.50 SEND id_req 15 value 5
+2026-11-26 17:12:33 server 143.54.55.50 id_req 15 value 5 num_reqs 33 total_sum 330
+5
+2026-11-26 17:12:33 server 143.54.55.50 SEND id_req 16 value 5
+2026-11-26 17:12:33 server 143.54.55.50 id_req 16 value 5 num_reqs 35 total_sum 385
+5
+2026-11-26 17:12:34 server 143.54.55.50 SEND id_req 17 value 5
+2026-11-26 17:12:34 server 143.54.55.50 id_req 17 value 5 num_reqs 36 total_sum 390
+5
+2026-11-26 17:12:34 server 143.54.55.50 SEND id_req 18 value 5
+2026-11-26 17:12:34 server 143.54.55.50 id_req 18 value 5 num_reqs 37 total_sum 395
+5
+2026-11-26 17:12:34 server 143.54.55.50 SEND id_req 19 value 5
+2026-11-26 17:12:34 server 143.54.55.50 id_req 19 value 5 num_reqs 38 total_sum 400
+5
+2026-11-26 17:12:34 server 143.54.55.50 SEND id_req 20 value 5
+2026-11-26 17:12:34 server 143.54.55.50 id_req 20 value 5 num_reqs 40 total_sum 455
+5
+2026-11-26 17:12:35 server 143.54.55.50 SEND id_req 21 value 5
+2026-11-26 17:12:35 server 143.54.55.50 id_req 21 value 5 num_reqs 41 total_sum 460
+5
+2026-11-26 17:12:35 server 143.54.55.50 SEND id_req 22 value 5
+2026-11-26 17:12:35 server 143.54.55.50 id_req 22 value 5 num_reqs 42 total_sum 465
+5
+2026-11-26 17:12:35 server 143.54.55.50 SEND id_req 23 value 5
+2026-11-26 17:12:35 server 143.54.55.50 id_req 23 value 5 num_reqs 43 total_sum 470
+5
+2026-11-26 17:12:36 server 143.54.55.50 SEND id_req 24 value 5
+2026-11-26 17:12:36 server 143.54.55.50 id_req 24 value 5 num_reqs 45 total_sum 525
+5
+2026-11-26 17:12:36 server 143.54.55.50 SEND id_req 25 value 5
+2026-11-26 17:12:36 server 143.54.55.50 id_req 25 value 5 num_reqs 46 total_sum 530
+5
+2026-11-26 17:12:36 server 143.54.55.50 SEND id_req 26 value 5
+2026-11-26 17:12:36 server 143.54.55.50 id_req 26 value 5 num_reqs 47 total_sum 535
+5
+2026-11-26 17:12:36 server 143.54.55.50 SEND id_req 27 value 5
+2026-11-26 17:12:36 server 143.54.55.50 id_req 27 value 5 num_reqs 48 total_sum 540
+5
+2026-11-26 17:12:37 server 143.54.55.50 SEND id_req 28 value 5
+2026-11-26 17:12:37 server 143.54.55.50 id_req 28 value 5 num_reqs 49 total_sum 545
+5
+2026-11-26 17:12:37 server 143.54.55.50 SEND id_req 29 value 5
+2026-11-26 17:12:37 server 143.54.55.50 id_req 29 value 5 num_reqs 51 total_sum 600
+5
+2026-11-26 17:12:37 server 143.54.55.50 SEND id_req 30 value 5
+2026-11-26 17:12:37 server 143.54.55.50 id_req 30 value 5 num_reqs 52 total_sum 605
+5
+2026-11-26 17:12:37 server 143.54.55.50 SEND id_req 31 value 5
+2026-11-26 17:12:37 server 143.54.55.50 id_req 31 value 5 num_reqs 53 total_sum 610
+5
+2026-11-26 17:12:38 server 143.54.55.50 SEND id_req 32 value 5
+2026-11-26 17:12:38 server 143.54.55.50 id_req 32 value 5 num_reqs 54 total_sum 615
+5
+2026-11-26 17:12:38 server 143.54.55.50 SEND id_req 33 value 5
+2026-11-26 17:12:38 server 143.54.55.50 id_req 33 value 5 num_reqs 55 total_sum 620
+5
+2026-11-26 17:12:38 server 143.54.55.50 SEND id_req 34 value 5
+2026-11-26 17:12:38 server 143.54.55.50 id_req 34 value 5 num_reqs 57 total_sum 630
+5
+2026-11-26 17:12:39 server 143.54.55.50 SEND id_req 35 value 5
+2026-11-26 17:12:39 server 143.54.55.50 id_req 35 value 5 num_reqs 59 total_sum 640
+5
+2026-11-26 17:12:39 server 143.54.55.50 SEND id_req 36 value 5
+2026-11-26 17:12:39 server 143.54.55.50 id_req 36 value 5 num_reqs 62 total_sum 700
+5
+2026-11-26 17:12:39 server 143.54.55.50 SEND id_req 37 value 5
+2026-11-26 17:12:39 server 143.54.55.50 id_req 37 value 5 num_reqs 65 total_sum 715
+5
+2026-11-26 17:12:39 server 143.54.55.50 SEND id_req 38 value 5
+2026-11-26 17:12:39 server 143.54.55.50 id_req 38 value 5 num_reqs 67 total_sum 725
+5
+2026-11-26 17:12:40 server 143.54.55.50 SEND id_req 39 value 5
+2026-11-26 17:12:40 server 143.54.55.50 id_req 39 value 5 num_reqs 71 total_sum 790
+5
+2026-11-26 17:12:40 server 143.54.55.50 SEND id_req 40 value 5
+2026-11-26 17:12:40 server 143.54.55.50 id_req 40 value 5 num_reqs 73 total_sum 800
+5
+2026-11-26 17:12:40 server 143.54.55.50 SEND id_req 41 value 5
+2026-11-26 17:12:40 server 143.54.55.50 id_req 41 value 5 num_reqs 76 total_sum 815
+5
+2026-11-26 17:12:40 server 143.54.55.50 SEND id_req 42 value 5
+2026-11-26 17:12:40 server 143.54.55.50 id_req 42 value 5 num_reqs 78 total_sum 825
+5
+2026-11-26 17:12:41 server 143.54.55.50 SEND id_req 43 value 5
+2026-11-26 17:12:41 server 143.54.55.50 id_req 43 value 5 num_reqs 81 total_sum 885
+5
+2026-11-26 17:12:41 server 143.54.55.50 SEND id_req 44 value 5
+2026-11-26 17:12:41 server 143.54.55.50 id_req 44 value 5 num_reqs 84 total_sum 900
+5
+2026-11-26 17:12:41 server 143.54.55.50 SEND id_req 45 value 5
+2026-11-26 17:12:41 server 143.54.55.50 id_req 45 value 5 num_reqs 86 total_sum 910
+5
+2026-11-26 17:12:41 server 143.54.55.50 SEND id_req 46 value 5
+2026-11-26 17:12:41 server 143.54.55.50 id_req 46 value 5 num_reqs 88 total_sum 920
+5
+2026-11-26 17:12:41 server 143.54.55.50 SEND id_req 47 value 5
+2026-11-26 17:12:41 server 143.54.55.50 id_req 47 value 5 num_reqs 91 total_sum 935
+5
+2026-11-26 17:12:42 server 143.54.55.50 SEND id_req 48 value 5
+2026-11-26 17:12:42 server 143.54.55.50 id_req 48 value 5 num_reqs 93 total_sum 945
+5
+2026-11-26 17:12:42 server 143.54.55.50 SEND id_req 49 value 5
+2026-11-26 17:12:42 server 143.54.55.50 id_req 49 value 5 num_reqs 95 total_sum 955
+5
+2026-11-26 17:12:42 server 143.54.55.50 SEND id_req 50 value 5
+2026-11-26 17:12:42 server 143.54.55.50 id_req 50 value 5 num_reqs 98 total_sum 970
+5
+2026-11-26 17:12:42 server 143.54.55.50 SEND id_req 51 value 5
+2026-11-26 17:12:42 server 143.54.55.50 id_req 51 value 5 num_reqs 100 total_sum 980
+5
+2026-11-26 17:12:43 server 143.54.55.50 SEND id_req 52 value 5
+2026-11-26 17:12:43 server 143.54.55.50 id_req 52 value 5 num_reqs 103 total_sum 1040
+5
+2026-11-26 17:12:43 server 143.54.55.50 SEND id_req 53 value 5
+2026-11-26 17:12:43 server 143.54.55.50 id_req 53 value 5 num_reqs 106 total_sum 1055
+5
+2026-11-26 17:12:43 server 143.54.55.50 SEND id_req 54 value 5
+2026-11-26 17:12:43 server 143.54.55.50 id_req 54 value 5 num_reqs 108 total_sum 1065
+5
+2026-11-26 17:12:43 server 143.54.55.50 SEND id_req 55 value 5
+2026-11-26 17:12:43 server 143.54.55.50 id_req 55 value 5 num_reqs 110 total_sum 1075
+5
+2026-11-26 17:12:43 server 143.54.55.50 SEND id_req 56 value 5
+2026-11-26 17:12:43 server 143.54.55.50 id_req 56 value 5 num_reqs 112 total_sum 1085
+5
+2026-11-26 17:12:44 server 143.54.55.50 SEND id_req 57 value 5
+2026-11-26 17:12:44 server 143.54.55.50 id_req 57 value 5 num_reqs 115 total_sum 1100
+5
+2026-11-26 17:12:44 server 143.54.55.50 SEND id_req 58 value 5
+2026-11-26 17:12:44 server 143.54.55.50 id_req 58 value 5 num_reqs 117 total_sum 1110
+5
+2026-11-26 17:12:44 server 143.54.55.50 SEND id_req 59 value 5
+2026-11-26 17:12:44 server 143.54.55.50 id_req 59 value 5 num_reqs 119 total_sum 1120
+5
+2026-11-26 17:12:44 server 143.54.55.50 SEND id_req 60 value 5
+2026-11-26 17:12:44 server 143.54.55.50 id_req 60 value 5 num_reqs 121 total_sum 1130
+5
+2026-11-26 17:12:44 server 143.54.55.50 SEND id_req 61 value 5
+2026-11-26 17:12:44 server 143.54.55.50 id_req 61 value 5 num_reqs 124 total_sum 1145
+5
+2026-11-26 17:12:45 server 143.54.55.50 SEND id_req 62 value 5
+2026-11-26 17:12:45 server 143.54.55.50 id_req 62 value 5 num_reqs 126 total_sum 1155
+5
+2026-11-26 17:12:45 server 143.54.55.50 SEND id_req 63 value 5
+2026-11-26 17:12:45 server 143.54.55.50 id_req 63 value 5 num_reqs 128 total_sum 1165
+5
+2026-11-26 17:12:45 server 143.54.55.50 SEND id_req 64 value 5
+2026-11-26 17:12:45 server 143.54.55.50 id_req 64 value 5 num_reqs 132 total_sum 1230
+5
+2026-11-26 17:12:45 server 143.54.55.50 SEND id_req 65 value 5
+2026-11-26 17:12:45 server 143.54.55.50 id_req 65 value 5 num_reqs 134 total_sum 1240
+5
+2026-11-26 17:12:46 server 143.54.55.50 SEND id_req 66 value 5
+2026-11-26 17:12:46 server 143.54.55.50 id_req 66 value 5 num_reqs 136 total_sum 1250
+5
+2026-11-26 17:12:46 server 143.54.55.50 SEND id_req 67 value 5
+2026-11-26 17:12:46 server 143.54.55.50 id_req 67 value 5 num_reqs 139 total_sum 1265
+5
+2026-11-26 17:12:46 server 143.54.55.50 SEND id_req 68 value 5
+2026-11-26 17:12:46 server 143.54.55.50 id_req 68 value 5 num_reqs 141 total_sum 1275
+5
+2026-11-26 17:12:46 server 143.54.55.50 SEND id_req 69 value 5
+2026-11-26 17:12:46 server 143.54.55.50 id_req 69 value 5 num_reqs 143 total_sum 1285
+5
+2026-11-26 17:12:46 server 143.54.55.50 SEND id_req 70 value 5
+2026-11-26 17:12:46 server 143.54.55.50 id_req 70 value 5 num_reqs 146 total_sum 1300
+5
+2026-11-26 17:12:47 server 143.54.55.50 SEND id_req 71 value 5
+2026-11-26 17:12:47 server 143.54.55.50 id_req 71 value 5 num_reqs 148 total_sum 1310
+5
+2026-11-26 17:12:47 server 143.54.55.50 SEND id_req 72 value 5
+2026-11-26 17:12:47 server 143.54.55.50 id_req 72 value 5 num_reqs 151 total_sum 1370
+5
+2026-11-26 17:12:47 server 143.54.55.50 SEND id_req 73 value 5
+2026-11-26 17:12:47 server 143.54.55.50 id_req 73 value 5 num_reqs 154 total_sum 1385
+5
+2026-11-26 17:12:47 server 143.54.55.50 SEND id_req 74 value 5
+2026-11-26 17:12:47 server 143.54.55.50 id_req 74 value 5 num_reqs 156 total_sum 1395
+5
+2026-11-26 17:12:48 server 143.54.55.50 SEND id_req 75 value 5
+2026-11-26 17:12:48 server 143.54.55.50 id_req 75 value 5 num_reqs 158 total_sum 1405
+5
+2026-11-26 17:12:48 server 143.54.55.50 SEND id_req 76 value 5
+2026-11-26 17:12:48 server 143.54.55.50 id_req 76 value 5 num_reqs 161 total_sum 1420
+5
+2026-11-26 17:12:48 server 143.54.55.50 SEND id_req 77 value 5
+2026-11-26 17:12:48 server 143.54.55.50 id_req 77 value 5 num_reqs 163 total_sum 1430
+5
+2026-11-26 17:12:48 server 143.54.55.50 SEND id_req 78 value 5
+2026-11-26 17:12:48 server 143.54.55.50 id_req 78 value 5 num_reqs 165 total_sum 1440
+5
+2026-11-26 17:12:49 server 143.54.55.50 SEND id_req 79 value 5
+2026-11-26 17:12:49 server 143.54.55.50 id_req 79 value 5 num_reqs 169 total_sum 1505
+5
+2026-11-26 17:12:49 server 143.54.55.50 SEND id_req 80 value 5
+2026-11-26 17:12:49 server 143.54.55.50 id_req 80 value 5 num_reqs 171 total_sum 1515
+5
+2026-11-26 17:12:49 server 143.54.55.50 SEND id_req 81 value 5
+2026-11-26 17:12:49 server 143.54.55.50 id_req 81 value 5 num_reqs 174 total_sum 1530
+5
+2026-11-26 17:12:49 server 143.54.55.50 SEND id_req 82 value 5
+2026-11-26 17:12:49 server 143.54.55.50 id_req 82 value 5 num_reqs 176 total_sum 1540
+5
+2026-11-26 17:12:50 server 143.54.55.50 SEND id_req 83 value 5
+2026-11-26 17:12:50 server 143.54.55.50 id_req 83 value 5 num_reqs 178 total_sum 1550
+5
+2026-11-26 17:12:50 server 143.54.55.50 SEND id_req 84 value 5
+2026-11-26 17:12:50 server 143.54.55.50 id_req 84 value 5 num_reqs 181 total_sum 1565
+5
+2026-11-26 17:12:50 server 143.54.55.50 SEND id_req 85 value 5
+2026-11-26 17:12:50 server 143.54.55.50 id_req 85 value 5 num_reqs 183 total_sum 1575
+5
+2026-11-26 17:12:50 server 143.54.55.50 SEND id_req 86 value 5
+2026-11-26 17:12:50 server 143.54.55.50 id_req 86 value 5 num_reqs 186 total_sum 1635
+5
+2026-11-26 17:12:51 server 143.54.55.50 SEND id_req 87 value 5
+2026-11-26 17:12:51 server 143.54.55.50 id_req 87 value 5 num_reqs 189 total_sum 1650
+5
+2026-11-26 17:12:51 server 143.54.55.50 SEND id_req 88 value 5
+2026-11-26 17:12:51 server 143.54.55.50 id_req 88 value 5 num_reqs 191 total_sum 1660
+5
+2026-11-26 17:12:51 server 143.54.55.50 SEND id_req 89 value 5
+2026-11-26 17:12:51 server 143.54.55.50 id_req 89 value 5 num_reqs 193 total_sum 1670
+5
+2026-11-26 17:12:51 server 143.54.55.50 SEND id_req 90 value 5
+2026-11-26 17:12:51 server 143.54.55.50 id_req 90 value 5 num_reqs 196 total_sum 1685
+5
+2026-11-26 17:12:51 server 143.54.55.50 SEND id_req 91 value 5
+2026-11-26 17:12:51 server 143.54.55.50 id_req 91 value 5 num_reqs 198 total_sum 1695
+5
+2026-11-26 17:12:52 server 143.54.55.50 SEND id_req 92 value 5
+2026-11-26 17:12:52 server 143.54.55.50 id_req 92 value 5 num_reqs 201 total_sum 1755
+55
+2026-11-26 17:12:52 server 143.54.55.50 SEND id_req 93 value 55
+2026-11-26 17:12:52 server 143.54.55.50 id_req 93 value 55 num_reqs 205 total_sum 1825
+5
+2026-11-26 17:12:56 server 143.54.55.50 SEND id_req 94 value 5
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 94 value 5
+52026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 94 value 5
+
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:56 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:56 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:56 server_addr 143.54.55.50
+2026-11-26 17:12:56 server 143.54.55.50 SEND id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:57 server_addr 143.54.55.50
+2026-11-26 17:12:57 server 143.54.55.50 SEND id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:57 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:57 server_addr 143.54.55.50
+2026-11-26 17:12:57 server 143.54.55.50 SEND id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:58 server_addr 143.54.55.50
+2026-11-26 17:12:58 server 143.54.55.50 SEND id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:58 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:58 server_addr 143.54.55.50
+2026-11-26 17:12:58 server 143.54.55.50 SEND id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:59 server_addr 143.54.55.50
+2026-11-26 17:12:59 server 143.54.55.50 SEND id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 TIMEOUT id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 RESEND id_req 94 value 5
+2026-11-26 17:12:59 server 143.54.55.50 id_req 94 value 5 num_reqs 217 total_sum 1975
+2026-11-26 17:12:59 server 143.54.55.50 SEND id_req 95 value 5
+2026-11-26 17:12:59 server 143.54.55.50 id_req 95 value 5 num_reqs 219 total_sum 1985
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+serrvidor 1:
+
+lrsantos@s-72-206-11:~/Downloads/sisop2$ make check
+python3 -m py_compile protocol.py servidor.py cliente.py
+lrsantos@s-72-206-11:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:07:04 SERVER DISCOVERY: no FE found, self-proclaim FE ip 143.54.55.50
+2026-11-26 17:07:26 FE RM_JOIN_SYNC rm 143.54.55.51 num_reqs 0 total_sum 0 next_seq 1
+2026-11-26 17:07:26 FE RM_JOIN rm 143.54.55.51 active_rms 1
+2026-11-26 17:07:27 FE RM_JOIN_SYNC rm 143.54.55.52 num_reqs 0 total_sum 0 next_seq 1
+2026-11-26 17:07:27 FE RM_JOIN rm 143.54.55.52 active_rms 2
+2026-11-26 17:07:38 FE RM_JOIN_SYNC rm 143.54.55.40 num_reqs 0 total_sum 0 next_seq 1
+2026-11-26 17:07:38 FE RM_JOIN rm 143.54.55.40 active_rms 3
+2026-11-26 17:09:24 FE DISPATCH seq_id 1 client 143.54.55.46 id_req 1 value 10
+2026-11-26 17:09:24 FE QUORUM_READY seq_id 1 votes 2/2
+2026-11-26 17:09:24 FE QUORUM seq_id 1 client 143.54.55.46 id_req 1 value 10 quorum 2/2 (expected_rms 3) num_reqs 1 total_sum 10
+2026-11-26 17:09:29 FE DISPATCH seq_id 2 client 143.54.55.45 id_req 1 value 10
+2026-11-26 17:09:29 FE QUORUM_READY seq_id 2 votes 2/2
+2026-11-26 17:09:29 FE QUORUM seq_id 2 client 143.54.55.45 id_req 1 value 10 quorum 2/2 (expected_rms 3) num_reqs 2 total_sum 20
+2026-11-26 17:09:31 FE DISPATCH seq_id 3 client 143.54.55.44 id_req 1 value 10
+2026-11-26 17:09:31 FE QUORUM_READY seq_id 3 votes 2/2
+2026-11-26 17:09:31 FE QUORUM seq_id 3 client 143.54.55.44 id_req 1 value 10 quorum 2/2 (expected_rms 3) num_reqs 3 total_sum 30
+2026-11-26 17:09:35 FE DISPATCH seq_id 4 client 143.54.55.43 id_req 1 value 10
+2026-11-26 17:09:35 FE QUORUM_READY seq_id 4 votes 2/2
+2026-11-26 17:09:35 FE QUORUM seq_id 4 client 143.54.55.43 id_req 1 value 10 quorum 2/2 (expected_rms 3) num_reqs 4 total_sum 40
+2026-11-26 17:09:37 FE DISPATCH seq_id 5 client 143.54.55.42 id_req 1 value 10
+2026-11-26 17:09:37 FE QUORUM_READY seq_id 5 votes 2/2
+2026-11-26 17:09:37 FE QUORUM seq_id 5 client 143.54.55.42 id_req 1 value 10 quorum 2/2 (expected_rms 3) num_reqs 5 total_sum 50
+2026-11-26 17:09:40 FE DISPATCH seq_id 6 client 143.54.55.41 id_req 1 value 10
+2026-11-26 17:09:40 FE QUORUM_READY seq_id 6 votes 2/2
+2026-11-26 17:09:40 FE QUORUM seq_id 6 client 143.54.55.41 id_req 1 value 10 quorum 2/2 (expected_rms 3) num_reqs 6 total_sum 60
+2026-11-26 17:11:33 FE DISPATCH seq_id 7 client 143.54.55.46 id_req 2 value 5
+2026-11-26 17:11:33 FE QUORUM_READY seq_id 7 votes 2/2
+2026-11-26 17:11:33 FE QUORUM seq_id 7 client 143.54.55.46 id_req 2 value 5 quorum 2/2 (expected_rms 3) num_reqs 7 total_sum 65
+2026-11-26 17:11:34 FE DISPATCH seq_id 8 client 143.54.55.45 id_req 2 value 5
+2026-11-26 17:11:34 FE QUORUM_READY seq_id 8 votes 2/2
+2026-11-26 17:11:34 FE QUORUM seq_id 8 client 143.54.55.45 id_req 2 value 5 quorum 2/2 (expected_rms 3) num_reqs 8 total_sum 70
+2026-11-26 17:11:34 FE RM_FAILURE rm 143.54.55.52 active_rms 2
+2026-11-26 17:11:35 FE DISPATCH seq_id 9 client 143.54.55.44 id_req 2 value 5
+2026-11-26 17:11:35 FE QUORUM_READY seq_id 9 votes 2/2
+2026-11-26 17:11:35 FE QUORUM seq_id 9 client 143.54.55.44 id_req 2 value 5 quorum 2/2 (expected_rms 2) num_reqs 9 total_sum 75
+2026-11-26 17:11:37 FE RM_JOIN_SYNC rm 143.54.55.52 num_reqs 9 total_sum 75 next_seq 10
+2026-11-26 17:11:37 FE RM_JOIN rm 143.54.55.52 active_rms 3
+2026-11-26 17:11:42 FE DISPATCH seq_id 10 client 143.54.55.41 id_req 2 value 5
+2026-11-26 17:11:42 FE QUORUM_READY seq_id 10 votes 2/2
+2026-11-26 17:11:42 FE QUORUM seq_id 10 client 143.54.55.41 id_req 2 value 5 quorum 2/2 (expected_rms 3) num_reqs 10 total_sum 80
+2026-11-26 17:11:44 FE DISPATCH seq_id 11 client 143.54.55.43 id_req 2 value 5
+2026-11-26 17:11:44 FE QUORUM_READY seq_id 11 votes 2/2
+2026-11-26 17:11:44 FE QUORUM seq_id 11 client 143.54.55.43 id_req 2 value 5 quorum 2/2 (expected_rms 3) num_reqs 11 total_sum 85
+2026-11-26 17:11:44 FE DISPATCH seq_id 12 client 143.54.55.42 id_req 2 value 5
+2026-11-26 17:11:44 FE QUORUM_READY seq_id 12 votes 2/2
+2026-11-26 17:11:44 FE QUORUM seq_id 12 client 143.54.55.42 id_req 2 value 5 quorum 2/2 (expected_rms 3) num_reqs 12 total_sum 90
+2026-11-26 17:11:56 FE DISPATCH seq_id 13 client 143.54.55.41 id_req 3 value 5
+2026-11-26 17:11:56 FE QUORUM_READY seq_id 13 votes 2/2
+2026-11-26 17:11:56 FE QUORUM seq_id 13 client 143.54.55.41 id_req 3 value 5 quorum 2/2 (expected_rms 3) num_reqs 13 total_sum 95
+2026-11-26 17:11:58 FE DISPATCH seq_id 14 client 143.54.55.46 id_req 3 value 5
+2026-11-26 17:11:58 FE QUORUM_READY seq_id 14 votes 2/2
+2026-11-26 17:11:58 FE QUORUM seq_id 14 client 143.54.55.46 id_req 3 value 5 quorum 2/2 (expected_rms 3) num_reqs 14 total_sum 100
+2026-11-26 17:11:59 FE DISPATCH seq_id 15 client 143.54.55.42 id_req 3 value 5
+2026-11-26 17:11:59 FE QUORUM_READY seq_id 15 votes 2/2
+2026-11-26 17:11:59 FE QUORUM seq_id 15 client 143.54.55.42 id_req 3 value 5 quorum 2/2 (expected_rms 3) num_reqs 15 total_sum 105
+2026-11-26 17:11:59 FE DISPATCH seq_id 16 client 143.54.55.45 id_req 3 value 5
+2026-11-26 17:11:59 FE QUORUM_READY seq_id 16 votes 2/2
+2026-11-26 17:11:59 FE QUORUM seq_id 16 client 143.54.55.45 id_req 3 value 5 quorum 2/2 (expected_rms 3) num_reqs 16 total_sum 110
+2026-11-26 17:12:00 FE RM_FAILURE rm 143.54.55.51 active_rms 2
+2026-11-26 17:12:01 FE DISPATCH seq_id 17 client 143.54.55.43 id_req 3 value 5
+2026-11-26 17:12:01 FE QUORUM_READY seq_id 17 votes 2/2
+2026-11-26 17:12:01 FE QUORUM seq_id 17 client 143.54.55.43 id_req 3 value 5 quorum 2/2 (expected_rms 2) num_reqs 17 total_sum 115
+2026-11-26 17:12:01 FE DISPATCH seq_id 18 client 143.54.55.44 id_req 3 value 5
+2026-11-26 17:12:01 FE QUORUM_READY seq_id 18 votes 2/2
+2026-11-26 17:12:01 FE QUORUM seq_id 18 client 143.54.55.44 id_req 3 value 5 quorum 2/2 (expected_rms 2) num_reqs 18 total_sum 120
+2026-11-26 17:12:02 FE RM_JOIN_SYNC rm 143.54.55.51 num_reqs 18 total_sum 120 next_seq 19
+2026-11-26 17:12:02 FE RM_JOIN rm 143.54.55.51 active_rms 3
+2026-11-26 17:12:05 FE RM_FAILURE rm 143.54.55.52 active_rms 2
+2026-11-26 17:12:06 FE RM_JOIN_SYNC rm 143.54.55.52 num_reqs 18 total_sum 120 next_seq 19
+2026-11-26 17:12:06 FE RM_JOIN rm 143.54.55.52 active_rms 3
+2026-11-26 17:12:25 FE DISPATCH seq_id 19 client 143.54.55.41 id_req 4 value 5
+2026-11-26 17:12:25 FE QUORUM_READY seq_id 19 votes 2/2
+2026-11-26 17:12:25 FE QUORUM seq_id 19 client 143.54.55.41 id_req 4 value 5 quorum 2/2 (expected_rms 3) num_reqs 19 total_sum 125
+2026-11-26 17:12:26 FE DISPATCH seq_id 20 client 143.54.55.41 id_req 5 value 5
+2026-11-26 17:12:26 FE QUORUM_READY seq_id 20 votes 2/2
+2026-11-26 17:12:26 FE QUORUM seq_id 20 client 143.54.55.41 id_req 5 value 5 quorum 2/2 (expected_rms 3) num_reqs 20 total_sum 130
+2026-11-26 17:12:27 FE DISPATCH seq_id 21 client 143.54.55.41 id_req 6 value 5
+2026-11-26 17:12:27 FE QUORUM_READY seq_id 21 votes 2/2
+2026-11-26 17:12:27 FE QUORUM seq_id 21 client 143.54.55.41 id_req 6 value 5 quorum 2/2 (expected_rms 3) num_reqs 21 total_sum 135
+2026-11-26 17:12:27 FE DISPATCH seq_id 22 client 143.54.55.41 id_req 7 value 5
+2026-11-26 17:12:27 FE QUORUM_READY seq_id 22 votes 2/2
+2026-11-26 17:12:27 FE QUORUM seq_id 22 client 143.54.55.41 id_req 7 value 5 quorum 2/2 (expected_rms 3) num_reqs 22 total_sum 140
+2026-11-26 17:12:27 FE DISPATCH seq_id 23 client 143.54.55.45 id_req 4 value 50
+2026-11-26 17:12:27 FE QUORUM_READY seq_id 23 votes 2/2
+2026-11-26 17:12:27 FE QUORUM seq_id 23 client 143.54.55.45 id_req 4 value 50 quorum 2/2 (expected_rms 3) num_reqs 23 total_sum 190
+2026-11-26 17:12:28 FE DISPATCH seq_id 24 client 143.54.55.41 id_req 8 value 5
+2026-11-26 17:12:28 FE QUORUM_READY seq_id 24 votes 2/2
+2026-11-26 17:12:28 FE QUORUM seq_id 24 client 143.54.55.41 id_req 8 value 5 quorum 2/2 (expected_rms 3) num_reqs 24 total_sum 195
+2026-11-26 17:12:30 FE DISPATCH seq_id 25 client 143.54.55.41 id_req 9 value 5
+2026-11-26 17:12:30 FE QUORUM_READY seq_id 25 votes 2/2
+2026-11-26 17:12:30 FE QUORUM seq_id 25 client 143.54.55.41 id_req 9 value 5 quorum 2/2 (expected_rms 3) num_reqs 25 total_sum 200
+2026-11-26 17:12:30 FE DISPATCH seq_id 26 client 143.54.55.45 id_req 5 value 50
+2026-11-26 17:12:30 FE QUORUM_READY seq_id 26 votes 2/2
+2026-11-26 17:12:30 FE QUORUM seq_id 26 client 143.54.55.45 id_req 5 value 50 quorum 2/2 (expected_rms 3) num_reqs 26 total_sum 250
+2026-11-26 17:12:31 FE DISPATCH seq_id 27 client 143.54.55.41 id_req 10 value 5
+2026-11-26 17:12:31 FE QUORUM_READY seq_id 27 votes 2/2
+2026-11-26 17:12:31 FE QUORUM seq_id 27 client 143.54.55.41 id_req 10 value 5 quorum 2/2 (expected_rms 3) num_reqs 27 total_sum 255
+2026-11-26 17:12:31 FE DISPATCH seq_id 28 client 143.54.55.41 id_req 11 value 5
+2026-11-26 17:12:31 FE QUORUM_READY seq_id 28 votes 2/2
+2026-11-26 17:12:31 FE QUORUM seq_id 28 client 143.54.55.41 id_req 11 value 5 quorum 2/2 (expected_rms 3) num_reqs 28 total_sum 260
+2026-11-26 17:12:32 FE DISPATCH seq_id 29 client 143.54.55.45 id_req 6 value 50
+2026-11-26 17:12:32 FE QUORUM_READY seq_id 29 votes 2/2
+2026-11-26 17:12:32 FE QUORUM seq_id 29 client 143.54.55.45 id_req 6 value 50 quorum 2/2 (expected_rms 3) num_reqs 29 total_sum 310
+2026-11-26 17:12:32 FE DISPATCH seq_id 30 client 143.54.55.41 id_req 12 value 5
+2026-11-26 17:12:32 FE QUORUM_READY seq_id 30 votes 2/2
+2026-11-26 17:12:32 FE QUORUM seq_id 30 client 143.54.55.41 id_req 12 value 5 quorum 2/2 (expected_rms 3) num_reqs 30 total_sum 315
+2026-11-26 17:12:32 FE DISPATCH seq_id 31 client 143.54.55.41 id_req 13 value 5
+2026-11-26 17:12:32 FE QUORUM_READY seq_id 31 votes 2/2
+2026-11-26 17:12:32 FE QUORUM seq_id 31 client 143.54.55.41 id_req 13 value 5 quorum 2/2 (expected_rms 3) num_reqs 31 total_sum 320
+2026-11-26 17:12:33 FE DISPATCH seq_id 32 client 143.54.55.41 id_req 14 value 5
+2026-11-26 17:12:33 FE QUORUM_READY seq_id 32 votes 2/2
+2026-11-26 17:12:33 FE QUORUM seq_id 32 client 143.54.55.41 id_req 14 value 5 quorum 2/2 (expected_rms 3) num_reqs 32 total_sum 325
+2026-11-26 17:12:33 FE DISPATCH seq_id 33 client 143.54.55.41 id_req 15 value 5
+2026-11-26 17:12:33 FE QUORUM_READY seq_id 33 votes 2/2
+2026-11-26 17:12:33 FE QUORUM seq_id 33 client 143.54.55.41 id_req 15 value 5 quorum 2/2 (expected_rms 3) num_reqs 33 total_sum 330
+2026-11-26 17:12:33 FE DISPATCH seq_id 34 client 143.54.55.45 id_req 7 value 50
+2026-11-26 17:12:33 FE QUORUM_READY seq_id 34 votes 2/2
+2026-11-26 17:12:33 FE QUORUM seq_id 34 client 143.54.55.45 id_req 7 value 50 quorum 2/2 (expected_rms 3) num_reqs 34 total_sum 380
+2026-11-26 17:12:33 FE DISPATCH seq_id 35 client 143.54.55.41 id_req 16 value 5
+2026-11-26 17:12:33 FE QUORUM_READY seq_id 35 votes 2/2
+2026-11-26 17:12:33 FE QUORUM seq_id 35 client 143.54.55.41 id_req 16 value 5 quorum 2/2 (expected_rms 3) num_reqs 35 total_sum 385
+2026-11-26 17:12:34 FE DISPATCH seq_id 36 client 143.54.55.41 id_req 17 value 5
+2026-11-26 17:12:34 FE QUORUM_READY seq_id 36 votes 2/2
+2026-11-26 17:12:34 FE QUORUM seq_id 36 client 143.54.55.41 id_req 17 value 5 quorum 2/2 (expected_rms 3) num_reqs 36 total_sum 390
+2026-11-26 17:12:34 FE DISPATCH seq_id 37 client 143.54.55.41 id_req 18 value 5
+2026-11-26 17:12:34 FE QUORUM_READY seq_id 37 votes 2/2
+2026-11-26 17:12:34 FE QUORUM seq_id 37 client 143.54.55.41 id_req 18 value 5 quorum 2/2 (expected_rms 3) num_reqs 37 total_sum 395
+2026-11-26 17:12:34 FE DISPATCH seq_id 38 client 143.54.55.41 id_req 19 value 5
+2026-11-26 17:12:34 FE QUORUM_READY seq_id 38 votes 2/2
+2026-11-26 17:12:34 FE QUORUM seq_id 38 client 143.54.55.41 id_req 19 value 5 quorum 2/2 (expected_rms 3) num_reqs 38 total_sum 400
+2026-11-26 17:12:34 FE DISPATCH seq_id 39 client 143.54.55.45 id_req 8 value 50
+2026-11-26 17:12:34 FE QUORUM_READY seq_id 39 votes 2/2
+2026-11-26 17:12:34 FE QUORUM seq_id 39 client 143.54.55.45 id_req 8 value 50 quorum 2/2 (expected_rms 3) num_reqs 39 total_sum 450
+2026-11-26 17:12:34 FE DISPATCH seq_id 40 client 143.54.55.41 id_req 20 value 5
+2026-11-26 17:12:34 FE QUORUM_READY seq_id 40 votes 2/2
+2026-11-26 17:12:34 FE QUORUM seq_id 40 client 143.54.55.41 id_req 20 value 5 quorum 2/2 (expected_rms 3) num_reqs 40 total_sum 455
+2026-11-26 17:12:35 FE DISPATCH seq_id 41 client 143.54.55.41 id_req 21 value 5
+2026-11-26 17:12:35 FE QUORUM_READY seq_id 41 votes 2/2
+2026-11-26 17:12:35 FE QUORUM seq_id 41 client 143.54.55.41 id_req 21 value 5 quorum 2/2 (expected_rms 3) num_reqs 41 total_sum 460
+2026-11-26 17:12:35 FE DISPATCH seq_id 42 client 143.54.55.41 id_req 22 value 5
+2026-11-26 17:12:35 FE QUORUM_READY seq_id 42 votes 2/2
+2026-11-26 17:12:35 FE QUORUM seq_id 42 client 143.54.55.41 id_req 22 value 5 quorum 2/2 (expected_rms 3) num_reqs 42 total_sum 465
+2026-11-26 17:12:35 FE DISPATCH seq_id 43 client 143.54.55.41 id_req 23 value 5
+2026-11-26 17:12:35 FE QUORUM_READY seq_id 43 votes 2/2
+2026-11-26 17:12:35 FE QUORUM seq_id 43 client 143.54.55.41 id_req 23 value 5 quorum 2/2 (expected_rms 3) num_reqs 43 total_sum 470
+2026-11-26 17:12:35 FE DISPATCH seq_id 44 client 143.54.55.45 id_req 9 value 50
+2026-11-26 17:12:35 FE QUORUM_READY seq_id 44 votes 2/2
+2026-11-26 17:12:35 FE QUORUM seq_id 44 client 143.54.55.45 id_req 9 value 50 quorum 2/2 (expected_rms 3) num_reqs 44 total_sum 520
+2026-11-26 17:12:36 FE DISPATCH seq_id 45 client 143.54.55.41 id_req 24 value 5
+2026-11-26 17:12:36 FE QUORUM_READY seq_id 45 votes 2/2
+2026-11-26 17:12:36 FE QUORUM seq_id 45 client 143.54.55.41 id_req 24 value 5 quorum 2/2 (expected_rms 3) num_reqs 45 total_sum 525
+2026-11-26 17:12:36 FE DISPATCH seq_id 46 client 143.54.55.41 id_req 25 value 5
+2026-11-26 17:12:36 FE QUORUM_READY seq_id 46 votes 2/2
+2026-11-26 17:12:36 FE QUORUM seq_id 46 client 143.54.55.41 id_req 25 value 5 quorum 2/2 (expected_rms 3) num_reqs 46 total_sum 530
+2026-11-26 17:12:36 FE DISPATCH seq_id 47 client 143.54.55.41 id_req 26 value 5
+2026-11-26 17:12:36 FE QUORUM_READY seq_id 47 votes 2/2
+2026-11-26 17:12:36 FE QUORUM seq_id 47 client 143.54.55.41 id_req 26 value 5 quorum 2/2 (expected_rms 3) num_reqs 47 total_sum 535
+2026-11-26 17:12:36 FE DISPATCH seq_id 48 client 143.54.55.41 id_req 27 value 5
+2026-11-26 17:12:36 FE QUORUM_READY seq_id 48 votes 2/2
+2026-11-26 17:12:36 FE QUORUM seq_id 48 client 143.54.55.41 id_req 27 value 5 quorum 2/2 (expected_rms 3) num_reqs 48 total_sum 540
+2026-11-26 17:12:37 FE DISPATCH seq_id 49 client 143.54.55.41 id_req 28 value 5
+2026-11-26 17:12:37 FE QUORUM_READY seq_id 49 votes 2/2
+2026-11-26 17:12:37 FE QUORUM seq_id 49 client 143.54.55.41 id_req 28 value 5 quorum 2/2 (expected_rms 3) num_reqs 49 total_sum 545
+2026-11-26 17:12:37 FE DISPATCH seq_id 50 client 143.54.55.45 id_req 10 value 50
+2026-11-26 17:12:37 FE QUORUM_READY seq_id 50 votes 2/2
+2026-11-26 17:12:37 FE QUORUM seq_id 50 client 143.54.55.45 id_req 10 value 50 quorum 2/2 (expected_rms 3) num_reqs 50 total_sum 595
+2026-11-26 17:12:37 FE RM_FAILURE rm 143.54.55.52 active_rms 2
+2026-11-26 17:12:37 FE DISPATCH seq_id 51 client 143.54.55.41 id_req 29 value 5
+2026-11-26 17:12:37 FE QUORUM_READY seq_id 51 votes 2/2
+2026-11-26 17:12:37 FE QUORUM seq_id 51 client 143.54.55.41 id_req 29 value 5 quorum 2/2 (expected_rms 2) num_reqs 51 total_sum 600
+2026-11-26 17:12:37 FE DISPATCH seq_id 52 client 143.54.55.41 id_req 30 value 5
+2026-11-26 17:12:37 FE QUORUM_READY seq_id 52 votes 2/2
+2026-11-26 17:12:37 FE QUORUM seq_id 52 client 143.54.55.41 id_req 30 value 5 quorum 2/2 (expected_rms 2) num_reqs 52 total_sum 605
+2026-11-26 17:12:37 FE DISPATCH seq_id 53 client 143.54.55.41 id_req 31 value 5
+2026-11-26 17:12:37 FE QUORUM_READY seq_id 53 votes 2/2
+2026-11-26 17:12:37 FE QUORUM seq_id 53 client 143.54.55.41 id_req 31 value 5 quorum 2/2 (expected_rms 2) num_reqs 53 total_sum 610
+2026-11-26 17:12:38 FE DISPATCH seq_id 54 client 143.54.55.41 id_req 32 value 5
+2026-11-26 17:12:38 FE QUORUM_READY seq_id 54 votes 2/2
+2026-11-26 17:12:38 FE QUORUM seq_id 54 client 143.54.55.41 id_req 32 value 5 quorum 2/2 (expected_rms 2) num_reqs 54 total_sum 615
+2026-11-26 17:12:38 FE RM_JOIN_SYNC rm 143.54.55.52 num_reqs 54 total_sum 615 next_seq 55
+2026-11-26 17:12:38 FE RM_JOIN rm 143.54.55.52 active_rms 3
+2026-11-26 17:12:38 FE DISPATCH seq_id 55 client 143.54.55.41 id_req 33 value 5
+2026-11-26 17:12:38 FE QUORUM_READY seq_id 55 votes 2/2
+2026-11-26 17:12:38 FE QUORUM seq_id 55 client 143.54.55.41 id_req 33 value 5 quorum 2/2 (expected_rms 3) num_reqs 55 total_sum 620
+2026-11-26 17:12:38 FE DISPATCH seq_id 56 client 143.54.55.43 id_req 4 value 5
+2026-11-26 17:12:38 FE QUORUM_READY seq_id 56 votes 2/2
+2026-11-26 17:12:38 FE QUORUM seq_id 56 client 143.54.55.43 id_req 4 value 5 quorum 2/2 (expected_rms 3) num_reqs 56 total_sum 625
+2026-11-26 17:12:38 FE DISPATCH seq_id 57 client 143.54.55.41 id_req 34 value 5
+2026-11-26 17:12:38 FE QUORUM_READY seq_id 57 votes 2/2
+2026-11-26 17:12:38 FE QUORUM seq_id 57 client 143.54.55.41 id_req 34 value 5 quorum 2/2 (expected_rms 3) num_reqs 57 total_sum 630
+2026-11-26 17:12:39 FE DISPATCH seq_id 58 client 143.54.55.43 id_req 5 value 5
+2026-11-26 17:12:39 FE QUORUM_READY seq_id 58 votes 2/2
+2026-11-26 17:12:39 FE QUORUM seq_id 58 client 143.54.55.43 id_req 5 value 5 quorum 2/2 (expected_rms 3) num_reqs 58 total_sum 635
+2026-11-26 17:12:39 FE DISPATCH seq_id 59 client 143.54.55.41 id_req 35 value 5
+2026-11-26 17:12:39 FE QUORUM_READY seq_id 59 votes 2/2
+2026-11-26 17:12:39 FE QUORUM seq_id 59 client 143.54.55.41 id_req 35 value 5 quorum 2/2 (expected_rms 3) num_reqs 59 total_sum 640
+2026-11-26 17:12:39 FE DISPATCH seq_id 60 client 143.54.55.45 id_req 11 value 50
+2026-11-26 17:12:39 FE QUORUM_READY seq_id 60 votes 2/2
+2026-11-26 17:12:39 FE QUORUM seq_id 60 client 143.54.55.45 id_req 11 value 50 quorum 2/2 (expected_rms 3) num_reqs 60 total_sum 690
+2026-11-26 17:12:39 FE DISPATCH seq_id 61 client 143.54.55.43 id_req 6 value 5
+2026-11-26 17:12:39 FE QUORUM_READY seq_id 61 votes 2/2
+2026-11-26 17:12:39 FE QUORUM seq_id 61 client 143.54.55.43 id_req 6 value 5 quorum 2/2 (expected_rms 3) num_reqs 61 total_sum 695
+2026-11-26 17:12:39 FE DISPATCH seq_id 62 client 143.54.55.41 id_req 36 value 5
+2026-11-26 17:12:39 FE QUORUM_READY seq_id 62 votes 2/2
+2026-11-26 17:12:39 FE QUORUM seq_id 62 client 143.54.55.41 id_req 36 value 5 quorum 2/2 (expected_rms 3) num_reqs 62 total_sum 700
+2026-11-26 17:12:39 FE DISPATCH seq_id 63 client 143.54.55.43 id_req 7 value 5
+2026-11-26 17:12:39 FE QUORUM_READY seq_id 63 votes 2/2
+2026-11-26 17:12:39 FE QUORUM seq_id 63 client 143.54.55.43 id_req 7 value 5 quorum 2/2 (expected_rms 3) num_reqs 63 total_sum 705
+2026-11-26 17:12:39 FE DISPATCH seq_id 64 client 143.54.55.43 id_req 8 value 5
+2026-11-26 17:12:39 FE QUORUM_READY seq_id 64 votes 2/2
+2026-11-26 17:12:39 FE QUORUM seq_id 64 client 143.54.55.43 id_req 8 value 5 quorum 2/2 (expected_rms 3) num_reqs 64 total_sum 710
+2026-11-26 17:12:39 FE DISPATCH seq_id 65 client 143.54.55.41 id_req 37 value 5
+2026-11-26 17:12:39 FE QUORUM_READY seq_id 65 votes 2/2
+2026-11-26 17:12:39 FE QUORUM seq_id 65 client 143.54.55.41 id_req 37 value 5 quorum 2/2 (expected_rms 3) num_reqs 65 total_sum 715
+2026-11-26 17:12:39 FE DISPATCH seq_id 66 client 143.54.55.43 id_req 9 value 5
+2026-11-26 17:12:39 FE QUORUM_READY seq_id 66 votes 2/2
+2026-11-26 17:12:39 FE QUORUM seq_id 66 client 143.54.55.43 id_req 9 value 5 quorum 2/2 (expected_rms 3) num_reqs 66 total_sum 720
+2026-11-26 17:12:39 FE RM_FAILURE rm 143.54.55.52 active_rms 2
+2026-11-26 17:12:39 FE DISPATCH seq_id 67 client 143.54.55.41 id_req 38 value 5
+2026-11-26 17:12:39 FE QUORUM_READY seq_id 67 votes 2/2
+2026-11-26 17:12:39 FE QUORUM seq_id 67 client 143.54.55.41 id_req 38 value 5 quorum 2/2 (expected_rms 2) num_reqs 67 total_sum 725
+2026-11-26 17:12:39 FE DISPATCH seq_id 68 client 143.54.55.43 id_req 10 value 5
+2026-11-26 17:12:39 FE QUORUM_READY seq_id 68 votes 2/2
+2026-11-26 17:12:39 FE QUORUM seq_id 68 client 143.54.55.43 id_req 10 value 5 quorum 2/2 (expected_rms 2) num_reqs 68 total_sum 730
+2026-11-26 17:12:40 FE DISPATCH seq_id 69 client 143.54.55.43 id_req 11 value 5
+2026-11-26 17:12:40 FE QUORUM_READY seq_id 69 votes 2/2
+2026-11-26 17:12:40 FE QUORUM seq_id 69 client 143.54.55.43 id_req 11 value 5 quorum 2/2 (expected_rms 2) num_reqs 69 total_sum 735
+2026-11-26 17:12:40 FE DISPATCH seq_id 70 client 143.54.55.45 id_req 12 value 50
+2026-11-26 17:12:40 FE QUORUM_READY seq_id 70 votes 2/2
+2026-11-26 17:12:40 FE QUORUM seq_id 70 client 143.54.55.45 id_req 12 value 50 quorum 2/2 (expected_rms 2) num_reqs 70 total_sum 785
+2026-11-26 17:12:40 FE DISPATCH seq_id 71 client 143.54.55.41 id_req 39 value 5
+2026-11-26 17:12:40 FE QUORUM_READY seq_id 71 votes 2/2
+2026-11-26 17:12:40 FE QUORUM seq_id 71 client 143.54.55.41 id_req 39 value 5 quorum 2/2 (expected_rms 2) num_reqs 71 total_sum 790
+2026-11-26 17:12:40 FE DISPATCH seq_id 72 client 143.54.55.43 id_req 12 value 5
+2026-11-26 17:12:40 FE QUORUM_READY seq_id 72 votes 2/2
+2026-11-26 17:12:40 FE QUORUM seq_id 72 client 143.54.55.43 id_req 12 value 5 quorum 2/2 (expected_rms 2) num_reqs 72 total_sum 795
+2026-11-26 17:12:40 FE DISPATCH seq_id 73 client 143.54.55.41 id_req 40 value 5
+2026-11-26 17:12:40 FE QUORUM_READY seq_id 73 votes 2/2
+2026-11-26 17:12:40 FE QUORUM seq_id 73 client 143.54.55.41 id_req 40 value 5 quorum 2/2 (expected_rms 2) num_reqs 73 total_sum 800
+2026-11-26 17:12:40 FE DISPATCH seq_id 74 client 143.54.55.43 id_req 13 value 5
+2026-11-26 17:12:40 FE QUORUM_READY seq_id 74 votes 2/2
+2026-11-26 17:12:40 FE QUORUM seq_id 74 client 143.54.55.43 id_req 13 value 5 quorum 2/2 (expected_rms 2) num_reqs 74 total_sum 805
+2026-11-26 17:12:40 FE DISPATCH seq_id 75 client 143.54.55.43 id_req 14 value 5
+2026-11-26 17:12:40 FE QUORUM_READY seq_id 75 votes 2/2
+2026-11-26 17:12:40 FE QUORUM seq_id 75 client 143.54.55.43 id_req 14 value 5 quorum 2/2 (expected_rms 2) num_reqs 75 total_sum 810
+2026-11-26 17:12:40 FE DISPATCH seq_id 76 client 143.54.55.41 id_req 41 value 5
+2026-11-26 17:12:40 FE QUORUM_READY seq_id 76 votes 2/2
+2026-11-26 17:12:40 FE QUORUM seq_id 76 client 143.54.55.41 id_req 41 value 5 quorum 2/2 (expected_rms 2) num_reqs 76 total_sum 815
+2026-11-26 17:12:40 FE DISPATCH seq_id 77 client 143.54.55.43 id_req 15 value 5
+2026-11-26 17:12:40 FE QUORUM_READY seq_id 77 votes 2/2
+2026-11-26 17:12:40 FE QUORUM seq_id 77 client 143.54.55.43 id_req 15 value 5 quorum 2/2 (expected_rms 2) num_reqs 77 total_sum 820
+2026-11-26 17:12:40 FE DISPATCH seq_id 78 client 143.54.55.41 id_req 42 value 5
+2026-11-26 17:12:40 FE QUORUM_READY seq_id 78 votes 2/2
+2026-11-26 17:12:40 FE QUORUM seq_id 78 client 143.54.55.41 id_req 42 value 5 quorum 2/2 (expected_rms 2) num_reqs 78 total_sum 825
+2026-11-26 17:12:40 FE DISPATCH seq_id 79 client 143.54.55.43 id_req 16 value 5
+2026-11-26 17:12:40 FE QUORUM_READY seq_id 79 votes 2/2
+2026-11-26 17:12:40 FE QUORUM seq_id 79 client 143.54.55.43 id_req 16 value 5 quorum 2/2 (expected_rms 2) num_reqs 79 total_sum 830
+2026-11-26 17:12:40 FE RM_JOIN_SYNC rm 143.54.55.52 num_reqs 79 total_sum 830 next_seq 80
+2026-11-26 17:12:40 FE RM_JOIN rm 143.54.55.52 active_rms 3
+2026-11-26 17:12:41 FE DISPATCH seq_id 80 client 143.54.55.45 id_req 13 value 50
+2026-11-26 17:12:41 FE QUORUM_READY seq_id 80 votes 2/2
+2026-11-26 17:12:41 FE QUORUM seq_id 80 client 143.54.55.45 id_req 13 value 50 quorum 2/2 (expected_rms 3) num_reqs 80 total_sum 880
+2026-11-26 17:12:41 FE DISPATCH seq_id 81 client 143.54.55.41 id_req 43 value 5
+2026-11-26 17:12:41 FE QUORUM_READY seq_id 81 votes 2/2
+2026-11-26 17:12:41 FE QUORUM seq_id 81 client 143.54.55.41 id_req 43 value 5 quorum 2/2 (expected_rms 3) num_reqs 81 total_sum 885
+2026-11-26 17:12:41 FE DISPATCH seq_id 82 client 143.54.55.43 id_req 17 value 5
+2026-11-26 17:12:41 FE QUORUM_READY seq_id 82 votes 2/2
+2026-11-26 17:12:41 FE QUORUM seq_id 82 client 143.54.55.43 id_req 17 value 5 quorum 2/2 (expected_rms 3) num_reqs 82 total_sum 890
+2026-11-26 17:12:41 FE DISPATCH seq_id 83 client 143.54.55.43 id_req 18 value 5
+2026-11-26 17:12:41 FE QUORUM_READY seq_id 83 votes 2/2
+2026-11-26 17:12:41 FE QUORUM seq_id 83 client 143.54.55.43 id_req 18 value 5 quorum 2/2 (expected_rms 3) num_reqs 83 total_sum 895
+2026-11-26 17:12:41 FE DISPATCH seq_id 84 client 143.54.55.41 id_req 44 value 5
+2026-11-26 17:12:41 FE QUORUM_READY seq_id 84 votes 2/2
+2026-11-26 17:12:41 FE QUORUM seq_id 84 client 143.54.55.41 id_req 44 value 5 quorum 2/2 (expected_rms 3) num_reqs 84 total_sum 900
+2026-11-26 17:12:41 FE DISPATCH seq_id 85 client 143.54.55.43 id_req 19 value 5
+2026-11-26 17:12:41 FE QUORUM_READY seq_id 85 votes 2/2
+2026-11-26 17:12:41 FE QUORUM seq_id 85 client 143.54.55.43 id_req 19 value 5 quorum 2/2 (expected_rms 3) num_reqs 85 total_sum 905
+2026-11-26 17:12:41 FE DISPATCH seq_id 86 client 143.54.55.41 id_req 45 value 5
+2026-11-26 17:12:41 FE QUORUM_READY seq_id 86 votes 2/2
+2026-11-26 17:12:41 FE QUORUM seq_id 86 client 143.54.55.41 id_req 45 value 5 quorum 2/2 (expected_rms 3) num_reqs 86 total_sum 910
+2026-11-26 17:12:41 FE DISPATCH seq_id 87 client 143.54.55.43 id_req 20 value 5
+2026-11-26 17:12:41 FE QUORUM_READY seq_id 87 votes 2/2
+2026-11-26 17:12:41 FE QUORUM seq_id 87 client 143.54.55.43 id_req 20 value 5 quorum 2/2 (expected_rms 3) num_reqs 87 total_sum 915
+2026-11-26 17:12:41 FE DISPATCH seq_id 88 client 143.54.55.41 id_req 46 value 5
+2026-11-26 17:12:41 FE QUORUM_READY seq_id 88 votes 2/2
+2026-11-26 17:12:41 FE QUORUM seq_id 88 client 143.54.55.41 id_req 46 value 5 quorum 2/2 (expected_rms 3) num_reqs 88 total_sum 920
+2026-11-26 17:12:41 FE DISPATCH seq_id 89 client 143.54.55.43 id_req 21 value 5
+2026-11-26 17:12:41 FE QUORUM_READY seq_id 89 votes 2/2
+2026-11-26 17:12:41 FE QUORUM seq_id 89 client 143.54.55.43 id_req 21 value 5 quorum 2/2 (expected_rms 3) num_reqs 89 total_sum 925
+2026-11-26 17:12:41 FE DISPATCH seq_id 90 client 143.54.55.43 id_req 22 value 5
+2026-11-26 17:12:41 FE QUORUM_READY seq_id 90 votes 2/2
+2026-11-26 17:12:41 FE QUORUM seq_id 90 client 143.54.55.43 id_req 22 value 5 quorum 2/2 (expected_rms 3) num_reqs 90 total_sum 930
+2026-11-26 17:12:42 FE DISPATCH seq_id 91 client 143.54.55.41 id_req 47 value 5
+2026-11-26 17:12:42 FE QUORUM_READY seq_id 91 votes 2/2
+2026-11-26 17:12:42 FE QUORUM seq_id 91 client 143.54.55.41 id_req 47 value 5 quorum 2/2 (expected_rms 3) num_reqs 91 total_sum 935
+2026-11-26 17:12:42 FE DISPATCH seq_id 92 client 143.54.55.43 id_req 23 value 5
+2026-11-26 17:12:42 FE QUORUM_READY seq_id 92 votes 2/2
+2026-11-26 17:12:42 FE QUORUM seq_id 92 client 143.54.55.43 id_req 23 value 5 quorum 2/2 (expected_rms 3) num_reqs 92 total_sum 940
+2026-11-26 17:12:42 FE DISPATCH seq_id 93 client 143.54.55.41 id_req 48 value 5
+2026-11-26 17:12:42 FE QUORUM_READY seq_id 93 votes 2/2
+2026-11-26 17:12:42 FE QUORUM seq_id 93 client 143.54.55.41 id_req 48 value 5 quorum 2/2 (expected_rms 3) num_reqs 93 total_sum 945
+2026-11-26 17:12:42 FE DISPATCH seq_id 94 client 143.54.55.43 id_req 24 value 5
+2026-11-26 17:12:42 FE QUORUM_READY seq_id 94 votes 2/2
+2026-11-26 17:12:42 FE QUORUM seq_id 94 client 143.54.55.43 id_req 24 value 5 quorum 2/2 (expected_rms 3) num_reqs 94 total_sum 950
+2026-11-26 17:12:42 FE DISPATCH seq_id 95 client 143.54.55.41 id_req 49 value 5
+2026-11-26 17:12:42 FE QUORUM_READY seq_id 95 votes 2/2
+2026-11-26 17:12:42 FE QUORUM seq_id 95 client 143.54.55.41 id_req 49 value 5 quorum 2/2 (expected_rms 3) num_reqs 95 total_sum 955
+2026-11-26 17:12:42 FE DISPATCH seq_id 96 client 143.54.55.43 id_req 25 value 5
+2026-11-26 17:12:42 FE QUORUM_READY seq_id 96 votes 2/2
+2026-11-26 17:12:42 FE QUORUM seq_id 96 client 143.54.55.43 id_req 25 value 5 quorum 2/2 (expected_rms 3) num_reqs 96 total_sum 960
+2026-11-26 17:12:42 FE DISPATCH seq_id 97 client 143.54.55.43 id_req 26 value 5
+2026-11-26 17:12:42 FE QUORUM_READY seq_id 97 votes 2/2
+2026-11-26 17:12:42 FE QUORUM seq_id 97 client 143.54.55.43 id_req 26 value 5 quorum 2/2 (expected_rms 3) num_reqs 97 total_sum 965
+2026-11-26 17:12:42 FE DISPATCH seq_id 98 client 143.54.55.41 id_req 50 value 5
+2026-11-26 17:12:42 FE QUORUM_READY seq_id 98 votes 2/2
+2026-11-26 17:12:42 FE QUORUM seq_id 98 client 143.54.55.41 id_req 50 value 5 quorum 2/2 (expected_rms 3) num_reqs 98 total_sum 970
+2026-11-26 17:12:42 FE DISPATCH seq_id 99 client 143.54.55.43 id_req 27 value 5
+2026-11-26 17:12:42 FE QUORUM_READY seq_id 99 votes 2/2
+2026-11-26 17:12:42 FE QUORUM seq_id 99 client 143.54.55.43 id_req 27 value 5 quorum 2/2 (expected_rms 3) num_reqs 99 total_sum 975
+2026-11-26 17:12:42 FE DISPATCH seq_id 100 client 143.54.55.41 id_req 51 value 5
+2026-11-26 17:12:42 FE QUORUM_READY seq_id 100 votes 2/2
+2026-11-26 17:12:42 FE QUORUM seq_id 100 client 143.54.55.41 id_req 51 value 5 quorum 2/2 (expected_rms 3) num_reqs 100 total_sum 980
+2026-11-26 17:12:42 FE DISPATCH seq_id 101 client 143.54.55.45 id_req 14 value 50
+2026-11-26 17:12:42 FE QUORUM_READY seq_id 101 votes 2/2
+2026-11-26 17:12:42 FE QUORUM seq_id 101 client 143.54.55.45 id_req 14 value 50 quorum 2/2 (expected_rms 3) num_reqs 101 total_sum 1030
+2026-11-26 17:12:42 FE DISPATCH seq_id 102 client 143.54.55.43 id_req 28 value 5
+2026-11-26 17:12:42 FE QUORUM_READY seq_id 102 votes 2/2
+2026-11-26 17:12:42 FE QUORUM seq_id 102 client 143.54.55.43 id_req 28 value 5 quorum 2/2 (expected_rms 3) num_reqs 102 total_sum 1035
+2026-11-26 17:12:43 FE DISPATCH seq_id 103 client 143.54.55.41 id_req 52 value 5
+2026-11-26 17:12:43 FE QUORUM_READY seq_id 103 votes 2/2
+2026-11-26 17:12:43 FE QUORUM seq_id 103 client 143.54.55.41 id_req 52 value 5 quorum 2/2 (expected_rms 3) num_reqs 103 total_sum 1040
+2026-11-26 17:12:43 FE DISPATCH seq_id 104 client 143.54.55.43 id_req 29 value 5
+2026-11-26 17:12:43 FE QUORUM_READY seq_id 104 votes 2/2
+2026-11-26 17:12:43 FE QUORUM seq_id 104 client 143.54.55.43 id_req 29 value 5 quorum 2/2 (expected_rms 3) num_reqs 104 total_sum 1045
+2026-11-26 17:12:43 FE DISPATCH seq_id 105 client 143.54.55.43 id_req 30 value 5
+2026-11-26 17:12:43 FE QUORUM_READY seq_id 105 votes 2/2
+2026-11-26 17:12:43 FE QUORUM seq_id 105 client 143.54.55.43 id_req 30 value 5 quorum 2/2 (expected_rms 3) num_reqs 105 total_sum 1050
+2026-11-26 17:12:43 FE DISPATCH seq_id 106 client 143.54.55.41 id_req 53 value 5
+2026-11-26 17:12:43 FE QUORUM_READY seq_id 106 votes 2/2
+2026-11-26 17:12:43 FE QUORUM seq_id 106 client 143.54.55.41 id_req 53 value 5 quorum 2/2 (expected_rms 3) num_reqs 106 total_sum 1055
+2026-11-26 17:12:43 FE DISPATCH seq_id 107 client 143.54.55.43 id_req 31 value 5
+2026-11-26 17:12:43 FE QUORUM_READY seq_id 107 votes 2/2
+2026-11-26 17:12:43 FE QUORUM seq_id 107 client 143.54.55.43 id_req 31 value 5 quorum 2/2 (expected_rms 3) num_reqs 107 total_sum 1060
+2026-11-26 17:12:43 FE DISPATCH seq_id 108 client 143.54.55.41 id_req 54 value 5
+2026-11-26 17:12:43 FE QUORUM_READY seq_id 108 votes 2/2
+2026-11-26 17:12:43 FE QUORUM seq_id 108 client 143.54.55.41 id_req 54 value 5 quorum 2/2 (expected_rms 3) num_reqs 108 total_sum 1065
+2026-11-26 17:12:43 FE DISPATCH seq_id 109 client 143.54.55.43 id_req 32 value 5
+2026-11-26 17:12:43 FE QUORUM_READY seq_id 109 votes 2/2
+2026-11-26 17:12:43 FE QUORUM seq_id 109 client 143.54.55.43 id_req 32 value 5 quorum 2/2 (expected_rms 3) num_reqs 109 total_sum 1070
+2026-11-26 17:12:43 FE DISPATCH seq_id 110 client 143.54.55.41 id_req 55 value 5
+2026-11-26 17:12:43 FE QUORUM_READY seq_id 110 votes 2/2
+2026-11-26 17:12:43 FE QUORUM seq_id 110 client 143.54.55.41 id_req 55 value 5 quorum 2/2 (expected_rms 3) num_reqs 110 total_sum 1075
+2026-11-26 17:12:43 FE DISPATCH seq_id 111 client 143.54.55.43 id_req 33 value 5
+2026-11-26 17:12:43 FE QUORUM_READY seq_id 111 votes 2/2
+2026-11-26 17:12:43 FE QUORUM seq_id 111 client 143.54.55.43 id_req 33 value 5 quorum 2/2 (expected_rms 3) num_reqs 111 total_sum 1080
+2026-11-26 17:12:43 FE DISPATCH seq_id 112 client 143.54.55.41 id_req 56 value 5
+2026-11-26 17:12:43 FE QUORUM_READY seq_id 112 votes 2/2
+2026-11-26 17:12:43 FE QUORUM seq_id 112 client 143.54.55.41 id_req 56 value 5 quorum 2/2 (expected_rms 3) num_reqs 112 total_sum 1085
+2026-11-26 17:12:43 FE DISPATCH seq_id 113 client 143.54.55.43 id_req 34 value 5
+2026-11-26 17:12:43 FE QUORUM_READY seq_id 113 votes 2/2
+2026-11-26 17:12:43 FE QUORUM seq_id 113 client 143.54.55.43 id_req 34 value 5 quorum 2/2 (expected_rms 3) num_reqs 113 total_sum 1090
+2026-11-26 17:12:43 FE RM_FAILURE rm 143.54.55.51 active_rms 2
+2026-11-26 17:12:44 FE DISPATCH seq_id 114 client 143.54.55.43 id_req 35 value 5
+2026-11-26 17:12:44 FE QUORUM_READY seq_id 114 votes 2/2
+2026-11-26 17:12:44 FE QUORUM seq_id 114 client 143.54.55.43 id_req 35 value 5 quorum 2/2 (expected_rms 2) num_reqs 114 total_sum 1095
+2026-11-26 17:12:44 FE DISPATCH seq_id 115 client 143.54.55.41 id_req 57 value 5
+2026-11-26 17:12:44 FE QUORUM_READY seq_id 115 votes 2/2
+2026-11-26 17:12:44 FE QUORUM seq_id 115 client 143.54.55.41 id_req 57 value 5 quorum 2/2 (expected_rms 2) num_reqs 115 total_sum 1100
+2026-11-26 17:12:44 FE DISPATCH seq_id 116 client 143.54.55.43 id_req 36 value 5
+2026-11-26 17:12:44 FE QUORUM_READY seq_id 116 votes 2/2
+2026-11-26 17:12:44 FE QUORUM seq_id 116 client 143.54.55.43 id_req 36 value 5 quorum 2/2 (expected_rms 2) num_reqs 116 total_sum 1105
+2026-11-26 17:12:44 FE DISPATCH seq_id 117 client 143.54.55.41 id_req 58 value 5
+2026-11-26 17:12:44 FE QUORUM_READY seq_id 117 votes 2/2
+2026-11-26 17:12:44 FE QUORUM seq_id 117 client 143.54.55.41 id_req 58 value 5 quorum 2/2 (expected_rms 2) num_reqs 117 total_sum 1110
+2026-11-26 17:12:44 FE DISPATCH seq_id 118 client 143.54.55.43 id_req 37 value 5
+2026-11-26 17:12:44 FE QUORUM_READY seq_id 118 votes 2/2
+2026-11-26 17:12:44 FE QUORUM seq_id 118 client 143.54.55.43 id_req 37 value 5 quorum 2/2 (expected_rms 2) num_reqs 118 total_sum 1115
+2026-11-26 17:12:44 FE DISPATCH seq_id 119 client 143.54.55.41 id_req 59 value 5
+2026-11-26 17:12:44 FE QUORUM_READY seq_id 119 votes 2/2
+2026-11-26 17:12:44 FE QUORUM seq_id 119 client 143.54.55.41 id_req 59 value 5 quorum 2/2 (expected_rms 2) num_reqs 119 total_sum 1120
+2026-11-26 17:12:44 FE DISPATCH seq_id 120 client 143.54.55.43 id_req 38 value 5
+2026-11-26 17:12:44 FE QUORUM_READY seq_id 120 votes 2/2
+2026-11-26 17:12:44 FE QUORUM seq_id 120 client 143.54.55.43 id_req 38 value 5 quorum 2/2 (expected_rms 2) num_reqs 120 total_sum 1125
+2026-11-26 17:12:44 FE DISPATCH seq_id 121 client 143.54.55.41 id_req 60 value 5
+2026-11-26 17:12:44 FE QUORUM_READY seq_id 121 votes 2/2
+2026-11-26 17:12:44 FE QUORUM seq_id 121 client 143.54.55.41 id_req 60 value 5 quorum 2/2 (expected_rms 2) num_reqs 121 total_sum 1130
+2026-11-26 17:12:44 FE DISPATCH seq_id 122 client 143.54.55.43 id_req 39 value 5
+2026-11-26 17:12:44 FE QUORUM_READY seq_id 122 votes 2/2
+2026-11-26 17:12:44 FE QUORUM seq_id 122 client 143.54.55.43 id_req 39 value 5 quorum 2/2 (expected_rms 2) num_reqs 122 total_sum 1135
+2026-11-26 17:12:44 FE DISPATCH seq_id 123 client 143.54.55.43 id_req 40 value 5
+2026-11-26 17:12:44 FE QUORUM_READY seq_id 123 votes 2/2
+2026-11-26 17:12:44 FE QUORUM seq_id 123 client 143.54.55.43 id_req 40 value 5 quorum 2/2 (expected_rms 2) num_reqs 123 total_sum 1140
+2026-11-26 17:12:44 FE DISPATCH seq_id 124 client 143.54.55.41 id_req 61 value 5
+2026-11-26 17:12:44 FE QUORUM_READY seq_id 124 votes 2/2
+2026-11-26 17:12:44 FE QUORUM seq_id 124 client 143.54.55.41 id_req 61 value 5 quorum 2/2 (expected_rms 2) num_reqs 124 total_sum 1145
+2026-11-26 17:12:45 FE DISPATCH seq_id 125 client 143.54.55.43 id_req 41 value 5
+2026-11-26 17:12:45 FE QUORUM_READY seq_id 125 votes 2/2
+2026-11-26 17:12:45 FE QUORUM seq_id 125 client 143.54.55.43 id_req 41 value 5 quorum 2/2 (expected_rms 2) num_reqs 125 total_sum 1150
+2026-11-26 17:12:45 FE DISPATCH seq_id 126 client 143.54.55.41 id_req 62 value 5
+2026-11-26 17:12:45 FE QUORUM_READY seq_id 126 votes 2/2
+2026-11-26 17:12:45 FE QUORUM seq_id 126 client 143.54.55.41 id_req 62 value 5 quorum 2/2 (expected_rms 2) num_reqs 126 total_sum 1155
+2026-11-26 17:12:45 FE DISPATCH seq_id 127 client 143.54.55.43 id_req 42 value 5
+2026-11-26 17:12:45 FE QUORUM_READY seq_id 127 votes 2/2
+2026-11-26 17:12:45 FE QUORUM seq_id 127 client 143.54.55.43 id_req 42 value 5 quorum 2/2 (expected_rms 2) num_reqs 127 total_sum 1160
+2026-11-26 17:12:45 FE DISPATCH seq_id 128 client 143.54.55.41 id_req 63 value 5
+2026-11-26 17:12:45 FE QUORUM_READY seq_id 128 votes 2/2
+2026-11-26 17:12:45 FE QUORUM seq_id 128 client 143.54.55.41 id_req 63 value 5 quorum 2/2 (expected_rms 2) num_reqs 128 total_sum 1165
+2026-11-26 17:12:45 FE DISPATCH seq_id 129 client 143.54.55.43 id_req 43 value 5
+2026-11-26 17:12:45 FE QUORUM_READY seq_id 129 votes 2/2
+2026-11-26 17:12:45 FE QUORUM seq_id 129 client 143.54.55.43 id_req 43 value 5 quorum 2/2 (expected_rms 2) num_reqs 129 total_sum 1170
+2026-11-26 17:12:45 FE DISPATCH seq_id 130 client 143.54.55.45 id_req 15 value 50
+2026-11-26 17:12:45 FE QUORUM_READY seq_id 130 votes 2/2
+2026-11-26 17:12:45 FE QUORUM seq_id 130 client 143.54.55.45 id_req 15 value 50 quorum 2/2 (expected_rms 2) num_reqs 130 total_sum 1220
+2026-11-26 17:12:45 FE DISPATCH seq_id 131 client 143.54.55.43 id_req 44 value 5
+2026-11-26 17:12:45 FE QUORUM_READY seq_id 131 votes 2/2
+2026-11-26 17:12:45 FE QUORUM seq_id 131 client 143.54.55.43 id_req 44 value 5 quorum 2/2 (expected_rms 2) num_reqs 131 total_sum 1225
+2026-11-26 17:12:45 FE DISPATCH seq_id 132 client 143.54.55.41 id_req 64 value 5
+2026-11-26 17:12:45 FE QUORUM_READY seq_id 132 votes 2/2
+2026-11-26 17:12:45 FE QUORUM seq_id 132 client 143.54.55.41 id_req 64 value 5 quorum 2/2 (expected_rms 2) num_reqs 132 total_sum 1230
+2026-11-26 17:12:45 FE DISPATCH seq_id 133 client 143.54.55.43 id_req 45 value 5
+2026-11-26 17:12:45 FE QUORUM_READY seq_id 133 votes 2/2
+2026-11-26 17:12:45 FE QUORUM seq_id 133 client 143.54.55.43 id_req 45 value 5 quorum 2/2 (expected_rms 2) num_reqs 133 total_sum 1235
+2026-11-26 17:12:45 FE DISPATCH seq_id 134 client 143.54.55.41 id_req 65 value 5
+2026-11-26 17:12:45 FE QUORUM_READY seq_id 134 votes 2/2
+2026-11-26 17:12:45 FE QUORUM seq_id 134 client 143.54.55.41 id_req 65 value 5 quorum 2/2 (expected_rms 2) num_reqs 134 total_sum 1240
+2026-11-26 17:12:45 FE DISPATCH seq_id 135 client 143.54.55.43 id_req 46 value 5
+2026-11-26 17:12:45 FE QUORUM_READY seq_id 135 votes 2/2
+2026-11-26 17:12:45 FE QUORUM seq_id 135 client 143.54.55.43 id_req 46 value 5 quorum 2/2 (expected_rms 2) num_reqs 135 total_sum 1245
+2026-11-26 17:12:46 FE DISPATCH seq_id 136 client 143.54.55.41 id_req 66 value 5
+2026-11-26 17:12:46 FE QUORUM_READY seq_id 136 votes 2/2
+2026-11-26 17:12:46 FE QUORUM seq_id 136 client 143.54.55.41 id_req 66 value 5 quorum 2/2 (expected_rms 2) num_reqs 136 total_sum 1250
+2026-11-26 17:12:46 FE DISPATCH seq_id 137 client 143.54.55.43 id_req 47 value 5
+2026-11-26 17:12:46 FE QUORUM_READY seq_id 137 votes 2/2
+2026-11-26 17:12:46 FE QUORUM seq_id 137 client 143.54.55.43 id_req 47 value 5 quorum 2/2 (expected_rms 2) num_reqs 137 total_sum 1255
+2026-11-26 17:12:46 FE DISPATCH seq_id 138 client 143.54.55.43 id_req 48 value 5
+2026-11-26 17:12:46 FE QUORUM_READY seq_id 138 votes 2/2
+2026-11-26 17:12:46 FE QUORUM seq_id 138 client 143.54.55.43 id_req 48 value 5 quorum 2/2 (expected_rms 2) num_reqs 138 total_sum 1260
+2026-11-26 17:12:46 FE DISPATCH seq_id 139 client 143.54.55.41 id_req 67 value 5
+2026-11-26 17:12:46 FE QUORUM_READY seq_id 139 votes 2/2
+2026-11-26 17:12:46 FE QUORUM seq_id 139 client 143.54.55.41 id_req 67 value 5 quorum 2/2 (expected_rms 2) num_reqs 139 total_sum 1265
+2026-11-26 17:12:46 FE DISPATCH seq_id 140 client 143.54.55.43 id_req 49 value 5
+2026-11-26 17:12:46 FE QUORUM_READY seq_id 140 votes 2/2
+2026-11-26 17:12:46 FE QUORUM seq_id 140 client 143.54.55.43 id_req 49 value 5 quorum 2/2 (expected_rms 2) num_reqs 140 total_sum 1270
+2026-11-26 17:12:46 FE RM_JOIN_SYNC rm 143.54.55.51 num_reqs 140 total_sum 1270 next_seq 141
+2026-11-26 17:12:46 FE RM_JOIN rm 143.54.55.51 active_rms 3
+2026-11-26 17:12:46 FE DISPATCH seq_id 141 client 143.54.55.41 id_req 68 value 5
+2026-11-26 17:12:46 FE QUORUM_READY seq_id 141 votes 2/2
+2026-11-26 17:12:46 FE QUORUM seq_id 141 client 143.54.55.41 id_req 68 value 5 quorum 2/2 (expected_rms 3) num_reqs 141 total_sum 1275
+2026-11-26 17:12:46 FE DISPATCH seq_id 142 client 143.54.55.43 id_req 50 value 5
+2026-11-26 17:12:46 FE QUORUM_READY seq_id 142 votes 2/2
+2026-11-26 17:12:46 FE QUORUM seq_id 142 client 143.54.55.43 id_req 50 value 5 quorum 2/2 (expected_rms 3) num_reqs 142 total_sum 1280
+2026-11-26 17:12:46 FE DISPATCH seq_id 143 client 143.54.55.41 id_req 69 value 5
+2026-11-26 17:12:46 FE QUORUM_READY seq_id 143 votes 2/2
+2026-11-26 17:12:46 FE QUORUM seq_id 143 client 143.54.55.41 id_req 69 value 5 quorum 2/2 (expected_rms 3) num_reqs 143 total_sum 1285
+2026-11-26 17:12:46 FE DISPATCH seq_id 144 client 143.54.55.43 id_req 51 value 5
+2026-11-26 17:12:46 FE QUORUM_READY seq_id 144 votes 2/2
+2026-11-26 17:12:46 FE QUORUM seq_id 144 client 143.54.55.43 id_req 51 value 5 quorum 2/2 (expected_rms 3) num_reqs 144 total_sum 1290
+2026-11-26 17:12:46 FE DISPATCH seq_id 145 client 143.54.55.43 id_req 52 value 5
+2026-11-26 17:12:46 FE QUORUM_READY seq_id 145 votes 2/2
+2026-11-26 17:12:46 FE QUORUM seq_id 145 client 143.54.55.43 id_req 52 value 5 quorum 2/2 (expected_rms 3) num_reqs 145 total_sum 1295
+2026-11-26 17:12:46 FE DISPATCH seq_id 146 client 143.54.55.41 id_req 70 value 5
+2026-11-26 17:12:46 FE QUORUM_READY seq_id 146 votes 2/2
+2026-11-26 17:12:46 FE QUORUM seq_id 146 client 143.54.55.41 id_req 70 value 5 quorum 2/2 (expected_rms 3) num_reqs 146 total_sum 1300
+2026-11-26 17:12:47 FE DISPATCH seq_id 147 client 143.54.55.43 id_req 53 value 5
+2026-11-26 17:12:47 FE QUORUM_READY seq_id 147 votes 2/2
+2026-11-26 17:12:47 FE QUORUM seq_id 147 client 143.54.55.43 id_req 53 value 5 quorum 2/2 (expected_rms 3) num_reqs 147 total_sum 1305
+2026-11-26 17:12:47 FE DISPATCH seq_id 148 client 143.54.55.41 id_req 71 value 5
+2026-11-26 17:12:47 FE QUORUM_READY seq_id 148 votes 2/2
+2026-11-26 17:12:47 FE QUORUM seq_id 148 client 143.54.55.41 id_req 71 value 5 quorum 2/2 (expected_rms 3) num_reqs 148 total_sum 1310
+2026-11-26 17:12:47 FE DISPATCH seq_id 149 client 143.54.55.45 id_req 16 value 50
+2026-11-26 17:12:47 FE QUORUM_READY seq_id 149 votes 2/2
+2026-11-26 17:12:47 FE QUORUM seq_id 149 client 143.54.55.45 id_req 16 value 50 quorum 2/2 (expected_rms 3) num_reqs 149 total_sum 1360
+2026-11-26 17:12:47 FE DISPATCH seq_id 150 client 143.54.55.43 id_req 54 value 5
+2026-11-26 17:12:47 FE QUORUM_READY seq_id 150 votes 2/2
+2026-11-26 17:12:47 FE QUORUM seq_id 150 client 143.54.55.43 id_req 54 value 5 quorum 2/2 (expected_rms 3) num_reqs 150 total_sum 1365
+2026-11-26 17:12:47 FE DISPATCH seq_id 151 client 143.54.55.41 id_req 72 value 5
+2026-11-26 17:12:47 FE QUORUM_READY seq_id 151 votes 2/2
+2026-11-26 17:12:47 FE QUORUM seq_id 151 client 143.54.55.41 id_req 72 value 5 quorum 2/2 (expected_rms 3) num_reqs 151 total_sum 1370
+2026-11-26 17:12:47 FE DISPATCH seq_id 152 client 143.54.55.43 id_req 55 value 5
+2026-11-26 17:12:47 FE QUORUM_READY seq_id 152 votes 2/2
+2026-11-26 17:12:47 FE QUORUM seq_id 152 client 143.54.55.43 id_req 55 value 5 quorum 2/2 (expected_rms 3) num_reqs 152 total_sum 1375
+2026-11-26 17:12:47 FE DISPATCH seq_id 153 client 143.54.55.43 id_req 56 value 5
+2026-11-26 17:12:47 FE QUORUM_READY seq_id 153 votes 2/2
+2026-11-26 17:12:47 FE QUORUM seq_id 153 client 143.54.55.43 id_req 56 value 5 quorum 2/2 (expected_rms 3) num_reqs 153 total_sum 1380
+2026-11-26 17:12:47 FE DISPATCH seq_id 154 client 143.54.55.41 id_req 73 value 5
+2026-11-26 17:12:47 FE QUORUM_READY seq_id 154 votes 2/2
+2026-11-26 17:12:47 FE QUORUM seq_id 154 client 143.54.55.41 id_req 73 value 5 quorum 2/2 (expected_rms 3) num_reqs 154 total_sum 1385
+2026-11-26 17:12:47 FE DISPATCH seq_id 155 client 143.54.55.43 id_req 57 value 5
+2026-11-26 17:12:47 FE QUORUM_READY seq_id 155 votes 2/2
+2026-11-26 17:12:47 FE QUORUM seq_id 155 client 143.54.55.43 id_req 57 value 5 quorum 2/2 (expected_rms 3) num_reqs 155 total_sum 1390
+2026-11-26 17:12:47 FE DISPATCH seq_id 156 client 143.54.55.41 id_req 74 value 5
+2026-11-26 17:12:47 FE QUORUM_READY seq_id 156 votes 2/2
+2026-11-26 17:12:47 FE QUORUM seq_id 156 client 143.54.55.41 id_req 74 value 5 quorum 2/2 (expected_rms 3) num_reqs 156 total_sum 1395
+2026-11-26 17:12:47 FE DISPATCH seq_id 157 client 143.54.55.43 id_req 58 value 5
+2026-11-26 17:12:47 FE QUORUM_READY seq_id 157 votes 2/2
+2026-11-26 17:12:47 FE QUORUM seq_id 157 client 143.54.55.43 id_req 58 value 5 quorum 2/2 (expected_rms 3) num_reqs 157 total_sum 1400
+2026-11-26 17:12:48 FE DISPATCH seq_id 158 client 143.54.55.41 id_req 75 value 5
+2026-11-26 17:12:48 FE QUORUM_READY seq_id 158 votes 2/2
+2026-11-26 17:12:48 FE QUORUM seq_id 158 client 143.54.55.41 id_req 75 value 5 quorum 2/2 (expected_rms 3) num_reqs 158 total_sum 1405
+2026-11-26 17:12:48 FE DISPATCH seq_id 159 client 143.54.55.43 id_req 59 value 5
+2026-11-26 17:12:48 FE QUORUM_READY seq_id 159 votes 2/2
+2026-11-26 17:12:48 FE QUORUM seq_id 159 client 143.54.55.43 id_req 59 value 5 quorum 2/2 (expected_rms 3) num_reqs 159 total_sum 1410
+2026-11-26 17:12:48 FE DISPATCH seq_id 160 client 143.54.55.43 id_req 60 value 5
+2026-11-26 17:12:48 FE QUORUM_READY seq_id 160 votes 2/2
+2026-11-26 17:12:48 FE QUORUM seq_id 160 client 143.54.55.43 id_req 60 value 5 quorum 2/2 (expected_rms 3) num_reqs 160 total_sum 1415
+2026-11-26 17:12:48 FE DISPATCH seq_id 161 client 143.54.55.41 id_req 76 value 5
+2026-11-26 17:12:48 FE QUORUM_READY seq_id 161 votes 2/2
+2026-11-26 17:12:48 FE QUORUM seq_id 161 client 143.54.55.41 id_req 76 value 5 quorum 2/2 (expected_rms 3) num_reqs 161 total_sum 1420
+2026-11-26 17:12:48 FE DISPATCH seq_id 162 client 143.54.55.43 id_req 61 value 5
+2026-11-26 17:12:48 FE QUORUM_READY seq_id 162 votes 2/2
+2026-11-26 17:12:48 FE QUORUM seq_id 162 client 143.54.55.43 id_req 61 value 5 quorum 2/2 (expected_rms 3) num_reqs 162 total_sum 1425
+2026-11-26 17:12:48 FE DISPATCH seq_id 163 client 143.54.55.41 id_req 77 value 5
+2026-11-26 17:12:48 FE QUORUM_READY seq_id 163 votes 2/2
+2026-11-26 17:12:48 FE QUORUM seq_id 163 client 143.54.55.41 id_req 77 value 5 quorum 2/2 (expected_rms 3) num_reqs 163 total_sum 1430
+2026-11-26 17:12:48 FE DISPATCH seq_id 164 client 143.54.55.43 id_req 62 value 5
+2026-11-26 17:12:48 FE QUORUM_READY seq_id 164 votes 2/2
+2026-11-26 17:12:48 FE QUORUM seq_id 164 client 143.54.55.43 id_req 62 value 5 quorum 2/2 (expected_rms 3) num_reqs 164 total_sum 1435
+2026-11-26 17:12:48 FE RM_FAILURE rm 143.54.55.51 active_rms 2
+2026-11-26 17:12:48 FE DISPATCH seq_id 165 client 143.54.55.41 id_req 78 value 5
+2026-11-26 17:12:48 FE QUORUM_READY seq_id 165 votes 2/2
+2026-11-26 17:12:48 FE QUORUM seq_id 165 client 143.54.55.41 id_req 78 value 5 quorum 2/2 (expected_rms 2) num_reqs 165 total_sum 1440
+2026-11-26 17:12:48 FE DISPATCH seq_id 166 client 143.54.55.43 id_req 63 value 5
+2026-11-26 17:12:48 FE QUORUM_READY seq_id 166 votes 2/2
+2026-11-26 17:12:48 FE QUORUM seq_id 166 client 143.54.55.43 id_req 63 value 5 quorum 2/2 (expected_rms 2) num_reqs 166 total_sum 1445
+2026-11-26 17:12:48 FE DISPATCH seq_id 167 client 143.54.55.45 id_req 17 value 50
+2026-11-26 17:12:48 FE QUORUM_READY seq_id 167 votes 2/2
+2026-11-26 17:12:48 FE QUORUM seq_id 167 client 143.54.55.45 id_req 17 value 50 quorum 2/2 (expected_rms 2) num_reqs 167 total_sum 1495
+2026-11-26 17:12:49 FE DISPATCH seq_id 168 client 143.54.55.43 id_req 64 value 5
+2026-11-26 17:12:49 FE QUORUM_READY seq_id 168 votes 2/2
+2026-11-26 17:12:49 FE QUORUM seq_id 168 client 143.54.55.43 id_req 64 value 5 quorum 2/2 (expected_rms 2) num_reqs 168 total_sum 1500
+2026-11-26 17:12:49 FE DISPATCH seq_id 169 client 143.54.55.41 id_req 79 value 5
+2026-11-26 17:12:49 FE QUORUM_READY seq_id 169 votes 2/2
+2026-11-26 17:12:49 FE QUORUM seq_id 169 client 143.54.55.41 id_req 79 value 5 quorum 2/2 (expected_rms 2) num_reqs 169 total_sum 1505
+2026-11-26 17:12:49 FE DISPATCH seq_id 170 client 143.54.55.43 id_req 65 value 5
+2026-11-26 17:12:49 FE QUORUM_READY seq_id 170 votes 2/2
+2026-11-26 17:12:49 FE QUORUM seq_id 170 client 143.54.55.43 id_req 65 value 5 quorum 2/2 (expected_rms 2) num_reqs 170 total_sum 1510
+2026-11-26 17:12:49 FE DISPATCH seq_id 171 client 143.54.55.41 id_req 80 value 5
+2026-11-26 17:12:49 FE QUORUM_READY seq_id 171 votes 2/2
+2026-11-26 17:12:49 FE QUORUM seq_id 171 client 143.54.55.41 id_req 80 value 5 quorum 2/2 (expected_rms 2) num_reqs 171 total_sum 1515
+2026-11-26 17:12:49 FE DISPATCH seq_id 172 client 143.54.55.43 id_req 66 value 5
+2026-11-26 17:12:49 FE QUORUM_READY seq_id 172 votes 2/2
+2026-11-26 17:12:49 FE QUORUM seq_id 172 client 143.54.55.43 id_req 66 value 5 quorum 2/2 (expected_rms 2) num_reqs 172 total_sum 1520
+2026-11-26 17:12:49 FE RM_JOIN_SYNC rm 143.54.55.51 num_reqs 172 total_sum 1520 next_seq 173
+2026-11-26 17:12:49 FE RM_JOIN rm 143.54.55.51 active_rms 3
+2026-11-26 17:12:49 FE DISPATCH seq_id 173 client 143.54.55.43 id_req 67 value 5
+2026-11-26 17:12:49 FE QUORUM_READY seq_id 173 votes 2/2
+2026-11-26 17:12:49 FE QUORUM seq_id 173 client 143.54.55.43 id_req 67 value 5 quorum 2/2 (expected_rms 3) num_reqs 173 total_sum 1525
+2026-11-26 17:12:49 FE DISPATCH seq_id 174 client 143.54.55.41 id_req 81 value 5
+2026-11-26 17:12:49 FE QUORUM_READY seq_id 174 votes 2/2
+2026-11-26 17:12:49 FE QUORUM seq_id 174 client 143.54.55.41 id_req 81 value 5 quorum 2/2 (expected_rms 3) num_reqs 174 total_sum 1530
+2026-11-26 17:12:49 FE DISPATCH seq_id 175 client 143.54.55.43 id_req 68 value 5
+2026-11-26 17:12:49 FE QUORUM_READY seq_id 175 votes 2/2
+2026-11-26 17:12:49 FE QUORUM seq_id 175 client 143.54.55.43 id_req 68 value 5 quorum 2/2 (expected_rms 3) num_reqs 175 total_sum 1535
+2026-11-26 17:12:49 FE DISPATCH seq_id 176 client 143.54.55.41 id_req 82 value 5
+2026-11-26 17:12:49 FE QUORUM_READY seq_id 176 votes 2/2
+2026-11-26 17:12:49 FE QUORUM seq_id 176 client 143.54.55.41 id_req 82 value 5 quorum 2/2 (expected_rms 3) num_reqs 176 total_sum 1540
+2026-11-26 17:12:49 FE DISPATCH seq_id 177 client 143.54.55.43 id_req 69 value 5
+2026-11-26 17:12:49 FE QUORUM_READY seq_id 177 votes 2/2
+2026-11-26 17:12:49 FE QUORUM seq_id 177 client 143.54.55.43 id_req 69 value 5 quorum 2/2 (expected_rms 3) num_reqs 177 total_sum 1545
+2026-11-26 17:12:50 FE DISPATCH seq_id 178 client 143.54.55.41 id_req 83 value 5
+2026-11-26 17:12:50 FE QUORUM_READY seq_id 178 votes 2/2
+2026-11-26 17:12:50 FE QUORUM seq_id 178 client 143.54.55.41 id_req 83 value 5 quorum 2/2 (expected_rms 3) num_reqs 178 total_sum 1550
+2026-11-26 17:12:50 FE DISPATCH seq_id 179 client 143.54.55.43 id_req 70 value 5
+2026-11-26 17:12:50 FE QUORUM_READY seq_id 179 votes 2/2
+2026-11-26 17:12:50 FE QUORUM seq_id 179 client 143.54.55.43 id_req 70 value 5 quorum 2/2 (expected_rms 3) num_reqs 179 total_sum 1555
+2026-11-26 17:12:50 FE DISPATCH seq_id 180 client 143.54.55.43 id_req 71 value 5
+2026-11-26 17:12:50 FE QUORUM_READY seq_id 180 votes 2/2
+2026-11-26 17:12:50 FE QUORUM seq_id 180 client 143.54.55.43 id_req 71 value 5 quorum 2/2 (expected_rms 3) num_reqs 180 total_sum 1560
+2026-11-26 17:12:50 FE DISPATCH seq_id 181 client 143.54.55.41 id_req 84 value 5
+2026-11-26 17:12:50 FE QUORUM_READY seq_id 181 votes 2/2
+2026-11-26 17:12:50 FE QUORUM seq_id 181 client 143.54.55.41 id_req 84 value 5 quorum 2/2 (expected_rms 3) num_reqs 181 total_sum 1565
+2026-11-26 17:12:50 FE DISPATCH seq_id 182 client 143.54.55.43 id_req 72 value 5
+2026-11-26 17:12:50 FE QUORUM_READY seq_id 182 votes 2/2
+2026-11-26 17:12:50 FE QUORUM seq_id 182 client 143.54.55.43 id_req 72 value 5 quorum 2/2 (expected_rms 3) num_reqs 182 total_sum 1570
+2026-11-26 17:12:50 FE DISPATCH seq_id 183 client 143.54.55.41 id_req 85 value 5
+2026-11-26 17:12:50 FE QUORUM_READY seq_id 183 votes 2/2
+2026-11-26 17:12:50 FE QUORUM seq_id 183 client 143.54.55.41 id_req 85 value 5 quorum 2/2 (expected_rms 3) num_reqs 183 total_sum 1575
+2026-11-26 17:12:50 FE RM_FAILURE rm 143.54.55.51 active_rms 2
+2026-11-26 17:12:50 FE DISPATCH seq_id 184 client 143.54.55.43 id_req 73 value 5
+2026-11-26 17:12:50 FE QUORUM_READY seq_id 184 votes 2/2
+2026-11-26 17:12:50 FE QUORUM seq_id 184 client 143.54.55.43 id_req 73 value 5 quorum 2/2 (expected_rms 2) num_reqs 184 total_sum 1580
+2026-11-26 17:12:50 FE DISPATCH seq_id 185 client 143.54.55.45 id_req 18 value 50
+2026-11-26 17:12:50 FE QUORUM_READY seq_id 185 votes 2/2
+2026-11-26 17:12:50 FE QUORUM seq_id 185 client 143.54.55.45 id_req 18 value 50 quorum 2/2 (expected_rms 2) num_reqs 185 total_sum 1630
+2026-11-26 17:12:50 FE DISPATCH seq_id 186 client 143.54.55.41 id_req 86 value 5
+2026-11-26 17:12:50 FE QUORUM_READY seq_id 186 votes 2/2
+2026-11-26 17:12:50 FE QUORUM seq_id 186 client 143.54.55.41 id_req 86 value 5 quorum 2/2 (expected_rms 2) num_reqs 186 total_sum 1635
+2026-11-26 17:12:50 FE DISPATCH seq_id 187 client 143.54.55.43 id_req 74 value 5
+2026-11-26 17:12:50 FE QUORUM_READY seq_id 187 votes 2/2
+2026-11-26 17:12:50 FE QUORUM seq_id 187 client 143.54.55.43 id_req 74 value 5 quorum 2/2 (expected_rms 2) num_reqs 187 total_sum 1640
+2026-11-26 17:12:51 FE DISPATCH seq_id 188 client 143.54.55.43 id_req 75 value 5
+2026-11-26 17:12:51 FE QUORUM_READY seq_id 188 votes 2/2
+2026-11-26 17:12:51 FE QUORUM seq_id 188 client 143.54.55.43 id_req 75 value 5 quorum 2/2 (expected_rms 2) num_reqs 188 total_sum 1645
+2026-11-26 17:12:51 FE DISPATCH seq_id 189 client 143.54.55.41 id_req 87 value 5
+2026-11-26 17:12:51 FE QUORUM_READY seq_id 189 votes 2/2
+2026-11-26 17:12:51 FE QUORUM seq_id 189 client 143.54.55.41 id_req 87 value 5 quorum 2/2 (expected_rms 2) num_reqs 189 total_sum 1650
+2026-11-26 17:12:51 FE DISPATCH seq_id 190 client 143.54.55.43 id_req 76 value 5
+2026-11-26 17:12:51 FE QUORUM_READY seq_id 190 votes 2/2
+2026-11-26 17:12:51 FE QUORUM seq_id 190 client 143.54.55.43 id_req 76 value 5 quorum 2/2 (expected_rms 2) num_reqs 190 total_sum 1655
+2026-11-26 17:12:51 FE DISPATCH seq_id 191 client 143.54.55.41 id_req 88 value 5
+2026-11-26 17:12:51 FE QUORUM_READY seq_id 191 votes 2/2
+2026-11-26 17:12:51 FE QUORUM seq_id 191 client 143.54.55.41 id_req 88 value 5 quorum 2/2 (expected_rms 2) num_reqs 191 total_sum 1660
+2026-11-26 17:12:51 FE DISPATCH seq_id 192 client 143.54.55.43 id_req 77 value 5
+2026-11-26 17:12:51 FE QUORUM_READY seq_id 192 votes 2/2
+2026-11-26 17:12:51 FE QUORUM seq_id 192 client 143.54.55.43 id_req 77 value 5 quorum 2/2 (expected_rms 2) num_reqs 192 total_sum 1665
+2026-11-26 17:12:51 FE DISPATCH seq_id 193 client 143.54.55.41 id_req 89 value 5
+2026-11-26 17:12:51 FE QUORUM_READY seq_id 193 votes 2/2
+2026-11-26 17:12:51 FE QUORUM seq_id 193 client 143.54.55.41 id_req 89 value 5 quorum 2/2 (expected_rms 2) num_reqs 193 total_sum 1670
+2026-11-26 17:12:51 FE DISPATCH seq_id 194 client 143.54.55.43 id_req 78 value 5
+2026-11-26 17:12:51 FE QUORUM_READY seq_id 194 votes 2/2
+2026-11-26 17:12:51 FE QUORUM seq_id 194 client 143.54.55.43 id_req 78 value 5 quorum 2/2 (expected_rms 2) num_reqs 194 total_sum 1675
+2026-11-26 17:12:51 FE DISPATCH seq_id 195 client 143.54.55.43 id_req 79 value 5
+2026-11-26 17:12:51 FE QUORUM_READY seq_id 195 votes 2/2
+2026-11-26 17:12:51 FE QUORUM seq_id 195 client 143.54.55.43 id_req 79 value 5 quorum 2/2 (expected_rms 2) num_reqs 195 total_sum 1680
+2026-11-26 17:12:51 FE DISPATCH seq_id 196 client 143.54.55.41 id_req 90 value 5
+2026-11-26 17:12:51 FE QUORUM_READY seq_id 196 votes 2/2
+2026-11-26 17:12:51 FE QUORUM seq_id 196 client 143.54.55.41 id_req 90 value 5 quorum 2/2 (expected_rms 2) num_reqs 196 total_sum 1685
+2026-11-26 17:12:51 FE DISPATCH seq_id 197 client 143.54.55.43 id_req 80 value 5
+2026-11-26 17:12:51 FE QUORUM_READY seq_id 197 votes 2/2
+2026-11-26 17:12:51 FE QUORUM seq_id 197 client 143.54.55.43 id_req 80 value 5 quorum 2/2 (expected_rms 2) num_reqs 197 total_sum 1690
+2026-11-26 17:12:51 FE DISPATCH seq_id 198 client 143.54.55.41 id_req 91 value 5
+2026-11-26 17:12:51 FE QUORUM_READY seq_id 198 votes 2/2
+2026-11-26 17:12:51 FE QUORUM seq_id 198 client 143.54.55.41 id_req 91 value 5 quorum 2/2 (expected_rms 2) num_reqs 198 total_sum 1695
+2026-11-26 17:12:52 FE DISPATCH seq_id 199 client 143.54.55.43 id_req 81 value 5
+2026-11-26 17:12:52 FE QUORUM_READY seq_id 199 votes 2/2
+2026-11-26 17:12:52 FE QUORUM seq_id 199 client 143.54.55.43 id_req 81 value 5 quorum 2/2 (expected_rms 2) num_reqs 199 total_sum 1700
+2026-11-26 17:12:52 FE DISPATCH seq_id 200 client 143.54.55.45 id_req 19 value 50
+2026-11-26 17:12:52 FE QUORUM_READY seq_id 200 votes 2/2
+2026-11-26 17:12:52 FE QUORUM seq_id 200 client 143.54.55.45 id_req 19 value 50 quorum 2/2 (expected_rms 2) num_reqs 200 total_sum 1750
+2026-11-26 17:12:52 FE DISPATCH seq_id 201 client 143.54.55.41 id_req 92 value 5
+2026-11-26 17:12:52 FE QUORUM_READY seq_id 201 votes 2/2
+2026-11-26 17:12:52 FE QUORUM seq_id 201 client 143.54.55.41 id_req 92 value 5 quorum 2/2 (expected_rms 2) num_reqs 201 total_sum 1755
+2026-11-26 17:12:52 FE DISPATCH seq_id 202 client 143.54.55.43 id_req 82 value 5
+2026-11-26 17:12:52 FE QUORUM_READY seq_id 202 votes 2/2
+2026-11-26 17:12:52 FE QUORUM seq_id 202 client 143.54.55.43 id_req 82 value 5 quorum 2/2 (expected_rms 2) num_reqs 202 total_sum 1760
+2026-11-26 17:12:52 FE DISPATCH seq_id 203 client 143.54.55.43 id_req 83 value 5
+2026-11-26 17:12:52 FE QUORUM_READY seq_id 203 votes 2/2
+2026-11-26 17:12:52 FE QUORUM seq_id 203 client 143.54.55.43 id_req 83 value 5 quorum 2/2 (expected_rms 2) num_reqs 203 total_sum 1765
+2026-11-26 17:12:52 FE RM_JOIN_SYNC rm 143.54.55.51 num_reqs 203 total_sum 1765 next_seq 204
+2026-11-26 17:12:52 FE RM_JOIN rm 143.54.55.51 active_rms 3
+2026-11-26 17:12:52 FE DISPATCH seq_id 204 client 143.54.55.43 id_req 84 value 5
+2026-11-26 17:12:52 FE QUORUM_READY seq_id 204 votes 2/2
+2026-11-26 17:12:52 FE QUORUM seq_id 204 client 143.54.55.43 id_req 84 value 5 quorum 2/2 (expected_rms 3) num_reqs 204 total_sum 1770
+2026-11-26 17:12:52 FE DISPATCH seq_id 205 client 143.54.55.41 id_req 93 value 55
+2026-11-26 17:12:52 FE QUORUM_READY seq_id 205 votes 2/2
+2026-11-26 17:12:52 FE QUORUM seq_id 205 client 143.54.55.41 id_req 93 value 55 quorum 2/2 (expected_rms 3) num_reqs 205 total_sum 1825
+2026-11-26 17:12:52 FE DISPATCH seq_id 206 client 143.54.55.43 id_req 85 value 5
+2026-11-26 17:12:52 FE QUORUM_READY seq_id 206 votes 2/2
+2026-11-26 17:12:52 FE QUORUM seq_id 206 client 143.54.55.43 id_req 85 value 5 quorum 2/2 (expected_rms 3) num_reqs 206 total_sum 1830
+2026-11-26 17:12:52 FE DISPATCH seq_id 207 client 143.54.55.43 id_req 86 value 5
+2026-11-26 17:12:52 FE QUORUM_READY seq_id 207 votes 2/2
+2026-11-26 17:12:52 FE QUORUM seq_id 207 client 143.54.55.43 id_req 86 value 5 quorum 2/2 (expected_rms 3) num_reqs 207 total_sum 1835
+2026-11-26 17:12:53 FE DISPATCH seq_id 208 client 143.54.55.43 id_req 87 value 5
+2026-11-26 17:12:53 FE QUORUM_READY seq_id 208 votes 2/2
+2026-11-26 17:12:53 FE QUORUM seq_id 208 client 143.54.55.43 id_req 87 value 5 quorum 2/2 (expected_rms 3) num_reqs 208 total_sum 1840
+2026-11-26 17:12:53 FE DISPATCH seq_id 209 client 143.54.55.45 id_req 20 value 50
+2026-11-26 17:12:53 FE QUORUM_READY seq_id 209 votes 2/2
+2026-11-26 17:12:53 FE QUORUM seq_id 209 client 143.54.55.45 id_req 20 value 50 quorum 2/2 (expected_rms 3) num_reqs 209 total_sum 1890
+2026-11-26 17:12:53 FE DISPATCH seq_id 210 client 143.54.55.43 id_req 88 value 5
+2026-11-26 17:12:53 FE QUORUM_READY seq_id 210 votes 2/2
+2026-11-26 17:12:53 FE QUORUM seq_id 210 client 143.54.55.43 id_req 88 value 5 quorum 2/2 (expected_rms 3) num_reqs 210 total_sum 1895
+2026-11-26 17:12:53 FE DISPATCH seq_id 211 client 143.54.55.43 id_req 89 value 5
+2026-11-26 17:12:53 FE QUORUM_READY seq_id 211 votes 2/2
+2026-11-26 17:12:53 FE QUORUM seq_id 211 client 143.54.55.43 id_req 89 value 5 quorum 2/2 (expected_rms 3) num_reqs 211 total_sum 1900
+2026-11-26 17:12:53 FE DISPATCH seq_id 212 client 143.54.55.43 id_req 90 value 5
+2026-11-26 17:12:53 FE QUORUM_READY seq_id 212 votes 2/2
+2026-11-26 17:12:53 FE QUORUM seq_id 212 client 143.54.55.43 id_req 90 value 5 quorum 2/2 (expected_rms 3) num_reqs 212 total_sum 1905
+2026-11-26 17:12:53 FE DISPATCH seq_id 213 client 143.54.55.43 id_req 91 value 5
+2026-11-26 17:12:53 FE QUORUM_READY seq_id 213 votes 2/2
+2026-11-26 17:12:53 FE QUORUM seq_id 213 client 143.54.55.43 id_req 91 value 5 quorum 2/2 (expected_rms 3) num_reqs 213 total_sum 1910
+2026-11-26 17:12:54 FE DISPATCH seq_id 214 client 143.54.55.43 id_req 92 value 5
+2026-11-26 17:12:54 FE QUORUM_READY seq_id 214 votes 2/2
+2026-11-26 17:12:54 FE QUORUM seq_id 214 client 143.54.55.43 id_req 92 value 5 quorum 2/2 (expected_rms 3) num_reqs 214 total_sum 1915
+2026-11-26 17:12:54 FE RM_FAILURE rm 143.54.55.52 active_rms 2
+2026-11-26 17:12:54 FE DISPATCH seq_id 215 client 143.54.55.43 id_req 93 value 5
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 215 attempt 1
+2026-11-26 17:12:54 FE DISPATCH seq_id 216 client 143.54.55.45 id_req 21 value 50
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 216 attempt 1
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 215 attempt 3
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 216 attempt 3
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 215 attempt 5
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 216 attempt 5
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 215 attempt 7
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 216 attempt 7
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 215 attempt 9
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 216 attempt 9
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 215 attempt 11
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 216 attempt 11
+2026-11-26 17:12:54 FE REPLICATION_RETRY seq_id 215 attempt 13
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 216 attempt 13
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 215 attempt 15
+2026-11-26 17:12:55 FE RM_JOIN_SYNC rm 143.54.55.52 num_reqs 214 total_sum 1915 next_seq 215
+2026-11-26 17:12:55 FE RM_JOIN rm 143.54.55.52 active_rms 3
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 216 attempt 15
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 215 attempt 17
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 216 attempt 17
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 215 attempt 19
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 216 attempt 19
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 215 attempt 21
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 216 attempt 21
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 215 attempt 23
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 216 attempt 23
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 215 attempt 25
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 216 attempt 25
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 215 attempt 27
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 216 attempt 27
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 215 attempt 29
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 216 attempt 29
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 215 attempt 31
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 216 attempt 31
+2026-11-26 17:12:55 FE REPLICATION_RETRY seq_id 215 attempt 33
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 216 attempt 33
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 215 attempt 35
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 216 attempt 35
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 215 attempt 37
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 216 attempt 37
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 215 attempt 39
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 216 attempt 39
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 215 attempt 41
+2026-11-26 17:12:56 FE DISPATCH seq_id 217 client 143.54.55.41 id_req 94 value 5
+2026-11-26 17:12:56 FE QUORUM_READY seq_id 217 votes 2/2
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 216 attempt 41
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 215 attempt 43
+2026-11-26 17:12:56 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 216 attempt 43
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 215 attempt 45
+2026-11-26 17:12:56 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 216 attempt 45
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 215 attempt 47
+2026-11-26 17:12:56 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 216 attempt 47
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 215 attempt 49
+2026-11-26 17:12:56 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 216 attempt 49
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 215 attempt 51
+2026-11-26 17:12:56 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 216 attempt 51
+2026-11-26 17:12:56 FE REPLICATION_RETRY seq_id 215 attempt 53
+2026-11-26 17:12:57 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 216 attempt 53
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 215 attempt 55
+2026-11-26 17:12:57 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 216 attempt 55
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 215 attempt 57
+2026-11-26 17:12:57 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 216 attempt 57
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 215 attempt 59
+2026-11-26 17:12:57 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 216 attempt 59
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 215 attempt 61
+2026-11-26 17:12:57 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 216 attempt 61
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 215 attempt 63
+2026-11-26 17:12:57 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 216 attempt 63
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 215 attempt 65
+2026-11-26 17:12:57 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 216 attempt 65
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 215 attempt 67
+2026-11-26 17:12:57 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 216 attempt 67
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 215 attempt 69
+2026-11-26 17:12:57 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 216 attempt 69
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 215 attempt 71
+2026-11-26 17:12:57 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 216 attempt 71
+2026-11-26 17:12:57 FE REPLICATION_RETRY seq_id 215 attempt 73
+2026-11-26 17:12:58 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 216 attempt 73
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 215 attempt 75
+2026-11-26 17:12:58 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 216 attempt 75
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 215 attempt 77
+2026-11-26 17:12:58 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 216 attempt 77
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 215 attempt 79
+2026-11-26 17:12:58 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 216 attempt 79
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 215 attempt 81
+2026-11-26 17:12:58 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 216 attempt 81
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 215 attempt 83
+2026-11-26 17:12:58 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 216 attempt 83
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 215 attempt 85
+2026-11-26 17:12:58 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 216 attempt 85
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 215 attempt 87
+2026-11-26 17:12:58 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 216 attempt 87
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 215 attempt 89
+2026-11-26 17:12:58 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 216 attempt 89
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 215 attempt 91
+2026-11-26 17:12:58 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 216 attempt 91
+2026-11-26 17:12:58 FE REPLICATION_RETRY seq_id 215 attempt 93
+2026-11-26 17:12:59 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 216 attempt 93
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 215 attempt 95
+2026-11-26 17:12:59 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 216 attempt 95
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 215 attempt 97
+2026-11-26 17:12:59 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 216 attempt 97
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 215 attempt 99
+2026-11-26 17:12:59 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 216 attempt 99
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 215 attempt 101
+2026-11-26 17:12:59 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 216 attempt 101
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 215 attempt 103
+2026-11-26 17:12:59 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 216 attempt 103
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 215 attempt 105
+2026-11-26 17:12:59 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 216 attempt 105
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 215 attempt 107
+2026-11-26 17:12:59 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 216 attempt 107
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 215 attempt 109
+2026-11-26 17:12:59 FE WAITING_COMMIT seq_id 217 client 143.54.55.41 id_req 94
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 216 attempt 109
+2026-11-26 17:12:59 FE REPLICATION_RETRY seq_id 215 attempt 111
+2026-11-26 17:12:59 FE RM_FAILURE rm 143.54.55.51 active_rms 2
+2026-11-26 17:12:59 FE QUORUM_UPDATED seq_id 215 removed_rm 143.54.55.51 expected_rms 1 quorum 1
+2026-11-26 17:12:59 FE QUORUM_REACHED_AFTER_FAILURE seq_id 215
+2026-11-26 17:12:59 FE QUORUM_READY seq_id 215 votes 1/1
+2026-11-26 17:12:59 FE QUORUM seq_id 215 client 143.54.55.43 id_req 93 value 5 quorum 1/1 (expected_rms 1) num_reqs 215 total_sum 1920
+2026-11-26 17:12:59 FE QUORUM_UPDATED seq_id 216 removed_rm 143.54.55.51 expected_rms 1 quorum 1
+2026-11-26 17:12:59 FE QUORUM_REACHED_AFTER_FAILURE seq_id 216
+2026-11-26 17:12:59 FE QUORUM_READY seq_id 216 votes 1/1
+2026-11-26 17:12:59 FE QUORUM seq_id 216 client 143.54.55.45 id_req 21 value 50 quorum 1/1 (expected_rms 1) num_reqs 216 total_sum 1970
+2026-11-26 17:12:59 FE QUORUM seq_id 217 client 143.54.55.41 id_req 94 value 5 quorum 2/2 (expected_rms 3) num_reqs 217 total_sum 1975
+2026-11-26 17:12:59 FE DISPATCH seq_id 218 client 143.54.55.43 id_req 94 value 5
+2026-11-26 17:12:59 FE DISPATCH seq_id 219 client 143.54.55.41 id_req 95 value 5
+2026-11-26 17:12:59 FE QUORUM_READY seq_id 218 votes 2/2
+2026-11-26 17:12:59 FE QUORUM seq_id 218 client 143.54.55.43 id_req 94 value 5 quorum 2/2 (expected_rms 2) num_reqs 218 total_sum 1980
+2026-11-26 17:12:59 FE QUORUM_READY seq_id 219 votes 2/2
+2026-11-26 17:12:59 FE QUORUM seq_id 219 client 143.54.55.41 id_req 95 value 5 quorum 2/2 (expected_rms 2) num_reqs 219 total_sum 1985
+2026-11-26 17:12:59 FE DISPATCH seq_id 220 client 143.54.55.43 id_req 95 value 5
+2026-11-26 17:12:59 FE QUORUM_READY seq_id 220 votes 2/2
+2026-11-26 17:12:59 FE QUORUM seq_id 220 client 143.54.55.43 id_req 95 value 5 quorum 2/2 (expected_rms 2) num_reqs 220 total_sum 1990
+2026-11-26 17:12:59 FE DISPATCH seq_id 221 client 143.54.55.43 id_req 96 value 5
+2026-11-26 17:12:59 FE QUORUM_READY seq_id 221 votes 2/2
+2026-11-26 17:12:59 FE QUORUM seq_id 221 client 143.54.55.43 id_req 96 value 5 quorum 2/2 (expected_rms 2) num_reqs 221 total_sum 1995
+2026-11-26 17:13:01 FE RM_JOIN_SYNC rm 143.54.55.51 num_reqs 221 total_sum 1995 next_seq 222
+2026-11-26 17:13:01 FE RM_JOIN rm 143.54.55.51 activ
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+serrvidor 2 :
+
+lrsantos@s-72-206-12:~/Downloads/sisop2$ make check
+python3 -m py_compile protocol.py servidor.py cliente.py
+lrsantos@s-72-206-12:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:07:26 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:07:26 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:07:26 RM SNAPSHOT_APPLIED num_reqs 0 total_sum 0 expected_seq 1
+2026-11-26 17:07:26 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:07:26 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.51
+2026-11-26 17:07:27 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.51,143.54.55.52
+2026-11-26 17:07:38 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:09:24 RM APPLIED seq_id 1 (+1 seqs) num_reqs 1 total_sum 10
+2026-11-26 17:09:29 RM APPLIED seq_id 2 (+1 seqs) num_reqs 2 total_sum 20
+2026-11-26 17:09:31 RM APPLIED seq_id 3 (+1 seqs) num_reqs 3 total_sum 30
+2026-11-26 17:09:35 RM APPLIED seq_id 4 (+1 seqs) num_reqs 4 total_sum 40
+2026-11-26 17:09:37 RM APPLIED seq_id 5 (+1 seqs) num_reqs 5 total_sum 50
+2026-11-26 17:09:40 RM APPLIED seq_id 6 (+1 seqs) num_reqs 6 total_sum 60
+2026-11-26 17:11:33 RM APPLIED seq_id 7 (+1 seqs) num_reqs 7 total_sum 65
+2026-11-26 17:11:34 RM APPLIED seq_id 8 (+1 seqs) num_reqs 8 total_sum 70
+2026-11-26 17:11:34 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51
+2026-11-26 17:11:35 RM APPLIED seq_id 9 (+1 seqs) num_reqs 9 total_sum 75
+2026-11-26 17:11:37 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:11:42 RM APPLIED seq_id 10 (+1 seqs) num_reqs 10 total_sum 80
+2026-11-26 17:11:44 RM APPLIED seq_id 11 (+1 seqs) num_reqs 11 total_sum 85
+2026-11-26 17:11:44 RM APPLIED seq_id 12 (+1 seqs) num_reqs 12 total_sum 90
+2026-11-26 17:11:56 RM APPLIED seq_id 13 (+1 seqs) num_reqs 13 total_sum 95
+2026-11-26 17:11:58 RM APPLIED seq_id 14 (+1 seqs) num_reqs 14 total_sum 100
+2026-11-26 17:11:59 RM APPLIED seq_id 15 (+1 seqs) num_reqs 15 total_sum 105
+2026-11-26 17:11:59 RM APPLIED seq_id 16 (+1 seqs) num_reqs 16 total_sum 110
+^Clrsantos@s-72-206-12:~/Downloads/sisop2$ 
+lrsantos@s-72-206-12:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:12:02 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:12:02 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:12:02 RM SNAPSHOT_APPLIED num_reqs 18 total_sum 120 expected_seq 19
+2026-11-26 17:12:02 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:12:02 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:05 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51
+2026-11-26 17:12:06 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:25 RM APPLIED seq_id 19 (+1 seqs) num_reqs 19 total_sum 125
+2026-11-26 17:12:26 RM APPLIED seq_id 20 (+1 seqs) num_reqs 20 total_sum 130
+2026-11-26 17:12:27 RM APPLIED seq_id 21 (+1 seqs) num_reqs 21 total_sum 135
+2026-11-26 17:12:27 RM APPLIED seq_id 22 (+1 seqs) num_reqs 22 total_sum 140
+2026-11-26 17:12:27 RM APPLIED seq_id 23 (+1 seqs) num_reqs 23 total_sum 190
+2026-11-26 17:12:28 RM APPLIED seq_id 24 (+1 seqs) num_reqs 24 total_sum 195
+2026-11-26 17:12:30 RM APPLIED seq_id 25 (+1 seqs) num_reqs 25 total_sum 200
+2026-11-26 17:12:30 RM APPLIED seq_id 26 (+1 seqs) num_reqs 26 total_sum 250
+2026-11-26 17:12:31 RM APPLIED seq_id 27 (+1 seqs) num_reqs 27 total_sum 255
+2026-11-26 17:12:31 RM APPLIED seq_id 28 (+1 seqs) num_reqs 28 total_sum 260
+2026-11-26 17:12:32 RM APPLIED seq_id 29 (+1 seqs) num_reqs 29 total_sum 310
+2026-11-26 17:12:32 RM APPLIED seq_id 30 (+1 seqs) num_reqs 30 total_sum 315
+2026-11-26 17:12:32 RM APPLIED seq_id 31 (+1 seqs) num_reqs 31 total_sum 320
+2026-11-26 17:12:33 RM APPLIED seq_id 32 (+1 seqs) num_reqs 32 total_sum 325
+2026-11-26 17:12:33 RM APPLIED seq_id 33 (+1 seqs) num_reqs 33 total_sum 330
+2026-11-26 17:12:33 RM APPLIED seq_id 34 (+1 seqs) num_reqs 34 total_sum 380
+2026-11-26 17:12:33 RM APPLIED seq_id 35 (+1 seqs) num_reqs 35 total_sum 385
+2026-11-26 17:12:34 RM APPLIED seq_id 36 (+1 seqs) num_reqs 36 total_sum 390
+2026-11-26 17:12:34 RM APPLIED seq_id 37 (+1 seqs) num_reqs 37 total_sum 395
+2026-11-26 17:12:34 RM APPLIED seq_id 38 (+1 seqs) num_reqs 38 total_sum 400
+2026-11-26 17:12:34 RM APPLIED seq_id 39 (+1 seqs) num_reqs 39 total_sum 450
+2026-11-26 17:12:34 RM APPLIED seq_id 40 (+1 seqs) num_reqs 40 total_sum 455
+2026-11-26 17:12:35 RM APPLIED seq_id 41 (+1 seqs) num_reqs 41 total_sum 460
+2026-11-26 17:12:35 RM APPLIED seq_id 42 (+1 seqs) num_reqs 42 total_sum 465
+2026-11-26 17:12:35 RM APPLIED seq_id 43 (+1 seqs) num_reqs 43 total_sum 470
+2026-11-26 17:12:35 RM APPLIED seq_id 44 (+1 seqs) num_reqs 44 total_sum 520
+2026-11-26 17:12:36 RM APPLIED seq_id 45 (+1 seqs) num_reqs 45 total_sum 525
+2026-11-26 17:12:36 RM APPLIED seq_id 46 (+1 seqs) num_reqs 46 total_sum 530
+2026-11-26 17:12:36 RM APPLIED seq_id 47 (+1 seqs) num_reqs 47 total_sum 535
+2026-11-26 17:12:36 RM APPLIED seq_id 48 (+1 seqs) num_reqs 48 total_sum 540
+2026-11-26 17:12:37 RM APPLIED seq_id 49 (+1 seqs) num_reqs 49 total_sum 545
+2026-11-26 17:12:37 RM APPLIED seq_id 50 (+1 seqs) num_reqs 50 total_sum 595
+2026-11-26 17:12:37 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51
+2026-11-26 17:12:37 RM APPLIED seq_id 51 (+1 seqs) num_reqs 51 total_sum 600
+2026-11-26 17:12:37 RM APPLIED seq_id 52 (+1 seqs) num_reqs 52 total_sum 605
+2026-11-26 17:12:37 RM APPLIED seq_id 53 (+1 seqs) num_reqs 53 total_sum 610
+2026-11-26 17:12:38 RM APPLIED seq_id 54 (+1 seqs) num_reqs 54 total_sum 615
+2026-11-26 17:12:38 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:38 RM APPLIED seq_id 55 (+1 seqs) num_reqs 55 total_sum 620
+2026-11-26 17:12:38 RM APPLIED seq_id 56 (+1 seqs) num_reqs 56 total_sum 625
+2026-11-26 17:12:38 RM APPLIED seq_id 57 (+1 seqs) num_reqs 57 total_sum 630
+2026-11-26 17:12:39 RM APPLIED seq_id 58 (+1 seqs) num_reqs 58 total_sum 635
+2026-11-26 17:12:39 RM APPLIED seq_id 59 (+1 seqs) num_reqs 59 total_sum 640
+2026-11-26 17:12:39 RM APPLIED seq_id 60 (+1 seqs) num_reqs 60 total_sum 690
+2026-11-26 17:12:39 RM APPLIED seq_id 61 (+1 seqs) num_reqs 61 total_sum 695
+2026-11-26 17:12:39 RM APPLIED seq_id 62 (+1 seqs) num_reqs 62 total_sum 700
+2026-11-26 17:12:39 RM APPLIED seq_id 63 (+1 seqs) num_reqs 63 total_sum 705
+2026-11-26 17:12:39 RM APPLIED seq_id 64 (+1 seqs) num_reqs 64 total_sum 710
+2026-11-26 17:12:39 RM APPLIED seq_id 65 (+1 seqs) num_reqs 65 total_sum 715
+2026-11-26 17:12:39 RM APPLIED seq_id 66 (+1 seqs) num_reqs 66 total_sum 720
+2026-11-26 17:12:39 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51
+2026-11-26 17:12:39 RM APPLIED seq_id 67 (+1 seqs) num_reqs 67 total_sum 725
+2026-11-26 17:12:39 RM APPLIED seq_id 68 (+1 seqs) num_reqs 68 total_sum 730
+2026-11-26 17:12:40 RM APPLIED seq_id 69 (+1 seqs) num_reqs 69 total_sum 735
+2026-11-26 17:12:40 RM APPLIED seq_id 70 (+1 seqs) num_reqs 70 total_sum 785
+2026-11-26 17:12:40 RM APPLIED seq_id 71 (+1 seqs) num_reqs 71 total_sum 790
+2026-11-26 17:12:40 RM APPLIED seq_id 72 (+1 seqs) num_reqs 72 total_sum 795
+2026-11-26 17:12:40 RM APPLIED seq_id 73 (+1 seqs) num_reqs 73 total_sum 800
+2026-11-26 17:12:40 RM APPLIED seq_id 74 (+1 seqs) num_reqs 74 total_sum 805
+2026-11-26 17:12:40 RM APPLIED seq_id 75 (+1 seqs) num_reqs 75 total_sum 810
+2026-11-26 17:12:40 RM APPLIED seq_id 76 (+1 seqs) num_reqs 76 total_sum 815
+2026-11-26 17:12:40 RM APPLIED seq_id 77 (+1 seqs) num_reqs 77 total_sum 820
+2026-11-26 17:12:40 RM APPLIED seq_id 78 (+1 seqs) num_reqs 78 total_sum 825
+2026-11-26 17:12:40 RM APPLIED seq_id 79 (+1 seqs) num_reqs 79 total_sum 830
+2026-11-26 17:12:40 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:41 RM APPLIED seq_id 80 (+1 seqs) num_reqs 80 total_sum 880
+2026-11-26 17:12:41 RM APPLIED seq_id 81 (+1 seqs) num_reqs 81 total_sum 885
+2026-11-26 17:12:41 RM APPLIED seq_id 82 (+1 seqs) num_reqs 82 total_sum 890
+2026-11-26 17:12:41 RM APPLIED seq_id 83 (+1 seqs) num_reqs 83 total_sum 895
+2026-11-26 17:12:41 RM APPLIED seq_id 84 (+1 seqs) num_reqs 84 total_sum 900
+2026-11-26 17:12:41 RM APPLIED seq_id 85 (+1 seqs) num_reqs 85 total_sum 905
+2026-11-26 17:12:41 RM APPLIED seq_id 86 (+1 seqs) num_reqs 86 total_sum 910
+2026-11-26 17:12:41 RM APPLIED seq_id 87 (+1 seqs) num_reqs 87 total_sum 915
+2026-11-26 17:12:41 RM APPLIED seq_id 88 (+1 seqs) num_reqs 88 total_sum 920
+2026-11-26 17:12:41 RM APPLIED seq_id 89 (+1 seqs) num_reqs 89 total_sum 925
+2026-11-26 17:12:41 RM APPLIED seq_id 90 (+1 seqs) num_reqs 90 total_sum 930
+2026-11-26 17:12:42 RM APPLIED seq_id 91 (+1 seqs) num_reqs 91 total_sum 935
+2026-11-26 17:12:42 RM APPLIED seq_id 92 (+1 seqs) num_reqs 92 total_sum 940
+2026-11-26 17:12:42 RM APPLIED seq_id 93 (+1 seqs) num_reqs 93 total_sum 945
+2026-11-26 17:12:42 RM APPLIED seq_id 94 (+1 seqs) num_reqs 94 total_sum 950
+2026-11-26 17:12:42 RM APPLIED seq_id 95 (+1 seqs) num_reqs 95 total_sum 955
+2026-11-26 17:12:42 RM APPLIED seq_id 96 (+1 seqs) num_reqs 96 total_sum 960
+2026-11-26 17:12:42 RM APPLIED seq_id 97 (+1 seqs) num_reqs 97 total_sum 965
+2026-11-26 17:12:42 RM APPLIED seq_id 98 (+1 seqs) num_reqs 98 total_sum 970
+2026-11-26 17:12:42 RM APPLIED seq_id 99 (+1 seqs) num_reqs 99 total_sum 975
+2026-11-26 17:12:42 RM APPLIED seq_id 100 (+1 seqs) num_reqs 100 total_sum 980
+2026-11-26 17:12:42 RM APPLIED seq_id 101 (+1 seqs) num_reqs 101 total_sum 1030
+2026-11-26 17:12:42 RM APPLIED seq_id 102 (+1 seqs) num_reqs 102 total_sum 1035
+2026-11-26 17:12:43 RM APPLIED seq_id 103 (+1 seqs) num_reqs 103 total_sum 1040
+2026-11-26 17:12:43 RM APPLIED seq_id 104 (+1 seqs) num_reqs 104 total_sum 1045
+2026-11-26 17:12:43 RM APPLIED seq_id 105 (+1 seqs) num_reqs 105 total_sum 1050
+2026-11-26 17:12:43 RM APPLIED seq_id 106 (+1 seqs) num_reqs 106 total_sum 1055
+2026-11-26 17:12:43 RM APPLIED seq_id 107 (+1 seqs) num_reqs 107 total_sum 1060
+2026-11-26 17:12:43 RM APPLIED seq_id 108 (+1 seqs) num_reqs 108 total_sum 1065
+2026-11-26 17:12:43 RM APPLIED seq_id 109 (+1 seqs) num_reqs 109 total_sum 1070
+2026-11-26 17:12:43 RM APPLIED seq_id 110 (+1 seqs) num_reqs 110 total_sum 1075
+2026-11-26 17:12:43 RM APPLIED seq_id 111 (+1 seqs) num_reqs 111 total_sum 1080
+2026-11-26 17:12:43 RM APPLIED seq_id 112 (+1 seqs) num_reqs 112 total_sum 1085
+2026-11-26 17:12:43 RM APPLIED seq_id 113 (+1 seqs) num_reqs 113 total_sum 1090
+^Clrsantos@s-72-206-12:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:12:46 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:12:46 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:12:46 RM SNAPSHOT_APPLIED num_reqs 140 total_sum 1270 expected_seq 141
+2026-11-26 17:12:46 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:12:46 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:46 RM APPLIED seq_id 141 (+1 seqs) num_reqs 141 total_sum 1275
+2026-11-26 17:12:46 RM APPLIED seq_id 142 (+1 seqs) num_reqs 142 total_sum 1280
+2026-11-26 17:12:46 RM APPLIED seq_id 143 (+1 seqs) num_reqs 143 total_sum 1285
+2026-11-26 17:12:46 RM APPLIED seq_id 144 (+1 seqs) num_reqs 144 total_sum 1290
+2026-11-26 17:12:46 RM APPLIED seq_id 145 (+1 seqs) num_reqs 145 total_sum 1295
+2026-11-26 17:12:46 RM APPLIED seq_id 146 (+1 seqs) num_reqs 146 total_sum 1300
+2026-11-26 17:12:47 RM APPLIED seq_id 147 (+1 seqs) num_reqs 147 total_sum 1305
+2026-11-26 17:12:47 RM APPLIED seq_id 148 (+1 seqs) num_reqs 148 total_sum 1310
+2026-11-26 17:12:47 RM APPLIED seq_id 149 (+1 seqs) num_reqs 149 total_sum 1360
+2026-11-26 17:12:47 RM APPLIED seq_id 150 (+1 seqs) num_reqs 150 total_sum 1365
+2026-11-26 17:12:47 RM APPLIED seq_id 151 (+1 seqs) num_reqs 151 total_sum 1370
+2026-11-26 17:12:47 RM APPLIED seq_id 152 (+1 seqs) num_reqs 152 total_sum 1375
+2026-11-26 17:12:47 RM APPLIED seq_id 153 (+1 seqs) num_reqs 153 total_sum 1380
+2026-11-26 17:12:47 RM APPLIED seq_id 154 (+1 seqs) num_reqs 154 total_sum 1385
+2026-11-26 17:12:47 RM APPLIED seq_id 155 (+1 seqs) num_reqs 155 total_sum 1390
+2026-11-26 17:12:47 RM APPLIED seq_id 156 (+1 seqs) num_reqs 156 total_sum 1395
+2026-11-26 17:12:47 RM APPLIED seq_id 157 (+1 seqs) num_reqs 157 total_sum 1400
+2026-11-26 17:12:48 RM APPLIED seq_id 158 (+1 seqs) num_reqs 158 total_sum 1405
+2026-11-26 17:12:48 RM APPLIED seq_id 159 (+1 seqs) num_reqs 159 total_sum 1410
+2026-11-26 17:12:48 RM APPLIED seq_id 160 (+1 seqs) num_reqs 160 total_sum 1415
+2026-11-26 17:12:48 RM APPLIED seq_id 161 (+1 seqs) num_reqs 161 total_sum 1420
+2026-11-26 17:12:48 RM APPLIED seq_id 162 (+1 seqs) num_reqs 162 total_sum 1425
+2026-11-26 17:12:48 RM APPLIED seq_id 163 (+1 seqs) num_reqs 163 total_sum 1430
+2026-11-26 17:12:48 RM APPLIED seq_id 164 (+1 seqs) num_reqs 164 total_sum 1435
+^Clrsantos@s-72-206-12:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:12:49 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:12:49 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:12:49 RM SNAPSHOT_APPLIED num_reqs 172 total_sum 1520 expected_seq 173
+2026-11-26 17:12:49 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:12:49 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:49 RM APPLIED seq_id 173 (+1 seqs) num_reqs 173 total_sum 1525
+2026-11-26 17:12:49 RM APPLIED seq_id 174 (+1 seqs) num_reqs 174 total_sum 1530
+2026-11-26 17:12:49 RM APPLIED seq_id 175 (+1 seqs) num_reqs 175 total_sum 1535
+2026-11-26 17:12:49 RM APPLIED seq_id 176 (+1 seqs) num_reqs 176 total_sum 1540
+2026-11-26 17:12:49 RM APPLIED seq_id 177 (+1 seqs) num_reqs 177 total_sum 1545
+2026-11-26 17:12:50 RM APPLIED seq_id 178 (+1 seqs) num_reqs 178 total_sum 1550
+2026-11-26 17:12:50 RM APPLIED seq_id 179 (+1 seqs) num_reqs 179 total_sum 1555
+2026-11-26 17:12:50 RM APPLIED seq_id 180 (+1 seqs) num_reqs 180 total_sum 1560
+2026-11-26 17:12:50 RM APPLIED seq_id 181 (+1 seqs) num_reqs 181 total_sum 1565
+2026-11-26 17:12:50 RM APPLIED seq_id 182 (+1 seqs) num_reqs 182 total_sum 1570
+2026-11-26 17:12:50 RM APPLIED seq_id 183 (+1 seqs) num_reqs 183 total_sum 1575
+^Clrsantos@s-72-206-12:~/Downloads/sisop2$ 
+lrsantos@s-72-206-12:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:12:52 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:12:52 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:12:52 RM SNAPSHOT_APPLIED num_reqs 203 total_sum 1765 expected_seq 204
+2026-11-26 17:12:52 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:12:52 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:52 RM BUFFERED seq_id 205 value 55 expected_seq 204
+2026-11-26 17:12:52 RM BUFFERED seq_id 206 value 5 expected_seq 204
+2026-11-26 17:12:52 RM BUFFERED seq_id 207 value 5 expected_seq 204
+2026-11-26 17:12:53 RM BUFFERED seq_id 208 value 5 expected_seq 204
+2026-11-26 17:12:53 RM BUFFERED seq_id 209 value 50 expected_seq 204
+2026-11-26 17:12:53 RM BUFFERED seq_id 210 value 5 expected_seq 204
+2026-11-26 17:12:53 RM BUFFERED seq_id 211 value 5 expected_seq 204
+2026-11-26 17:12:53 RM BUFFERED seq_id 212 value 5 expected_seq 204
+2026-11-26 17:12:53 RM BUFFERED seq_id 213 value 5 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 214 value 5 expected_seq 204
+2026-11-26 17:12:54 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51
+2026-11-26 17:12:54 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:54 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:55 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:55 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:55 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 217 value 5 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:56 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:57 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:58 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 215 value 5 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 216 value 50 expected_seq 204
+2026-11-26 17:12:59 RM BUFFERED seq_id 215 value 5 expected_seq 204
+^Clrsantos@s-72-206-12:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:13:01 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:13:01 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:13:01 RM SNAPSHOT_APPLIED num_reqs 221 total_sum 1995 expected_seq 222
+2026-11-26 17:13:01 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:13:01 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+^Clrsantos@s-72-206-12:~/Downloads/sisop2$
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+serrvidor 3:
+lrsantos@s-72-206-13:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:07:27 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:07:27 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:07:27 RM SNAPSHOT_APPLIED num_reqs 0 total_sum 0 expected_seq 1
+2026-11-26 17:07:27 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:07:27 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.51,143.54.55.52
+2026-11-26 17:07:38 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:09:24 RM APPLIED seq_id 1 (+1 seqs) num_reqs 1 total_sum 10
+2026-11-26 17:09:29 RM APPLIED seq_id 2 (+1 seqs) num_reqs 2 total_sum 20
+2026-11-26 17:09:31 RM APPLIED seq_id 3 (+1 seqs) num_reqs 3 total_sum 30
+2026-11-26 17:09:35 RM APPLIED seq_id 4 (+1 seqs) num_reqs 4 total_sum 40
+2026-11-26 17:09:37 RM APPLIED seq_id 5 (+1 seqs) num_reqs 5 total_sum 50
+2026-11-26 17:09:40 RM APPLIED seq_id 6 (+1 seqs) num_reqs 6 total_sum 60
+2026-11-26 17:11:33 RM APPLIED seq_id 7 (+1 seqs) num_reqs 7 total_sum 65
+2026-11-26 17:11:34 RM APPLIED seq_id 8 (+1 seqs) num_reqs 8 total_sum 70
+^Clrsantos@s-72-206-13:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:11:37 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:11:37 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:11:37 RM SNAPSHOT_APPLIED num_reqs 9 total_sum 75 expected_seq 10
+2026-11-26 17:11:37 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:11:37 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:11:42 RM APPLIED seq_id 10 (+1 seqs) num_reqs 10 total_sum 80
+2026-11-26 17:11:44 RM APPLIED seq_id 11 (+1 seqs) num_reqs 11 total_sum 85
+2026-11-26 17:11:44 RM APPLIED seq_id 12 (+1 seqs) num_reqs 12 total_sum 90
+2026-11-26 17:11:56 RM APPLIED seq_id 13 (+1 seqs) num_reqs 13 total_sum 95
+2026-11-26 17:11:58 RM APPLIED seq_id 14 (+1 seqs) num_reqs 14 total_sum 100
+2026-11-26 17:11:59 RM APPLIED seq_id 15 (+1 seqs) num_reqs 15 total_sum 105
+2026-11-26 17:11:59 RM APPLIED seq_id 16 (+1 seqs) num_reqs 16 total_sum 110
+2026-11-26 17:12:00 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.52
+2026-11-26 17:12:01 RM APPLIED seq_id 17 (+1 seqs) num_reqs 17 total_sum 115
+2026-11-26 17:12:01 RM APPLIED seq_id 18 (+1 seqs) num_reqs 18 total_sum 120
+2026-11-26 17:12:02 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+^Clrsantos@s-72-206-13:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:12:06 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:12:06 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:12:06 RM SNAPSHOT_APPLIED num_reqs 18 total_sum 120 expected_seq 19
+2026-11-26 17:12:06 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:12:06 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:25 RM APPLIED seq_id 19 (+1 seqs) num_reqs 19 total_sum 125
+2026-11-26 17:12:26 RM APPLIED seq_id 20 (+1 seqs) num_reqs 20 total_sum 130
+2026-11-26 17:12:27 RM APPLIED seq_id 21 (+1 seqs) num_reqs 21 total_sum 135
+2026-11-26 17:12:27 RM APPLIED seq_id 22 (+1 seqs) num_reqs 22 total_sum 140
+2026-11-26 17:12:27 RM APPLIED seq_id 23 (+1 seqs) num_reqs 23 total_sum 190
+2026-11-26 17:12:28 RM APPLIED seq_id 24 (+1 seqs) num_reqs 24 total_sum 195
+2026-11-26 17:12:30 RM APPLIED seq_id 25 (+1 seqs) num_reqs 25 total_sum 200
+2026-11-26 17:12:30 RM APPLIED seq_id 26 (+1 seqs) num_reqs 26 total_sum 250
+2026-11-26 17:12:31 RM APPLIED seq_id 27 (+1 seqs) num_reqs 27 total_sum 255
+2026-11-26 17:12:31 RM APPLIED seq_id 28 (+1 seqs) num_reqs 28 total_sum 260
+2026-11-26 17:12:32 RM APPLIED seq_id 29 (+1 seqs) num_reqs 29 total_sum 310
+2026-11-26 17:12:32 RM APPLIED seq_id 30 (+1 seqs) num_reqs 30 total_sum 315
+2026-11-26 17:12:32 RM APPLIED seq_id 31 (+1 seqs) num_reqs 31 total_sum 320
+2026-11-26 17:12:33 RM APPLIED seq_id 32 (+1 seqs) num_reqs 32 total_sum 325
+2026-11-26 17:12:33 RM APPLIED seq_id 33 (+1 seqs) num_reqs 33 total_sum 330
+2026-11-26 17:12:33 RM APPLIED seq_id 34 (+1 seqs) num_reqs 34 total_sum 380
+2026-11-26 17:12:33 RM APPLIED seq_id 35 (+1 seqs) num_reqs 35 total_sum 385
+2026-11-26 17:12:34 RM APPLIED seq_id 36 (+1 seqs) num_reqs 36 total_sum 390
+2026-11-26 17:12:34 RM APPLIED seq_id 37 (+1 seqs) num_reqs 37 total_sum 395
+2026-11-26 17:12:34 RM APPLIED seq_id 38 (+1 seqs) num_reqs 38 total_sum 400
+2026-11-26 17:12:34 RM APPLIED seq_id 39 (+1 seqs) num_reqs 39 total_sum 450
+2026-11-26 17:12:34 RM APPLIED seq_id 40 (+1 seqs) num_reqs 40 total_sum 455
+2026-11-26 17:12:35 RM APPLIED seq_id 41 (+1 seqs) num_reqs 41 total_sum 460
+2026-11-26 17:12:35 RM APPLIED seq_id 42 (+1 seqs) num_reqs 42 total_sum 465
+2026-11-26 17:12:35 RM APPLIED seq_id 43 (+1 seqs) num_reqs 43 total_sum 470
+2026-11-26 17:12:35 RM APPLIED seq_id 44 (+1 seqs) num_reqs 44 total_sum 520
+2026-11-26 17:12:36 RM APPLIED seq_id 45 (+1 seqs) num_reqs 45 total_sum 525
+2026-11-26 17:12:36 RM APPLIED seq_id 46 (+1 seqs) num_reqs 46 total_sum 530
+2026-11-26 17:12:36 RM APPLIED seq_id 47 (+1 seqs) num_reqs 47 total_sum 535
+2026-11-26 17:12:36 RM APPLIED seq_id 48 (+1 seqs) num_reqs 48 total_sum 540
+2026-11-26 17:12:37 RM APPLIED seq_id 49 (+1 seqs) num_reqs 49 total_sum 545
+2026-11-26 17:12:37 RM APPLIED seq_id 50 (+1 seqs) num_reqs 50 total_sum 595
+^Clrsantos@s-72-206-13:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:12:38 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:12:38 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:12:38 RM SNAPSHOT_APPLIED num_reqs 54 total_sum 615 expected_seq 55
+2026-11-26 17:12:38 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:12:38 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:38 RM APPLIED seq_id 55 (+1 seqs) num_reqs 55 total_sum 620
+2026-11-26 17:12:38 RM APPLIED seq_id 56 (+1 seqs) num_reqs 56 total_sum 625
+2026-11-26 17:12:38 RM APPLIED seq_id 57 (+1 seqs) num_reqs 57 total_sum 630
+2026-11-26 17:12:39 RM APPLIED seq_id 58 (+1 seqs) num_reqs 58 total_sum 635
+2026-11-26 17:12:39 RM APPLIED seq_id 59 (+1 seqs) num_reqs 59 total_sum 640
+2026-11-26 17:12:39 RM APPLIED seq_id 60 (+1 seqs) num_reqs 60 total_sum 690
+2026-11-26 17:12:39 RM APPLIED seq_id 61 (+1 seqs) num_reqs 61 total_sum 695
+2026-11-26 17:12:39 RM APPLIED seq_id 62 (+1 seqs) num_reqs 62 total_sum 700
+2026-11-26 17:12:39 RM APPLIED seq_id 63 (+1 seqs) num_reqs 63 total_sum 705
+2026-11-26 17:12:39 RM APPLIED seq_id 64 (+1 seqs) num_reqs 64 total_sum 710
+2026-11-26 17:12:39 RM APPLIED seq_id 65 (+1 seqs) num_reqs 65 total_sum 715
+2026-11-26 17:12:39 RM APPLIED seq_id 66 (+1 seqs) num_reqs 66 total_sum 720
+^Clrsantos@s-72-206-13:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:12:40 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:12:40 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:12:40 RM SNAPSHOT_APPLIED num_reqs 79 total_sum 830 expected_seq 80
+2026-11-26 17:12:40 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:12:40 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:41 RM APPLIED seq_id 80 (+1 seqs) num_reqs 80 total_sum 880
+2026-11-26 17:12:41 RM APPLIED seq_id 81 (+1 seqs) num_reqs 81 total_sum 885
+2026-11-26 17:12:41 RM APPLIED seq_id 82 (+1 seqs) num_reqs 82 total_sum 890
+2026-11-26 17:12:41 RM APPLIED seq_id 83 (+1 seqs) num_reqs 83 total_sum 895
+2026-11-26 17:12:41 RM APPLIED seq_id 84 (+1 seqs) num_reqs 84 total_sum 900
+2026-11-26 17:12:41 RM APPLIED seq_id 85 (+1 seqs) num_reqs 85 total_sum 905
+2026-11-26 17:12:41 RM APPLIED seq_id 86 (+1 seqs) num_reqs 86 total_sum 910
+2026-11-26 17:12:41 RM APPLIED seq_id 87 (+1 seqs) num_reqs 87 total_sum 915
+2026-11-26 17:12:41 RM APPLIED seq_id 88 (+1 seqs) num_reqs 88 total_sum 920
+2026-11-26 17:12:41 RM APPLIED seq_id 89 (+1 seqs) num_reqs 89 total_sum 925
+2026-11-26 17:12:41 RM APPLIED seq_id 90 (+1 seqs) num_reqs 90 total_sum 930
+2026-11-26 17:12:41 RM APPLIED seq_id 91 (+1 seqs) num_reqs 91 total_sum 935
+2026-11-26 17:12:42 RM APPLIED seq_id 92 (+1 seqs) num_reqs 92 total_sum 940
+2026-11-26 17:12:42 RM APPLIED seq_id 93 (+1 seqs) num_reqs 93 total_sum 945
+2026-11-26 17:12:42 RM APPLIED seq_id 94 (+1 seqs) num_reqs 94 total_sum 950
+2026-11-26 17:12:42 RM APPLIED seq_id 95 (+1 seqs) num_reqs 95 total_sum 955
+2026-11-26 17:12:42 RM APPLIED seq_id 96 (+1 seqs) num_reqs 96 total_sum 960
+2026-11-26 17:12:42 RM APPLIED seq_id 97 (+1 seqs) num_reqs 97 total_sum 965
+2026-11-26 17:12:42 RM APPLIED seq_id 98 (+1 seqs) num_reqs 98 total_sum 970
+2026-11-26 17:12:42 RM APPLIED seq_id 99 (+1 seqs) num_reqs 99 total_sum 975
+2026-11-26 17:12:42 RM APPLIED seq_id 100 (+1 seqs) num_reqs 100 total_sum 980
+2026-11-26 17:12:42 RM APPLIED seq_id 101 (+1 seqs) num_reqs 101 total_sum 1030
+2026-11-26 17:12:42 RM APPLIED seq_id 102 (+1 seqs) num_reqs 102 total_sum 1035
+2026-11-26 17:12:43 RM APPLIED seq_id 103 (+1 seqs) num_reqs 103 total_sum 1040
+2026-11-26 17:12:43 RM APPLIED seq_id 104 (+1 seqs) num_reqs 104 total_sum 1045
+2026-11-26 17:12:43 RM APPLIED seq_id 105 (+1 seqs) num_reqs 105 total_sum 1050
+2026-11-26 17:12:43 RM APPLIED seq_id 106 (+1 seqs) num_reqs 106 total_sum 1055
+2026-11-26 17:12:43 RM APPLIED seq_id 107 (+1 seqs) num_reqs 107 total_sum 1060
+2026-11-26 17:12:43 RM APPLIED seq_id 108 (+1 seqs) num_reqs 108 total_sum 1065
+2026-11-26 17:12:43 RM APPLIED seq_id 109 (+1 seqs) num_reqs 109 total_sum 1070
+2026-11-26 17:12:43 RM APPLIED seq_id 110 (+1 seqs) num_reqs 110 total_sum 1075
+2026-11-26 17:12:43 RM APPLIED seq_id 111 (+1 seqs) num_reqs 111 total_sum 1080
+2026-11-26 17:12:43 RM APPLIED seq_id 112 (+1 seqs) num_reqs 112 total_sum 1085
+2026-11-26 17:12:43 RM APPLIED seq_id 113 (+1 seqs) num_reqs 113 total_sum 1090
+2026-11-26 17:12:43 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.52
+2026-11-26 17:12:44 RM APPLIED seq_id 114 (+1 seqs) num_reqs 114 total_sum 1095
+2026-11-26 17:12:44 RM APPLIED seq_id 115 (+1 seqs) num_reqs 115 total_sum 1100
+2026-11-26 17:12:44 RM APPLIED seq_id 116 (+1 seqs) num_reqs 116 total_sum 1105
+2026-11-26 17:12:44 RM APPLIED seq_id 117 (+1 seqs) num_reqs 117 total_sum 1110
+2026-11-26 17:12:44 RM APPLIED seq_id 118 (+1 seqs) num_reqs 118 total_sum 1115
+2026-11-26 17:12:44 RM APPLIED seq_id 119 (+1 seqs) num_reqs 119 total_sum 1120
+2026-11-26 17:12:44 RM APPLIED seq_id 120 (+1 seqs) num_reqs 120 total_sum 1125
+2026-11-26 17:12:44 RM APPLIED seq_id 121 (+1 seqs) num_reqs 121 total_sum 1130
+2026-11-26 17:12:44 RM APPLIED seq_id 122 (+1 seqs) num_reqs 122 total_sum 1135
+2026-11-26 17:12:44 RM APPLIED seq_id 123 (+1 seqs) num_reqs 123 total_sum 1140
+2026-11-26 17:12:44 RM APPLIED seq_id 124 (+1 seqs) num_reqs 124 total_sum 1145
+2026-11-26 17:12:45 RM APPLIED seq_id 125 (+1 seqs) num_reqs 125 total_sum 1150
+2026-11-26 17:12:45 RM APPLIED seq_id 126 (+1 seqs) num_reqs 126 total_sum 1155
+2026-11-26 17:12:45 RM APPLIED seq_id 127 (+1 seqs) num_reqs 127 total_sum 1160
+2026-11-26 17:12:45 RM APPLIED seq_id 128 (+1 seqs) num_reqs 128 total_sum 1165
+2026-11-26 17:12:45 RM APPLIED seq_id 129 (+1 seqs) num_reqs 129 total_sum 1170
+2026-11-26 17:12:45 RM APPLIED seq_id 130 (+1 seqs) num_reqs 130 total_sum 1220
+2026-11-26 17:12:45 RM APPLIED seq_id 131 (+1 seqs) num_reqs 131 total_sum 1225
+2026-11-26 17:12:45 RM APPLIED seq_id 132 (+1 seqs) num_reqs 132 total_sum 1230
+2026-11-26 17:12:45 RM APPLIED seq_id 133 (+1 seqs) num_reqs 133 total_sum 1235
+2026-11-26 17:12:45 RM APPLIED seq_id 134 (+1 seqs) num_reqs 134 total_sum 1240
+2026-11-26 17:12:45 RM APPLIED seq_id 135 (+1 seqs) num_reqs 135 total_sum 1245
+2026-11-26 17:12:46 RM APPLIED seq_id 136 (+1 seqs) num_reqs 136 total_sum 1250
+2026-11-26 17:12:46 RM APPLIED seq_id 137 (+1 seqs) num_reqs 137 total_sum 1255
+2026-11-26 17:12:46 RM APPLIED seq_id 138 (+1 seqs) num_reqs 138 total_sum 1260
+2026-11-26 17:12:46 RM APPLIED seq_id 139 (+1 seqs) num_reqs 139 total_sum 1265
+2026-11-26 17:12:46 RM APPLIED seq_id 140 (+1 seqs) num_reqs 140 total_sum 1270
+2026-11-26 17:12:46 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:46 RM APPLIED seq_id 141 (+1 seqs) num_reqs 141 total_sum 1275
+2026-11-26 17:12:46 RM APPLIED seq_id 142 (+1 seqs) num_reqs 142 total_sum 1280
+2026-11-26 17:12:46 RM APPLIED seq_id 143 (+1 seqs) num_reqs 143 total_sum 1285
+2026-11-26 17:12:46 RM APPLIED seq_id 144 (+1 seqs) num_reqs 144 total_sum 1290
+2026-11-26 17:12:46 RM APPLIED seq_id 145 (+1 seqs) num_reqs 145 total_sum 1295
+2026-11-26 17:12:46 RM APPLIED seq_id 146 (+1 seqs) num_reqs 146 total_sum 1300
+2026-11-26 17:12:47 RM APPLIED seq_id 147 (+1 seqs) num_reqs 147 total_sum 1305
+2026-11-26 17:12:47 RM APPLIED seq_id 148 (+1 seqs) num_reqs 148 total_sum 1310
+2026-11-26 17:12:47 RM APPLIED seq_id 149 (+1 seqs) num_reqs 149 total_sum 1360
+2026-11-26 17:12:47 RM APPLIED seq_id 150 (+1 seqs) num_reqs 150 total_sum 1365
+2026-11-26 17:12:47 RM APPLIED seq_id 151 (+1 seqs) num_reqs 151 total_sum 1370
+2026-11-26 17:12:47 RM APPLIED seq_id 152 (+1 seqs) num_reqs 152 total_sum 1375
+2026-11-26 17:12:47 RM APPLIED seq_id 153 (+1 seqs) num_reqs 153 total_sum 1380
+2026-11-26 17:12:47 RM APPLIED seq_id 154 (+1 seqs) num_reqs 154 total_sum 1385
+2026-11-26 17:12:47 RM APPLIED seq_id 155 (+1 seqs) num_reqs 155 total_sum 1390
+2026-11-26 17:12:47 RM APPLIED seq_id 156 (+1 seqs) num_reqs 156 total_sum 1395
+2026-11-26 17:12:47 RM APPLIED seq_id 157 (+1 seqs) num_reqs 157 total_sum 1400
+2026-11-26 17:12:48 RM APPLIED seq_id 158 (+1 seqs) num_reqs 158 total_sum 1405
+2026-11-26 17:12:48 RM APPLIED seq_id 159 (+1 seqs) num_reqs 159 total_sum 1410
+2026-11-26 17:12:48 RM APPLIED seq_id 160 (+1 seqs) num_reqs 160 total_sum 1415
+2026-11-26 17:12:48 RM APPLIED seq_id 161 (+1 seqs) num_reqs 161 total_sum 1420
+2026-11-26 17:12:48 RM APPLIED seq_id 162 (+1 seqs) num_reqs 162 total_sum 1425
+2026-11-26 17:12:48 RM APPLIED seq_id 163 (+1 seqs) num_reqs 163 total_sum 1430
+2026-11-26 17:12:48 RM APPLIED seq_id 164 (+1 seqs) num_reqs 164 total_sum 1435
+2026-11-26 17:12:48 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.52
+2026-11-26 17:12:48 RM APPLIED seq_id 165 (+1 seqs) num_reqs 165 total_sum 1440
+2026-11-26 17:12:48 RM APPLIED seq_id 166 (+1 seqs) num_reqs 166 total_sum 1445
+2026-11-26 17:12:48 RM APPLIED seq_id 167 (+1 seqs) num_reqs 167 total_sum 1495
+2026-11-26 17:12:49 RM APPLIED seq_id 168 (+1 seqs) num_reqs 168 total_sum 1500
+2026-11-26 17:12:49 RM APPLIED seq_id 169 (+1 seqs) num_reqs 169 total_sum 1505
+2026-11-26 17:12:49 RM APPLIED seq_id 170 (+1 seqs) num_reqs 170 total_sum 1510
+2026-11-26 17:12:49 RM APPLIED seq_id 171 (+1 seqs) num_reqs 171 total_sum 1515
+2026-11-26 17:12:49 RM APPLIED seq_id 172 (+1 seqs) num_reqs 172 total_sum 1520
+2026-11-26 17:12:49 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:49 RM APPLIED seq_id 173 (+1 seqs) num_reqs 173 total_sum 1525
+2026-11-26 17:12:49 RM APPLIED seq_id 174 (+1 seqs) num_reqs 174 total_sum 1530
+2026-11-26 17:12:49 RM APPLIED seq_id 175 (+1 seqs) num_reqs 175 total_sum 1535
+2026-11-26 17:12:49 RM APPLIED seq_id 176 (+1 seqs) num_reqs 176 total_sum 1540
+2026-11-26 17:12:49 RM APPLIED seq_id 177 (+1 seqs) num_reqs 177 total_sum 1545
+2026-11-26 17:12:50 RM APPLIED seq_id 178 (+1 seqs) num_reqs 178 total_sum 1550
+2026-11-26 17:12:50 RM APPLIED seq_id 179 (+1 seqs) num_reqs 179 total_sum 1555
+2026-11-26 17:12:50 RM APPLIED seq_id 180 (+1 seqs) num_reqs 180 total_sum 1560
+2026-11-26 17:12:50 RM APPLIED seq_id 181 (+1 seqs) num_reqs 181 total_sum 1565
+2026-11-26 17:12:50 RM APPLIED seq_id 182 (+1 seqs) num_reqs 182 total_sum 1570
+2026-11-26 17:12:50 RM APPLIED seq_id 183 (+1 seqs) num_reqs 183 total_sum 1575
+2026-11-26 17:12:50 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.52
+2026-11-26 17:12:50 RM APPLIED seq_id 184 (+1 seqs) num_reqs 184 total_sum 1580
+2026-11-26 17:12:50 RM APPLIED seq_id 185 (+1 seqs) num_reqs 185 total_sum 1630
+2026-11-26 17:12:50 RM APPLIED seq_id 186 (+1 seqs) num_reqs 186 total_sum 1635
+2026-11-26 17:12:50 RM APPLIED seq_id 187 (+1 seqs) num_reqs 187 total_sum 1640
+2026-11-26 17:12:51 RM APPLIED seq_id 188 (+1 seqs) num_reqs 188 total_sum 1645
+2026-11-26 17:12:51 RM APPLIED seq_id 189 (+1 seqs) num_reqs 189 total_sum 1650
+2026-11-26 17:12:51 RM APPLIED seq_id 190 (+1 seqs) num_reqs 190 total_sum 1655
+2026-11-26 17:12:51 RM APPLIED seq_id 191 (+1 seqs) num_reqs 191 total_sum 1660
+2026-11-26 17:12:51 RM APPLIED seq_id 192 (+1 seqs) num_reqs 192 total_sum 1665
+2026-11-26 17:12:51 RM APPLIED seq_id 193 (+1 seqs) num_reqs 193 total_sum 1670
+2026-11-26 17:12:51 RM APPLIED seq_id 194 (+1 seqs) num_reqs 194 total_sum 1675
+2026-11-26 17:12:51 RM APPLIED seq_id 195 (+1 seqs) num_reqs 195 total_sum 1680
+2026-11-26 17:12:51 RM APPLIED seq_id 196 (+1 seqs) num_reqs 196 total_sum 1685
+2026-11-26 17:12:51 RM APPLIED seq_id 197 (+1 seqs) num_reqs 197 total_sum 1690
+2026-11-26 17:12:51 RM APPLIED seq_id 198 (+1 seqs) num_reqs 198 total_sum 1695
+2026-11-26 17:12:52 RM APPLIED seq_id 199 (+1 seqs) num_reqs 199 total_sum 1700
+2026-11-26 17:12:52 RM APPLIED seq_id 200 (+1 seqs) num_reqs 200 total_sum 1750
+2026-11-26 17:12:52 RM APPLIED seq_id 201 (+1 seqs) num_reqs 201 total_sum 1755
+2026-11-26 17:12:52 RM APPLIED seq_id 202 (+1 seqs) num_reqs 202 total_sum 1760
+2026-11-26 17:12:52 RM APPLIED seq_id 203 (+1 seqs) num_reqs 203 total_sum 1765
+2026-11-26 17:12:52 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:52 RM APPLIED seq_id 204 (+1 seqs) num_reqs 204 total_sum 1770
+2026-11-26 17:12:52 RM APPLIED seq_id 205 (+1 seqs) num_reqs 205 total_sum 1825
+2026-11-26 17:12:52 RM APPLIED seq_id 206 (+1 seqs) num_reqs 206 total_sum 1830
+2026-11-26 17:12:52 RM APPLIED seq_id 207 (+1 seqs) num_reqs 207 total_sum 1835
+2026-11-26 17:12:53 RM APPLIED seq_id 208 (+1 seqs) num_reqs 208 total_sum 1840
+2026-11-26 17:12:53 RM APPLIED seq_id 209 (+1 seqs) num_reqs 209 total_sum 1890
+2026-11-26 17:12:53 RM APPLIED seq_id 210 (+1 seqs) num_reqs 210 total_sum 1895
+2026-11-26 17:12:53 RM APPLIED seq_id 211 (+1 seqs) num_reqs 211 total_sum 1900
+2026-11-26 17:12:53 RM APPLIED seq_id 212 (+1 seqs) num_reqs 212 total_sum 1905
+2026-11-26 17:12:53 RM APPLIED seq_id 213 (+1 seqs) num_reqs 213 total_sum 1910
+2026-11-26 17:12:54 RM APPLIED seq_id 214 (+1 seqs) num_reqs 214 total_sum 1915
+^Clrsantos@s-72-206-13:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:12:55 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:12:55 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:12:55 RM SNAPSHOT_APPLIED num_reqs 214 total_sum 1915 expected_seq 215
+2026-11-26 17:12:55 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:12:55 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:55 RM BUFFERED seq_id 216 value 50 expected_seq 215
+2026-11-26 17:12:55 RM APPLIED seq_id 215 (+2 seqs) num_reqs 216 total_sum 1970
+2026-11-26 17:12:56 RM APPLIED seq_id 217 (+1 seqs) num_reqs 217 total_sum 1975
+2026-11-26 17:12:59 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.52
+2026-11-26 17:12:59 RM APPLIED seq_id 218 (+1 seqs) num_reqs 218 total_sum 1980
+2026-11-26 17:12:59 RM APPLIED seq_id 219 (+1 seqs) num_reqs 219 total_sum 1985
+2026-11-26 17:12:59 RM APPLIED seq_id 220 (+1 seqs) num_reqs 220 total_sum 1990
+2026-11-26 17:12:59 RM APPLIED seq_id 221 (+1 seqs) num_reqs 221 total_sum 1995
+2026-11-26 17:13:01 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+serrvidor 4 :
+
+lrsantos@s-72-206-02:~/Downloads/sisop2$ make check
+python3 -m py_compile protocol.py servidor.py cliente.py
+lrsantos@s-72-206-02:~/Downloads/sisop2$ python3 servidor.py 4000
+2026-11-26 17:07:38 SERVER DISCOVERY: FE found ip 143.54.55.50; starting as RM
+2026-11-26 17:07:38 RM JOIN_REQUEST fe 143.54.55.50
+2026-11-26 17:07:38 RM SNAPSHOT_APPLIED num_reqs 0 total_sum 0 expected_seq 1
+2026-11-26 17:07:38 RM JOIN_ACTIVE fe 143.54.55.50
+2026-11-26 17:07:38 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:09:24 RM APPLIED seq_id 1 (+1 seqs) num_reqs 1 total_sum 10
+2026-11-26 17:09:29 RM APPLIED seq_id 2 (+1 seqs) num_reqs 2 total_sum 20
+2026-11-26 17:09:31 RM APPLIED seq_id 3 (+1 seqs) num_reqs 3 total_sum 30
+2026-11-26 17:09:35 RM APPLIED seq_id 4 (+1 seqs) num_reqs 4 total_sum 40
+2026-11-26 17:09:37 RM APPLIED seq_id 5 (+1 seqs) num_reqs 5 total_sum 50
+2026-11-26 17:09:40 RM APPLIED seq_id 6 (+1 seqs) num_reqs 6 total_sum 60
+2026-11-26 17:11:33 RM APPLIED seq_id 7 (+1 seqs) num_reqs 7 total_sum 65
+2026-11-26 17:11:34 RM APPLIED seq_id 8 (+1 seqs) num_reqs 8 total_sum 70
+2026-11-26 17:11:34 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51
+2026-11-26 17:11:35 RM APPLIED seq_id 9 (+1 seqs) num_reqs 9 total_sum 75
+2026-11-26 17:11:37 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:11:42 RM APPLIED seq_id 10 (+1 seqs) num_reqs 10 total_sum 80
+2026-11-26 17:11:44 RM APPLIED seq_id 11 (+1 seqs) num_reqs 11 total_sum 85
+2026-11-26 17:11:44 RM APPLIED seq_id 12 (+1 seqs) num_reqs 12 total_sum 90
+2026-11-26 17:11:56 RM APPLIED seq_id 13 (+1 seqs) num_reqs 13 total_sum 95
+2026-11-26 17:11:58 RM APPLIED seq_id 14 (+1 seqs) num_reqs 14 total_sum 100
+2026-11-26 17:11:59 RM APPLIED seq_id 15 (+1 seqs) num_reqs 15 total_sum 105
+2026-11-26 17:11:59 RM APPLIED seq_id 16 (+1 seqs) num_reqs 16 total_sum 110
+2026-11-26 17:12:00 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.52
+2026-11-26 17:12:01 RM APPLIED seq_id 17 (+1 seqs) num_reqs 17 total_sum 115
+2026-11-26 17:12:01 RM APPLIED seq_id 18 (+1 seqs) num_reqs 18 total_sum 120
+2026-11-26 17:12:02 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:05 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51
+2026-11-26 17:12:06 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:25 RM APPLIED seq_id 19 (+1 seqs) num_reqs 19 total_sum 125
+2026-11-26 17:12:26 RM APPLIED seq_id 20 (+1 seqs) num_reqs 20 total_sum 130
+2026-11-26 17:12:27 RM APPLIED seq_id 21 (+1 seqs) num_reqs 21 total_sum 135
+2026-11-26 17:12:27 RM APPLIED seq_id 22 (+1 seqs) num_reqs 22 total_sum 140
+2026-11-26 17:12:27 RM APPLIED seq_id 23 (+1 seqs) num_reqs 23 total_sum 190
+2026-11-26 17:12:28 RM APPLIED seq_id 24 (+1 seqs) num_reqs 24 total_sum 195
+2026-11-26 17:12:30 RM APPLIED seq_id 25 (+1 seqs) num_reqs 25 total_sum 200
+2026-11-26 17:12:30 RM APPLIED seq_id 26 (+1 seqs) num_reqs 26 total_sum 250
+2026-11-26 17:12:31 RM APPLIED seq_id 27 (+1 seqs) num_reqs 27 total_sum 255
+2026-11-26 17:12:31 RM APPLIED seq_id 28 (+1 seqs) num_reqs 28 total_sum 260
+2026-11-26 17:12:32 RM APPLIED seq_id 29 (+1 seqs) num_reqs 29 total_sum 310
+2026-11-26 17:12:32 RM APPLIED seq_id 30 (+1 seqs) num_reqs 30 total_sum 315
+2026-11-26 17:12:32 RM APPLIED seq_id 31 (+1 seqs) num_reqs 31 total_sum 320
+2026-11-26 17:12:33 RM APPLIED seq_id 32 (+1 seqs) num_reqs 32 total_sum 325
+2026-11-26 17:12:33 RM APPLIED seq_id 33 (+1 seqs) num_reqs 33 total_sum 330
+2026-11-26 17:12:33 RM APPLIED seq_id 34 (+1 seqs) num_reqs 34 total_sum 380
+2026-11-26 17:12:33 RM APPLIED seq_id 35 (+1 seqs) num_reqs 35 total_sum 385
+2026-11-26 17:12:34 RM APPLIED seq_id 36 (+1 seqs) num_reqs 36 total_sum 390
+2026-11-26 17:12:34 RM APPLIED seq_id 37 (+1 seqs) num_reqs 37 total_sum 395
+2026-11-26 17:12:34 RM APPLIED seq_id 38 (+1 seqs) num_reqs 38 total_sum 400
+2026-11-26 17:12:34 RM APPLIED seq_id 39 (+1 seqs) num_reqs 39 total_sum 450
+2026-11-26 17:12:34 RM APPLIED seq_id 40 (+1 seqs) num_reqs 40 total_sum 455
+2026-11-26 17:12:35 RM APPLIED seq_id 41 (+1 seqs) num_reqs 41 total_sum 460
+2026-11-26 17:12:35 RM APPLIED seq_id 42 (+1 seqs) num_reqs 42 total_sum 465
+2026-11-26 17:12:35 RM APPLIED seq_id 43 (+1 seqs) num_reqs 43 total_sum 470
+2026-11-26 17:12:35 RM APPLIED seq_id 44 (+1 seqs) num_reqs 44 total_sum 520
+2026-11-26 17:12:36 RM APPLIED seq_id 45 (+1 seqs) num_reqs 45 total_sum 525
+2026-11-26 17:12:36 RM APPLIED seq_id 46 (+1 seqs) num_reqs 46 total_sum 530
+2026-11-26 17:12:36 RM APPLIED seq_id 47 (+1 seqs) num_reqs 47 total_sum 535
+2026-11-26 17:12:36 RM APPLIED seq_id 48 (+1 seqs) num_reqs 48 total_sum 540
+2026-11-26 17:12:37 RM APPLIED seq_id 49 (+1 seqs) num_reqs 49 total_sum 545
+2026-11-26 17:12:37 RM APPLIED seq_id 50 (+1 seqs) num_reqs 50 total_sum 595
+2026-11-26 17:12:37 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51
+2026-11-26 17:12:37 RM APPLIED seq_id 51 (+1 seqs) num_reqs 51 total_sum 600
+2026-11-26 17:12:37 RM APPLIED seq_id 52 (+1 seqs) num_reqs 52 total_sum 605
+2026-11-26 17:12:37 RM APPLIED seq_id 53 (+1 seqs) num_reqs 53 total_sum 610
+2026-11-26 17:12:38 RM APPLIED seq_id 54 (+1 seqs) num_reqs 54 total_sum 615
+2026-11-26 17:12:38 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:38 RM APPLIED seq_id 55 (+1 seqs) num_reqs 55 total_sum 620
+2026-11-26 17:12:38 RM APPLIED seq_id 56 (+1 seqs) num_reqs 56 total_sum 625
+2026-11-26 17:12:38 RM APPLIED seq_id 57 (+1 seqs) num_reqs 57 total_sum 630
+2026-11-26 17:12:39 RM APPLIED seq_id 58 (+1 seqs) num_reqs 58 total_sum 635
+2026-11-26 17:12:39 RM APPLIED seq_id 59 (+1 seqs) num_reqs 59 total_sum 640
+2026-11-26 17:12:39 RM APPLIED seq_id 60 (+1 seqs) num_reqs 60 total_sum 690
+2026-11-26 17:12:39 RM APPLIED seq_id 61 (+1 seqs) num_reqs 61 total_sum 695
+2026-11-26 17:12:39 RM APPLIED seq_id 62 (+1 seqs) num_reqs 62 total_sum 700
+2026-11-26 17:12:39 RM APPLIED seq_id 63 (+1 seqs) num_reqs 63 total_sum 705
+2026-11-26 17:12:39 RM APPLIED seq_id 64 (+1 seqs) num_reqs 64 total_sum 710
+2026-11-26 17:12:39 RM APPLIED seq_id 65 (+1 seqs) num_reqs 65 total_sum 715
+2026-11-26 17:12:39 RM APPLIED seq_id 66 (+1 seqs) num_reqs 66 total_sum 720
+2026-11-26 17:12:39 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51
+2026-11-26 17:12:39 RM APPLIED seq_id 67 (+1 seqs) num_reqs 67 total_sum 725
+2026-11-26 17:12:39 RM APPLIED seq_id 68 (+1 seqs) num_reqs 68 total_sum 730
+2026-11-26 17:12:40 RM APPLIED seq_id 69 (+1 seqs) num_reqs 69 total_sum 735
+2026-11-26 17:12:40 RM APPLIED seq_id 70 (+1 seqs) num_reqs 70 total_sum 785
+2026-11-26 17:12:40 RM APPLIED seq_id 71 (+1 seqs) num_reqs 71 total_sum 790
+2026-11-26 17:12:40 RM APPLIED seq_id 72 (+1 seqs) num_reqs 72 total_sum 795
+2026-11-26 17:12:40 RM APPLIED seq_id 73 (+1 seqs) num_reqs 73 total_sum 800
+2026-11-26 17:12:40 RM APPLIED seq_id 74 (+1 seqs) num_reqs 74 total_sum 805
+2026-11-26 17:12:40 RM APPLIED seq_id 75 (+1 seqs) num_reqs 75 total_sum 810
+2026-11-26 17:12:40 RM APPLIED seq_id 76 (+1 seqs) num_reqs 76 total_sum 815
+2026-11-26 17:12:40 RM APPLIED seq_id 77 (+1 seqs) num_reqs 77 total_sum 820
+2026-11-26 17:12:40 RM APPLIED seq_id 78 (+1 seqs) num_reqs 78 total_sum 825
+2026-11-26 17:12:40 RM APPLIED seq_id 79 (+1 seqs) num_reqs 79 total_sum 830
+2026-11-26 17:12:40 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:41 RM APPLIED seq_id 80 (+1 seqs) num_reqs 80 total_sum 880
+2026-11-26 17:12:41 RM APPLIED seq_id 81 (+1 seqs) num_reqs 81 total_sum 885
+2026-11-26 17:12:41 RM APPLIED seq_id 82 (+1 seqs) num_reqs 82 total_sum 890
+2026-11-26 17:12:41 RM APPLIED seq_id 83 (+1 seqs) num_reqs 83 total_sum 895
+2026-11-26 17:12:41 RM APPLIED seq_id 84 (+1 seqs) num_reqs 84 total_sum 900
+2026-11-26 17:12:41 RM APPLIED seq_id 85 (+1 seqs) num_reqs 85 total_sum 905
+2026-11-26 17:12:41 RM APPLIED seq_id 86 (+1 seqs) num_reqs 86 total_sum 910
+2026-11-26 17:12:41 RM APPLIED seq_id 87 (+1 seqs) num_reqs 87 total_sum 915
+2026-11-26 17:12:41 RM APPLIED seq_id 88 (+1 seqs) num_reqs 88 total_sum 920
+2026-11-26 17:12:41 RM APPLIED seq_id 89 (+1 seqs) num_reqs 89 total_sum 925
+2026-11-26 17:12:41 RM APPLIED seq_id 90 (+1 seqs) num_reqs 90 total_sum 930
+2026-11-26 17:12:41 RM APPLIED seq_id 91 (+1 seqs) num_reqs 91 total_sum 935
+2026-11-26 17:12:42 RM APPLIED seq_id 92 (+1 seqs) num_reqs 92 total_sum 940
+2026-11-26 17:12:42 RM APPLIED seq_id 93 (+1 seqs) num_reqs 93 total_sum 945
+2026-11-26 17:12:42 RM APPLIED seq_id 94 (+1 seqs) num_reqs 94 total_sum 950
+2026-11-26 17:12:42 RM APPLIED seq_id 95 (+1 seqs) num_reqs 95 total_sum 955
+2026-11-26 17:12:42 RM APPLIED seq_id 96 (+1 seqs) num_reqs 96 total_sum 960
+2026-11-26 17:12:42 RM APPLIED seq_id 97 (+1 seqs) num_reqs 97 total_sum 965
+2026-11-26 17:12:42 RM APPLIED seq_id 98 (+1 seqs) num_reqs 98 total_sum 970
+2026-11-26 17:12:42 RM APPLIED seq_id 99 (+1 seqs) num_reqs 99 total_sum 975
+2026-11-26 17:12:42 RM APPLIED seq_id 100 (+1 seqs) num_reqs 100 total_sum 980
+2026-11-26 17:12:42 RM APPLIED seq_id 101 (+1 seqs) num_reqs 101 total_sum 1030
+2026-11-26 17:12:42 RM APPLIED seq_id 102 (+1 seqs) num_reqs 102 total_sum 1035
+2026-11-26 17:12:43 RM APPLIED seq_id 103 (+1 seqs) num_reqs 103 total_sum 1040
+2026-11-26 17:12:43 RM APPLIED seq_id 104 (+1 seqs) num_reqs 104 total_sum 1045
+2026-11-26 17:12:43 RM APPLIED seq_id 105 (+1 seqs) num_reqs 105 total_sum 1050
+2026-11-26 17:12:43 RM APPLIED seq_id 106 (+1 seqs) num_reqs 106 total_sum 1055
+2026-11-26 17:12:43 RM APPLIED seq_id 107 (+1 seqs) num_reqs 107 total_sum 1060
+2026-11-26 17:12:43 RM APPLIED seq_id 108 (+1 seqs) num_reqs 108 total_sum 1065
+2026-11-26 17:12:43 RM APPLIED seq_id 109 (+1 seqs) num_reqs 109 total_sum 1070
+2026-11-26 17:12:43 RM APPLIED seq_id 110 (+1 seqs) num_reqs 110 total_sum 1075
+2026-11-26 17:12:43 RM APPLIED seq_id 111 (+1 seqs) num_reqs 111 total_sum 1080
+2026-11-26 17:12:43 RM APPLIED seq_id 112 (+1 seqs) num_reqs 112 total_sum 1085
+2026-11-26 17:12:43 RM APPLIED seq_id 113 (+1 seqs) num_reqs 113 total_sum 1090
+2026-11-26 17:12:43 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.52
+2026-11-26 17:12:44 RM APPLIED seq_id 114 (+1 seqs) num_reqs 114 total_sum 1095
+2026-11-26 17:12:44 RM APPLIED seq_id 115 (+1 seqs) num_reqs 115 total_sum 1100
+2026-11-26 17:12:44 RM APPLIED seq_id 116 (+1 seqs) num_reqs 116 total_sum 1105
+2026-11-26 17:12:44 RM APPLIED seq_id 117 (+1 seqs) num_reqs 117 total_sum 1110
+2026-11-26 17:12:44 RM APPLIED seq_id 118 (+1 seqs) num_reqs 118 total_sum 1115
+2026-11-26 17:12:44 RM APPLIED seq_id 119 (+1 seqs) num_reqs 119 total_sum 1120
+2026-11-26 17:12:44 RM APPLIED seq_id 120 (+1 seqs) num_reqs 120 total_sum 1125
+2026-11-26 17:12:44 RM APPLIED seq_id 121 (+1 seqs) num_reqs 121 total_sum 1130
+2026-11-26 17:12:44 RM APPLIED seq_id 122 (+1 seqs) num_reqs 122 total_sum 1135
+2026-11-26 17:12:44 RM APPLIED seq_id 123 (+1 seqs) num_reqs 123 total_sum 1140
+2026-11-26 17:12:44 RM APPLIED seq_id 124 (+1 seqs) num_reqs 124 total_sum 1145
+2026-11-26 17:12:45 RM APPLIED seq_id 125 (+1 seqs) num_reqs 125 total_sum 1150
+2026-11-26 17:12:45 RM APPLIED seq_id 126 (+1 seqs) num_reqs 126 total_sum 1155
+2026-11-26 17:12:45 RM APPLIED seq_id 127 (+1 seqs) num_reqs 127 total_sum 1160
+2026-11-26 17:12:45 RM APPLIED seq_id 128 (+1 seqs) num_reqs 128 total_sum 1165
+2026-11-26 17:12:45 RM APPLIED seq_id 129 (+1 seqs) num_reqs 129 total_sum 1170
+2026-11-26 17:12:45 RM APPLIED seq_id 130 (+1 seqs) num_reqs 130 total_sum 1220
+2026-11-26 17:12:45 RM APPLIED seq_id 131 (+1 seqs) num_reqs 131 total_sum 1225
+2026-11-26 17:12:45 RM APPLIED seq_id 132 (+1 seqs) num_reqs 132 total_sum 1230
+2026-11-26 17:12:45 RM APPLIED seq_id 133 (+1 seqs) num_reqs 133 total_sum 1235
+2026-11-26 17:12:45 RM APPLIED seq_id 134 (+1 seqs) num_reqs 134 total_sum 1240
+2026-11-26 17:12:45 RM APPLIED seq_id 135 (+1 seqs) num_reqs 135 total_sum 1245
+2026-11-26 17:12:46 RM APPLIED seq_id 136 (+1 seqs) num_reqs 136 total_sum 1250
+2026-11-26 17:12:46 RM APPLIED seq_id 137 (+1 seqs) num_reqs 137 total_sum 1255
+2026-11-26 17:12:46 RM APPLIED seq_id 138 (+1 seqs) num_reqs 138 total_sum 1260
+2026-11-26 17:12:46 RM APPLIED seq_id 139 (+1 seqs) num_reqs 139 total_sum 1265
+2026-11-26 17:12:46 RM APPLIED seq_id 140 (+1 seqs) num_reqs 140 total_sum 1270
+2026-11-26 17:12:46 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:46 RM APPLIED seq_id 141 (+1 seqs) num_reqs 141 total_sum 1275
+2026-11-26 17:12:46 RM APPLIED seq_id 142 (+1 seqs) num_reqs 142 total_sum 1280
+2026-11-26 17:12:46 RM APPLIED seq_id 143 (+1 seqs) num_reqs 143 total_sum 1285
+2026-11-26 17:12:46 RM APPLIED seq_id 144 (+1 seqs) num_reqs 144 total_sum 1290
+2026-11-26 17:12:46 RM APPLIED seq_id 145 (+1 seqs) num_reqs 145 total_sum 1295
+2026-11-26 17:12:46 RM APPLIED seq_id 146 (+1 seqs) num_reqs 146 total_sum 1300
+2026-11-26 17:12:47 RM APPLIED seq_id 147 (+1 seqs) num_reqs 147 total_sum 1305
+2026-11-26 17:12:47 RM APPLIED seq_id 148 (+1 seqs) num_reqs 148 total_sum 1310
+2026-11-26 17:12:47 RM APPLIED seq_id 149 (+1 seqs) num_reqs 149 total_sum 1360
+2026-11-26 17:12:47 RM APPLIED seq_id 150 (+1 seqs) num_reqs 150 total_sum 1365
+2026-11-26 17:12:47 RM APPLIED seq_id 151 (+1 seqs) num_reqs 151 total_sum 1370
+2026-11-26 17:12:47 RM APPLIED seq_id 152 (+1 seqs) num_reqs 152 total_sum 1375
+2026-11-26 17:12:47 RM APPLIED seq_id 153 (+1 seqs) num_reqs 153 total_sum 1380
+2026-11-26 17:12:47 RM APPLIED seq_id 154 (+1 seqs) num_reqs 154 total_sum 1385
+2026-11-26 17:12:47 RM APPLIED seq_id 155 (+1 seqs) num_reqs 155 total_sum 1390
+2026-11-26 17:12:47 RM APPLIED seq_id 156 (+1 seqs) num_reqs 156 total_sum 1395
+2026-11-26 17:12:47 RM APPLIED seq_id 157 (+1 seqs) num_reqs 157 total_sum 1400
+2026-11-26 17:12:48 RM APPLIED seq_id 158 (+1 seqs) num_reqs 158 total_sum 1405
+2026-11-26 17:12:48 RM APPLIED seq_id 159 (+1 seqs) num_reqs 159 total_sum 1410
+2026-11-26 17:12:48 RM APPLIED seq_id 160 (+1 seqs) num_reqs 160 total_sum 1415
+2026-11-26 17:12:48 RM APPLIED seq_id 161 (+1 seqs) num_reqs 161 total_sum 1420
+2026-11-26 17:12:48 RM APPLIED seq_id 162 (+1 seqs) num_reqs 162 total_sum 1425
+2026-11-26 17:12:48 RM APPLIED seq_id 163 (+1 seqs) num_reqs 163 total_sum 1430
+2026-11-26 17:12:48 RM APPLIED seq_id 164 (+1 seqs) num_reqs 164 total_sum 1435
+2026-11-26 17:12:48 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.52
+2026-11-26 17:12:48 RM APPLIED seq_id 165 (+1 seqs) num_reqs 165 total_sum 1440
+2026-11-26 17:12:48 RM APPLIED seq_id 166 (+1 seqs) num_reqs 166 total_sum 1445
+2026-11-26 17:12:48 RM APPLIED seq_id 167 (+1 seqs) num_reqs 167 total_sum 1495
+2026-11-26 17:12:49 RM APPLIED seq_id 168 (+1 seqs) num_reqs 168 total_sum 1500
+2026-11-26 17:12:49 RM APPLIED seq_id 169 (+1 seqs) num_reqs 169 total_sum 1505
+2026-11-26 17:12:49 RM APPLIED seq_id 170 (+1 seqs) num_reqs 170 total_sum 1510
+2026-11-26 17:12:49 RM APPLIED seq_id 171 (+1 seqs) num_reqs 171 total_sum 1515
+2026-11-26 17:12:49 RM APPLIED seq_id 172 (+1 seqs) num_reqs 172 total_sum 1520
+2026-11-26 17:12:49 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:49 RM APPLIED seq_id 173 (+1 seqs) num_reqs 173 total_sum 1525
+2026-11-26 17:12:49 RM APPLIED seq_id 174 (+1 seqs) num_reqs 174 total_sum 1530
+2026-11-26 17:12:49 RM APPLIED seq_id 175 (+1 seqs) num_reqs 175 total_sum 1535
+2026-11-26 17:12:49 RM APPLIED seq_id 176 (+1 seqs) num_reqs 176 total_sum 1540
+2026-11-26 17:12:49 RM APPLIED seq_id 177 (+1 seqs) num_reqs 177 total_sum 1545
+2026-11-26 17:12:50 RM APPLIED seq_id 178 (+1 seqs) num_reqs 178 total_sum 1550
+2026-11-26 17:12:50 RM APPLIED seq_id 179 (+1 seqs) num_reqs 179 total_sum 1555
+2026-11-26 17:12:50 RM APPLIED seq_id 180 (+1 seqs) num_reqs 180 total_sum 1560
+2026-11-26 17:12:50 RM APPLIED seq_id 181 (+1 seqs) num_reqs 181 total_sum 1565
+2026-11-26 17:12:50 RM APPLIED seq_id 182 (+1 seqs) num_reqs 182 total_sum 1570
+2026-11-26 17:12:50 RM APPLIED seq_id 183 (+1 seqs) num_reqs 183 total_sum 1575
+2026-11-26 17:12:50 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.52
+2026-11-26 17:12:50 RM APPLIED seq_id 184 (+1 seqs) num_reqs 184 total_sum 1580
+2026-11-26 17:12:50 RM APPLIED seq_id 185 (+1 seqs) num_reqs 185 total_sum 1630
+2026-11-26 17:12:50 RM APPLIED seq_id 186 (+1 seqs) num_reqs 186 total_sum 1635
+2026-11-26 17:12:50 RM APPLIED seq_id 187 (+1 seqs) num_reqs 187 total_sum 1640
+2026-11-26 17:12:51 RM APPLIED seq_id 188 (+1 seqs) num_reqs 188 total_sum 1645
+2026-11-26 17:12:51 RM APPLIED seq_id 189 (+1 seqs) num_reqs 189 total_sum 1650
+2026-11-26 17:12:51 RM APPLIED seq_id 190 (+1 seqs) num_reqs 190 total_sum 1655
+2026-11-26 17:12:51 RM APPLIED seq_id 191 (+1 seqs) num_reqs 191 total_sum 1660
+2026-11-26 17:12:51 RM APPLIED seq_id 192 (+1 seqs) num_reqs 192 total_sum 1665
+2026-11-26 17:12:51 RM APPLIED seq_id 193 (+1 seqs) num_reqs 193 total_sum 1670
+2026-11-26 17:12:51 RM APPLIED seq_id 194 (+1 seqs) num_reqs 194 total_sum 1675
+2026-11-26 17:12:51 RM APPLIED seq_id 195 (+1 seqs) num_reqs 195 total_sum 1680
+2026-11-26 17:12:51 RM APPLIED seq_id 196 (+1 seqs) num_reqs 196 total_sum 1685
+2026-11-26 17:12:51 RM APPLIED seq_id 197 (+1 seqs) num_reqs 197 total_sum 1690
+2026-11-26 17:12:51 RM APPLIED seq_id 198 (+1 seqs) num_reqs 198 total_sum 1695
+2026-11-26 17:12:52 RM APPLIED seq_id 199 (+1 seqs) num_reqs 199 total_sum 1700
+2026-11-26 17:12:52 RM APPLIED seq_id 200 (+1 seqs) num_reqs 200 total_sum 1750
+2026-11-26 17:12:52 RM APPLIED seq_id 201 (+1 seqs) num_reqs 201 total_sum 1755
+2026-11-26 17:12:52 RM APPLIED seq_id 202 (+1 seqs) num_reqs 202 total_sum 1760
+2026-11-26 17:12:52 RM APPLIED seq_id 203 (+1 seqs) num_reqs 203 total_sum 1765
+2026-11-26 17:12:52 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:52 RM APPLIED seq_id 204 (+1 seqs) num_reqs 204 total_sum 1770
+2026-11-26 17:12:52 RM APPLIED seq_id 205 (+1 seqs) num_reqs 205 total_sum 1825
+2026-11-26 17:12:52 RM APPLIED seq_id 206 (+1 seqs) num_reqs 206 total_sum 1830
+2026-11-26 17:12:52 RM APPLIED seq_id 207 (+1 seqs) num_reqs 207 total_sum 1835
+2026-11-26 17:12:53 RM APPLIED seq_id 208 (+1 seqs) num_reqs 208 total_sum 1840
+2026-11-26 17:12:53 RM APPLIED seq_id 209 (+1 seqs) num_reqs 209 total_sum 1890
+2026-11-26 17:12:53 RM APPLIED seq_id 210 (+1 seqs) num_reqs 210 total_sum 1895
+2026-11-26 17:12:53 RM APPLIED seq_id 211 (+1 seqs) num_reqs 211 total_sum 1900
+2026-11-26 17:12:53 RM APPLIED seq_id 212 (+1 seqs) num_reqs 212 total_sum 1905
+2026-11-26 17:12:53 RM APPLIED seq_id 213 (+1 seqs) num_reqs 213 total_sum 1910
+2026-11-26 17:12:54 RM APPLIED seq_id 214 (+1 seqs) num_reqs 214 total_sum 1915
+2026-11-26 17:12:54 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51
+2026-11-26 17:12:54 RM APPLIED seq_id 215 (+1 seqs) num_reqs 215 total_sum 1920
+2026-11-26 17:12:54 RM APPLIED seq_id 216 (+1 seqs) num_reqs 216 total_sum 1970
+2026-11-26 17:12:55 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:12:56 RM APPLIED seq_id 217 (+1 seqs) num_reqs 217 total_sum 1975
+2026-11-26 17:12:59 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.52
+2026-11-26 17:12:59 RM APPLIED seq_id 218 (+1 seqs) num_reqs 218 total_sum 1980
+2026-11-26 17:12:59 RM APPLIED seq_id 219 (+1 seqs) num_reqs 219 total_sum 1985
+2026-11-26 17:12:59 RM APPLIED seq_id 220 (+1 seqs) num_reqs 220 total_sum 1990
+2026-11-26 17:12:59 RM APPLIED seq_id 221 (+1 seqs) num_reqs 221 total_sum 1995
+2026-11-26 17:13:01 RM TOPOLOGY fe 143.54.55.50 rms 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:13:33 RM FE_FAILURE_DETECTED fe 143.54.55.50
+2026-11-26 17:13:33 RING ELECTION_START id 1795724013816729033 initiator 143.54.55.40 members 143.54.55.40,143.54.55.51,143.54.55.52
+2026-11-26 17:13:33 RING ELECTION_SEND id 1795724013816729033 to 143.54.55.51
+2026-11-26 17:13:33 RING SUCCESSOR_UNAVAILABLE id 1795724013816729033 successor 143.54.55.51
+2026-11-26 17:13:33 RING ELECTION_SEND id 1795724013816729033 to 143.54.55.52
+2026-11-26 17:13:34 RING SUCCESSOR_UNAVAILABLE id 1795724013816729033 successor 143.54.55.52
+2026-11-26 17:13:34 RING COORDINATOR_ANNOUNCE id 1795724013816729033 leader 143.54.55.40
+2026-11-26 17:13:34 RING NEW_FRONTEND id 1795724013816729033 ip 143.54.55.40
+^Clrsantos@s-72-206-02:~/Downloads/sisop2$ 
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
