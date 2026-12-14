@@ -179,7 +179,7 @@ class Part2IntegrationTest(unittest.TestCase):
         self.created.append(front_end)
         threading.Thread(target=self._run_server, args=(front_end,), daemon=True).start()
         time.sleep(0.05)
-        self.assertEqual(discover_fe(self.port), own_ip)
+        self.assertEqual(discover_fe(self.port), (own_ip, True))
 
     def test_ring_skips_a_failed_successor(self) -> None:
         """O nó .2 precisa pular .3 e ainda eleger o maior IP (.4)."""

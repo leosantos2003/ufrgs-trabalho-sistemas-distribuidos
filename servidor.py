@@ -43,6 +43,7 @@ from protocol import (
     RING_ACK,
     SERVER_DISCOVER,
     SERVER_DISCOVER_ACK,
+    SERVER_DISCOVER_RM,
     ProtocolError,
     pack_ack,
     pack_discover_ack,
@@ -1892,6 +1893,13 @@ class Replica(SumServer):
                 self._handle_rm_join_ack(data, address)
             elif message_type == RM_TOPOLOGY:
                 self._handle_topology(data)
+            elif message_type == SERVER_DISCOVER and len(data) == 1:
+                # Sinaliza que o cluster existe
+                # Evita servidor recém-iniciado se autoproclame FE durante uma eleição.
+                try:
+                    self.socket.sendto(SERVER_DISCOVER_RM, address)
+                except OSError:
+                    pass
             elif message_type == ELECTION:
                 self._handle_ring_election(data, address)
             elif message_type == COORDINATOR:
@@ -1913,13 +1921,14 @@ def parse_args() -> int:
     return args.port
 
 
-def discover_fe(port: int) -> str | None:
-    """Procura um FE ativo na rede local sem argumento de configuração."""
+def discover_fe(port: int) -> tuple[str | None, bool]:
+    """Procura um FE ativo; informa também se algum RM respondeu."""
     probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     probe.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
     probe.bind(("", 0))
     deadline = time.monotonic() + 0.30
+    cluster_alive = False
     try:
         while time.monotonic() < deadline:
             for destination in broadcast_destinations():
@@ -1935,17 +1944,32 @@ def discover_fe(port: int) -> str | None:
             except socket.timeout:
                 continue
             if data == SERVER_DISCOVER_ACK:
-                return address[0]
+                return address[0], True
+            if data == SERVER_DISCOVER_RM:
+                cluster_alive = True
     finally:
         probe.close()
-    return None
+    return None, cluster_alive
 
 
 def main() -> None:
     """Inicializa o servidor e garante o fechamento do socket no encerramento."""
     port = parse_args()
     own_ip = SumServer.get_local_ip()
-    fe_ip = discover_fe(port)
+    waiting_logged = False
+    while True:
+        fe_ip, cluster_alive = discover_fe(port)
+        if fe_ip is not None or not cluster_alive:
+            break
+        # RMs vivos sem FE com eleição ainda em andamento
+        # Assumir papel de FE agora criaria um segundo FE sem o estado dos clientes.
+        if not waiting_logged:
+            print(
+                f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} "
+                f"SERVER DISCOVERY: RMs active without FE; waiting for election",
+                flush=True,
+            )
+            waiting_logged = True
     if fe_ip is None:
         print(
             f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} "
