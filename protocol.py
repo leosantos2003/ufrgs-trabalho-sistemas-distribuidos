@@ -88,6 +88,7 @@ RM_SNAPSHOT: Final[bytes] = b"P"
 RM_SNAPSHOT_ACK: Final[bytes] = b"Q"
 RM_TOPOLOGY: Final[bytes] = b"T"
 RM_LEAVE: Final[bytes] = b"L"
+RM_RESYNC: Final[bytes] = b"Y"
 ELECTION: Final[bytes] = b"V"
 COORDINATOR: Final[bytes] = b"W"
 RING_ACK: Final[bytes] = b"X"
@@ -112,6 +113,7 @@ _REPLICA_ACK = struct.Struct("!cQQQ")
 # reiniciado no mesmo IPv4, e evita que um SNAPSHOT_ACK atrasado ative a
 # geração errada.
 _RM_SESSION = struct.Struct("!cQ")
+_RM_SESSION_SEQUENCE = struct.Struct("!cQQ")
 
 
 @dataclass(frozen=True)
@@ -153,44 +155,66 @@ def unpack_rm_join(data: bytes) -> int:
     return generation
 
 
-def pack_rm_snapshot_ack(generation: int) -> bytes:
+def pack_rm_snapshot_ack(generation: int, snapshot_id: int) -> bytes:
     """Confirma o snapshot da geração de RM indicada."""
 
     _uint64(generation, "generation")
     if generation == 0:
         raise ProtocolError("a geração do RM não pode ser zero")
-    return _RM_SESSION.pack(RM_SNAPSHOT_ACK, generation)
+    _uint64(snapshot_id, "snapshot_id")
+    return _RM_SESSION_SEQUENCE.pack(RM_SNAPSHOT_ACK, generation, snapshot_id)
 
 
-def unpack_rm_snapshot_ack(data: bytes) -> int:
+def unpack_rm_snapshot_ack(data: bytes) -> tuple[int, int]:
     """Valida e retorna a geração de uma confirmação de snapshot."""
 
-    if len(data) != _RM_SESSION.size or data[:1] != RM_SNAPSHOT_ACK:
+    if len(data) != _RM_SESSION_SEQUENCE.size or data[:1] != RM_SNAPSHOT_ACK:
         raise ProtocolError("confirmação de snapshot de RM inválida")
-    _, generation = _RM_SESSION.unpack(data)
+    _, generation, snapshot_id = _RM_SESSION_SEQUENCE.unpack(data)
     if generation == 0:
         raise ProtocolError("a geração do RM não pode ser zero")
-    return generation
+    return generation, snapshot_id
 
 
-def pack_rm_join_ack(generation: int) -> bytes:
+def pack_rm_join_ack(generation: int, snapshot_id: int) -> bytes:
     """Autoriza uma geração sincronizada de RM a participar do quórum."""
 
     _uint64(generation, "generation")
     if generation == 0:
         raise ProtocolError("a geração do RM não pode ser zero")
-    return _RM_SESSION.pack(RM_JOIN_ACK, generation)
+    _uint64(snapshot_id, "snapshot_id")
+    return _RM_SESSION_SEQUENCE.pack(RM_JOIN_ACK, generation, snapshot_id)
 
 
-def unpack_rm_join_ack(data: bytes) -> int:
+def unpack_rm_join_ack(data: bytes) -> tuple[int, int]:
     """Valida e retorna a geração autorizada pelo FE."""
 
-    if len(data) != _RM_SESSION.size or data[:1] != RM_JOIN_ACK:
+    if len(data) != _RM_SESSION_SEQUENCE.size or data[:1] != RM_JOIN_ACK:
         raise ProtocolError("autorização de entrada de RM inválida")
-    _, generation = _RM_SESSION.unpack(data)
+    _, generation, snapshot_id = _RM_SESSION_SEQUENCE.unpack(data)
     if generation == 0:
         raise ProtocolError("a geração do RM não pode ser zero")
-    return generation
+    return generation, snapshot_id
+
+
+def pack_rm_progress(kind: bytes, generation: int, next_seq: int) -> bytes:
+    """Heartbeat de progresso ou aviso de ressincronização da geração."""
+    if kind not in (RM_HEARTBEAT, RM_RESYNC):
+        raise ProtocolError("tipo de progresso de RM inválido")
+    _uint64(generation, "generation")
+    _uint64(next_seq, "next_seq")
+    if not generation or not next_seq:
+        raise ProtocolError("geração ou sequência inválida")
+    return _RM_SESSION_SEQUENCE.pack(kind, generation, next_seq)
+
+
+def unpack_rm_progress(data: bytes, kind: bytes) -> tuple[int, int]:
+    if kind not in (RM_HEARTBEAT, RM_RESYNC) or len(data) != _RM_SESSION_SEQUENCE.size or data[:1] != kind:
+        raise ProtocolError("progresso de RM inválido")
+    _, generation, next_seq = _RM_SESSION_SEQUENCE.unpack(data)
+    if not generation or not next_seq:
+        raise ProtocolError("geração ou sequência inválida")
+    return generation, next_seq
 
 
 def _pack_ip(ip: str, field: str) -> bytes:
@@ -254,9 +278,11 @@ class ReplicaSnapshot:
     total_sum: int
     next_seq: int
     client_states: tuple[tuple[str, int, int, int], ...]
+    generation: int
+    snapshot_id: int
 
 
-_RM_SNAPSHOT = struct.Struct("!cQQQI")
+_RM_SNAPSHOT = struct.Struct("!cQQQQQI")
 _RM_SNAPSHOT_CLIENT = struct.Struct("!4sQQQ")
 
 
@@ -265,6 +291,9 @@ def pack_rm_snapshot(
     total_sum: int,
     next_seq: int,
     client_states: Mapping[str, tuple[int, int, int]] | None = None,
+    *,
+    generation: int,
+    snapshot_id: int,
 ) -> bytes:
     """Serializa estado de um FE para a entrada de um RM.
 
@@ -275,11 +304,15 @@ def pack_rm_snapshot(
     _uint64(num_reqs, "num_reqs")
     _uint64(total_sum, "total_sum")
     _uint64(next_seq, "next_seq")
+    _uint64(generation, "generation")
+    _uint64(snapshot_id, "snapshot_id")
+    if not generation or not snapshot_id:
+        raise ProtocolError("geração ou identificador de snapshot inválido")
     states = client_states or {}
     if len(states) > 0xFFFFFFFF:
         raise ProtocolError("há clientes demais no snapshot")
     packet = bytearray(
-        _RM_SNAPSHOT.pack(RM_SNAPSHOT, num_reqs, total_sum, next_seq, len(states))
+        _RM_SNAPSHOT.pack(RM_SNAPSHOT, num_reqs, total_sum, next_seq, generation, snapshot_id, len(states))
     )
     for client_ip, (last_req, last_num_reqs, last_total_sum) in sorted(states.items()):
         _uint64(last_req, "last_req")
@@ -301,7 +334,9 @@ def pack_rm_snapshot(
 def unpack_rm_snapshot(data: bytes) -> ReplicaSnapshot:
     if len(data) < _RM_SNAPSHOT.size or data[:1] != RM_SNAPSHOT:
         raise ProtocolError("snapshot de replica invalido")
-    _, num_reqs, total_sum, next_seq, client_count = _RM_SNAPSHOT.unpack_from(data)
+    _, num_reqs, total_sum, next_seq, generation, snapshot_id, client_count = _RM_SNAPSHOT.unpack_from(data)
+    if not generation or not snapshot_id:
+        raise ProtocolError("geração ou identificador de snapshot inválido")
     expected_size = _RM_SNAPSHOT.size + client_count * _RM_SNAPSHOT_CLIENT.size
     if len(data) != expected_size:
         raise ProtocolError("tamanho de snapshot de replica invalido")
@@ -313,7 +348,7 @@ def unpack_rm_snapshot(data: bytes) -> ReplicaSnapshot:
         )
         states.append((_unpack_ip(raw_ip), last_req, last_num_reqs, last_total_sum))
         offset += _RM_SNAPSHOT_CLIENT.size
-    return ReplicaSnapshot(num_reqs, total_sum, next_seq, tuple(states))
+    return ReplicaSnapshot(num_reqs, total_sum, next_seq, tuple(states), generation, snapshot_id)
 
 
 _RING_MESSAGE = struct.Struct("!cQ4s4s")

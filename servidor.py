@@ -40,6 +40,7 @@ from protocol import (
     RM_SNAPSHOT_ACK,
     RM_TOPOLOGY,
     RM_LEAVE,
+    RM_RESYNC,
     RING_ACK,
     SERVER_DISCOVER,
     SERVER_DISCOVER_ACK,
@@ -51,6 +52,7 @@ from protocol import (
     pack_rm_join,
     pack_rm_join_ack,
     pack_rm_snapshot_ack,
+    pack_rm_progress,
     pack_replicate,
     pack_ring_ack,
     pack_ring_message,
@@ -58,6 +60,7 @@ from protocol import (
     unpack_rm_join,
     unpack_rm_join_ack,
     unpack_rm_snapshot_ack,
+    unpack_rm_progress,
     unpack_replicate,
     unpack_ring_ack,
     unpack_ring_message,
@@ -96,6 +99,8 @@ RING_ELECTION_SETTLE = 0.5
 # margem cobre a troca do laço de recepção e vários períodos de heartbeat
 # antes de qualquer RM poder suspeitar do novo FE.
 LEADER_STABILIZATION = 1.0
+REPLAY_BATCH_SIZE = 128
+MAX_BUFFERED_OPS = 4096
 
 
 class Servidor(Enum):
@@ -238,6 +243,8 @@ class FrontEnd(SumServer):
         self.rm_generations: dict[str, int] = {}
         # seq_id inicial do snapshot enviado a cada RM em sincronização.
         self.rm_sync_seq: dict[str, int] = {}
+        self.rm_snapshot_ids: dict[str, int] = {}
+        self.next_snapshot_id = 1
 
         # A chave é o endereço IP porque o enunciado define o participante por
         # esse campo. A porta UDP serve somente para responder ao datagrama.
@@ -349,7 +356,7 @@ class FrontEnd(SumServer):
             # JOIN duplicado da mesma execução: não reinicializa um RM já
             # saudável; apenas retransmite a autorização, que é idempotente.
             try:
-                self.socket.sendto(pack_rm_join_ack(generation), (rm_ip, self.port))
+                self.socket.sendto(pack_rm_join_ack(generation, self.rm_snapshot_ids[rm_ip]), (rm_ip, self.port))
             except OSError:
                 return
             return
@@ -371,6 +378,10 @@ class FrontEnd(SumServer):
             total_sum = self.total_sum
             next_seq = self.next_commit_seq
             self.rm_sync_seq[rm_ip] = next_seq
+            generation = self.rm_generations[rm_ip]
+            snapshot_id = self.next_snapshot_id
+            self.next_snapshot_id += 1
+            self.rm_snapshot_ids[rm_ip] = snapshot_id
             client_states = {
                 ip: (state.last_req, state.last_num_reqs, state.last_total_sum)
                 for ip, state in self.clients.items()
@@ -387,6 +398,8 @@ class FrontEnd(SumServer):
                 total_sum,
                 next_seq,
                 client_states,
+                generation=generation,
+                snapshot_id=snapshot_id,
             ),
             (rm_ip, self.port),
         )
@@ -394,13 +407,14 @@ class FrontEnd(SumServer):
     def _handle_rm_snapshot_ack(self, data: bytes, address: tuple[str, int]) -> None:
         """Confirma que o RM aplicou o snapshot e o ativa no quorum."""
         try:
-            generation = unpack_rm_snapshot_ack(data)
+            generation, snapshot_id = unpack_rm_snapshot_ack(data)
         except ProtocolError:
             return
         rm_ip = address[0]
         replay: list[bytes] = []
         with self.coord_lock:
-            if self.rm_generations.get(rm_ip) != generation:
+            if (self.rm_generations.get(rm_ip) != generation
+                    or self.rm_snapshot_ids.get(rm_ip) != snapshot_id):
                 return
             newly_active = rm_ip in self.rm_sync_pending
             if newly_active:
@@ -418,6 +432,12 @@ class FrontEnd(SumServer):
                     self.rm_sync_pending.remove(rm_ip)
                     self.rm_ips.add(rm_ip)
                     self.rm_last_seen[rm_ip] = time.monotonic()
+                    # Operações que ficaram sem nenhuma réplica após uma
+                    # falha precisam voltar a ter um votante ao reingressar.
+                    for entry in self.pending_quorums.values():
+                        if not entry["completed"] and not entry["expected_rms"]:
+                            entry["expected_rms"].add(rm_ip)
+                            entry["quorum_needed"] = 1
             elif rm_ip not in self.rm_ips:
                 return
             gap_lost = newly_active and rm_ip in self.rm_sync_pending
@@ -436,7 +456,7 @@ class FrontEnd(SumServer):
         try:
             for packet in replay:
                 self.socket.sendto(packet, (rm_ip, self.port))
-            self.socket.sendto(pack_rm_join_ack(generation), (rm_ip, self.port))
+            self.socket.sendto(pack_rm_join_ack(generation, snapshot_id), (rm_ip, self.port))
         except OSError:
             return
 
@@ -450,14 +470,31 @@ class FrontEnd(SumServer):
         )
         self._send_topology()
 
-    def _handle_rm_heartbeat(self, address: tuple[str, int]) -> None:
+    def _handle_rm_heartbeat(self, data: bytes, address: tuple[str, int]) -> None:
+        try:
+            generation, expected_seq = unpack_rm_progress(data, RM_HEARTBEAT)
+        except ProtocolError:
+            return
         rm_ip = address[0]
         with self.coord_lock:
-            if rm_ip not in self.rm_ips:
+            if rm_ip not in self.rm_ips or self.rm_generations.get(rm_ip) != generation:
                 return
             self.rm_last_seen[rm_ip] = time.monotonic()
+            replay = []
+            missing_history = False
+            for seq_id in range(expected_seq, min(self.next_seq, expected_seq + REPLAY_BATCH_SIZE)):
+                entry = self.pending_quorums.get(seq_id)
+                if entry is None:
+                    missing_history = True
+                    break
+                replay.append(entry["packet"])
         try:
             self.socket.sendto(RM_HEARTBEAT_ACK, (rm_ip, self.port))
+            if missing_history:
+                self.socket.sendto(pack_rm_progress(RM_RESYNC, generation, expected_seq), (rm_ip, self.port))
+            else:
+                for packet in replay:
+                    self.socket.sendto(packet, (rm_ip, self.port))
         except OSError:
             # Um FE encerrado abruptamente não deve gerar traceback enquanto
             # os RMs ainda concluem a detecção de sua queda.
@@ -1064,8 +1101,8 @@ class FrontEnd(SumServer):
                 self._handle_server_discovery(address)
             elif message_type == RM_JOIN:
                 self._handle_rm_join(data, address)
-            elif message_type == RM_HEARTBEAT and len(data) == 1:
-                self._handle_rm_heartbeat(address)
+            elif message_type == RM_HEARTBEAT:
+                self._handle_rm_heartbeat(data, address)
             elif message_type == RM_SNAPSHOT_ACK:
                 self._handle_rm_snapshot_ack(data, address)
             elif message_type == RM_LEAVE and len(data) == 1:
@@ -1087,6 +1124,13 @@ class FrontEnd(SumServer):
 class Replica(SumServer):
     """Processa requisições recebidas do FE e monitora o heartbeat."""
 
+    @staticmethod
+    def _new_generation(previous: int = 0) -> int:
+        generation = previous
+        while generation == previous or generation == 0:
+            generation = secrets.randbits(64)
+        return generation
+
     def __init__(self, port: int, fe_ip: str, own_ip: str):
         super().__init__(port, own_ip)
         self.fe_ip = fe_ip
@@ -1095,7 +1139,8 @@ class Replica(SumServer):
         # O snapshot coloca o estado em dia; somente RM_JOIN_ACK permite que a
         # réplica recém-recuperada vote nas operações multicast.
         self.active = False
-        self.generation = secrets.randbits(64) or 1
+        self.generation = self._new_generation()
+        self.snapshot_id = 0
 
         self.num_reqs = 0
         self.total_sum = 0
@@ -1197,6 +1242,7 @@ class Replica(SumServer):
                         and self.fe_ip == address[0]
                         and op.seq_id >= self.expected_seq
                         and op.seq_id not in self.pending_ops
+                        and len(self.pending_ops) < MAX_BUFFERED_OPS
                     ):
                         self.pending_ops[op.seq_id] = op
             return
@@ -1237,10 +1283,10 @@ class Replica(SumServer):
                     )
 
             elif op.seq_id > self.expected_seq:
-                if op.seq_id not in self.pending_ops:
+                if op.seq_id not in self.pending_ops and len(self.pending_ops) < MAX_BUFFERED_OPS:
                     self.pending_ops[op.seq_id] = op
 
-                elif self.pending_ops[op.seq_id] != op:
+                elif op.seq_id in self.pending_ops and self.pending_ops[op.seq_id] != op:
                     print(
                         f"{self._timestamp()} RM CONFLICT seq_id {op.seq_id}",
                         flush=True,
@@ -1342,7 +1388,8 @@ class Replica(SumServer):
         except ProtocolError:
             return
         with self.state_lock:
-            if address[0] != self.fe_ip:
+            if (address[0] != self.fe_ip or snapshot.generation != self.generation
+                    or self.active or snapshot.snapshot_id <= self.snapshot_id):
                 return
             self.num_reqs = snapshot.num_reqs
             self.total_sum = snapshot.total_sum
@@ -1355,6 +1402,7 @@ class Replica(SumServer):
             }
             self.synced = True
             self.active = False
+            self.snapshot_id = snapshot.snapshot_id
             target_fe = self.fe_ip
             generation = self.generation
         
@@ -1365,12 +1413,12 @@ class Replica(SumServer):
             f"expected_seq {snapshot.next_seq}",
             flush=True,
         )
-        self.socket.sendto(pack_rm_snapshot_ack(generation), (target_fe, self.port))
+        self.socket.sendto(pack_rm_snapshot_ack(generation, snapshot.snapshot_id), (target_fe, self.port))
 
     def _handle_rm_join_ack(self, data: bytes, address: tuple[str, int]) -> None:
         """Ativa somente a geração que o FE acabou de sincronizar."""
         try:
-            generation = unpack_rm_join_ack(data)
+            generation, snapshot_id = unpack_rm_join_ack(data)
         except ProtocolError:
             return
 
@@ -1380,6 +1428,7 @@ class Replica(SumServer):
             if (
                 address[0] != self.fe_ip
                 or generation != self.generation
+                or snapshot_id != self.snapshot_id
                 or not self.synced
             ):
                 return
@@ -1457,6 +1506,8 @@ class Replica(SumServer):
             if fe_changed:
                 self.active = False
                 self.synced = False
+                self.generation = self._new_generation(self.generation)
+                self.snapshot_id = 0
                 self.pending_ops.clear()
                 self.recent_acks.clear()
         print(
@@ -1475,11 +1526,31 @@ class Replica(SumServer):
         while not self.stop_event.is_set():
             with self.state_lock:
                 target_fe = self.fe_ip
+                generation = self.generation
+                expected_seq = self.expected_seq
             try:
-                self.heartbeat_socket.sendto(RM_HEARTBEAT, (target_fe, self.port))
+                self.heartbeat_socket.sendto(pack_rm_progress(RM_HEARTBEAT, generation, expected_seq), (target_fe, self.port))
             except OSError:
                 return
             self.stop_event.wait(RM_HEARTBEAT_INTERVAL)
+
+    def _handle_rm_resync(self, data: bytes, address: tuple[str, int]) -> None:
+        try:
+            generation, expected_seq = unpack_rm_progress(data, RM_RESYNC)
+        except ProtocolError:
+            return
+        with self.state_lock:
+            if (address[0] != self.fe_ip or generation != self.generation
+                    or not self.active or self.expected_seq != expected_seq):
+                return
+            self.generation = self._new_generation(self.generation)
+            self.active = False
+            self.synced = False
+            self.snapshot_id = 0
+            self.pending_ops.clear()
+            self.recent_acks.clear()
+        print(f"{self._timestamp()} RM RESYNC expected_seq {expected_seq}", flush=True)
+        threading.Thread(target=self._join_cluster, daemon=True).start()
 
 
     def _monitor_heartbeat(self) -> None:
@@ -1765,6 +1836,8 @@ class Replica(SumServer):
             if fe_changed and message.candidate_ip != self.own_ip:
                 self.active = False
                 self.synced = False
+                self.generation = self._new_generation(self.generation)
+                self.snapshot_id = 0
                 self.pending_ops.clear()
                 self.recent_acks.clear()
         print(
@@ -1886,6 +1959,8 @@ class Replica(SumServer):
                         self.last_alive = time.monotonic()
             elif message_type == RM_SNAPSHOT:
                 self._handle_rm_snapshot(data, address)
+            elif message_type == RM_RESYNC:
+                self._handle_rm_resync(data, address)
             elif message_type == REPLICATE:
                 # Reenvio unicast das ops que o FE emitiu durante o JOIN.
                 self._handle_replicate(data, address)

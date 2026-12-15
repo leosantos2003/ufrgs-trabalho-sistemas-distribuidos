@@ -13,6 +13,9 @@ quórum e eleição de líder pelo algoritmo do anel.
 - Um RM que entra ou reinicia no mesmo IP recebe snapshot e só começa a votar
   após uma autorização do FE vinculada à nova geração do processo; ACKs de uma
   execução anterior não voltam a entrar no quórum.
+- Cada heartbeat informa a próxima sequência esperada pelo RM. O FE reenvia
+  operações ausentes e, quando elas já saíram do histórico, sincroniza o RM
+  novamente por snapshot. Cada confirmação identifica o snapshot recebido.
 - Na queda do FE, os RMs executam um anel unidirecional. O maior IPv4 vence,
   assume o papel de FE e preserva o acumulador, `seq_id` e estado dos clientes.
 
@@ -21,6 +24,8 @@ quórum e eleição de líder pelo algoritmo do anel.
 - Linux
 - Python 3.10 ou posterior; não há dependências externas
 - Uma porta UDP livre em todos os participantes, por exemplo `4000`
+- Todos os servidores devem executar a mesma versão: os formatos dos
+  heartbeats e das mensagens de sincronização foram atualizados.
 
 ## Comandos
 
