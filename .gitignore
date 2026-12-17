@@ -12,8 +12,11 @@ apresentacao-overleaf/
 
 entrega/
 entrega-pt2/
+entrega-pt2-rec/
 
 teste_replica.py
+
+tests/
 
 # Em docs, versionar apenas os arquivos de entrega.
 /docs/*
