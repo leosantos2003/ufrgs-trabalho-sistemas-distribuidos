@@ -14,3 +14,17 @@ entrega/
 entrega-pt2/
 
 teste_replica.py
+
+# Em docs, versionar apenas os arquivos de entrega.
+/docs/*
+!/docs/apresentacao.pdf
+!/docs/enunciado.pdf
+!/docs/enunciado_pt2.pdf
+!/docs/apresentacao.tex
+!/docs/N1_1000000_NUM_ALEATORIOS.txt
+!/docs/N2_1000000_NUM_ALEATORIOS.txt
+!/docs/N3_1000000_NUM_ALEATORIOS.txt
+!/docs/RELATORIO.md
+!/docs/RELATORIO_PARTE_2.md
+!/docs/notas_sobre_a_pt2.md
+!/docs/Relatório - Trabalho Prático Parte 2.pdf

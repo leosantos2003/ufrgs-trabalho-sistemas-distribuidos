@@ -7,7 +7,9 @@ quórum e eleição de líder pelo algoritmo do anel.
 
 - Clientes descobrem o front-end (FE) e usam stop-and-wait por `id_req`.
 - O FE atribui um `seq_id`, dissemina a operação por multicast e só responde
-  após obter o quórum de resultados concordantes dos replica managers (RMs).
+  após obter uma maioria de resultados concordantes dos replica managers (RMs)
+  ativos. Um FE inicial aguarda pelo menos um RM; um FE promovido pode
+  continuar sozinho quando não há operação anterior pendente.
 - Cada RM reordena operações, descarta duplicatas, mantém seu acumulador e uma
   cópia do último ACK de cada cliente.
 - Um RM que entra ou reinicia no mesmo IP recebe snapshot e só começa a votar
@@ -23,7 +25,9 @@ quórum e eleição de líder pelo algoritmo do anel.
 
 - Linux
 - Python 3.10 ou posterior; não há dependências externas
-- Uma porta UDP livre em todos os participantes, por exemplo `4000`
+- Uma porta UDP de serviço livre nos servidores, por exemplo `4000`, e a
+  porta UDP `6571` para recebimento de multicast pelos RMs
+- Rede local que permita broadcast e multicast UDP/IPv4 entre os participantes
 - Todos os servidores devem executar a mesma versão: os formatos dos
   heartbeats e das mensagens de sincronização foram atualizados.
 
@@ -43,14 +47,22 @@ python3 servidor.py 4000
 python3 cliente.py 4000
 ```
 
-Para um ensaio com dois computadores Linux, consulte
-[o tutorial específico](docs/TUTORIAL_TESTE_DOIS_LINUX.md).
+Após a mensagem `server_addr`, digite um inteiro positivo por linha. O cliente
+também aceita entrada de arquivo, por exemplo:
+
+```bash
+python3 cliente.py 4000 < docs/N1_1000000_NUM_ALEATORIOS.txt
+```
+
+Os valores e o acumulador usam inteiros sem sinal de 64 bits. Cada cliente é
+identificado pelo endereço IPv4, portanto clientes simultâneos devem usar IPs
+distintos.
 
 O servidor não aceita IP como argumento nem por arquivo de configuração: ele
-obtém automaticamente seu endereço IPv4 da interface de rede. Em um cenário
-local, os testes automatizados associam instâncias a `127.0.0.1`,
-`127.0.0.2`, etc.; no laboratório, execute uma instância em cada estação ou
-em interfaces locais distintas.
+obtém automaticamente seu endereço IPv4 a partir da rota de rede. Os testes
+automatizados associam instâncias diretamente a `127.0.0.1`, `127.0.0.2`,
+etc.; para a execução normal, use estações com IPs distintos e confirme que
+a rota seleciona a interface da rede de teste.
 
 ## Demonstração sugerida
 
@@ -73,5 +85,5 @@ apresentação e rastreabilidade da eleição.
 - `protocol.py`: mensagens binárias UDP, snapshots e tokens do anel.
 - `servidor.py`: FE, RM, replicação ativa, quórum, heartbeat e eleição.
 - `cliente.py`: descoberta e cliente confiável stop-and-wait.
-- `tests/test_part2.py`: testes de failover e salto de sucessor indisponível.
+- `tests/test_part2.py`: testes de failover, eleição e recuperação de réplicas.
 - `docs/RELATORIO_PARTE_2.md`: roteiro factual do relatório da Parte 2.
